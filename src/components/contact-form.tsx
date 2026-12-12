@@ -2,18 +2,10 @@
 
 import { useSearchParams } from "next/navigation";
 import { EnquiryForm } from "@/components/enquiry-form";
-
-const allowed = [
-  "Career counselling",
-  "Study abroad",
-  "MBBS abroad",
-  "Indian campus or online",
-  "Test series",
-  "Franchise",
-];
+import { interests } from "@/lib/content";
 
 export function ContactForm() {
   const params = useSearchParams();
   const interest = params.get("interest") || undefined;
-  return <EnquiryForm defaultInterest={interest && allowed.includes(interest) ? interest : undefined} />;
+  return <EnquiryForm defaultInterest={interest && interests.includes(interest) ? interest : interest} />;
 }

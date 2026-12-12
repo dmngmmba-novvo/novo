@@ -5,15 +5,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { interests } from "@/lib/content";
 
-const interests = [
-  "Career counselling",
-  "Study abroad",
-  "MBBS abroad",
-  "Indian campus or online",
-  "Test series",
-  "Franchise",
-];
+const aliases: Record<string, string> = {
+  "Career counselling": "Career Architect",
+  "Study abroad": "Study Abroad",
+  "MBBS abroad": "Medical Admissions",
+  "Indian campus or online": "India Admissions",
+  "Test series": "IELTS Preparation",
+};
 
 type Fields = {
   name: string;
@@ -36,7 +36,10 @@ const empty: Fields = {
 export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
   const [fields, setFields] = useState<Fields>({
     ...empty,
-    interest: defaultInterest && interests.includes(defaultInterest) ? defaultInterest : interests[0],
+    interest:
+    defaultInterest && interests.includes(aliases[defaultInterest] ?? defaultInterest)
+      ? (aliases[defaultInterest] ?? defaultInterest)
+      : interests[0],
   });
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -76,7 +79,7 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
       setStatus("sent");
     } catch {
       setStatus("error");
-      setServerError("Network error. Please call +91 98960 00223.");
+      setServerError("Network error. Please call +91 99964 75223.");
     }
   }
 
@@ -86,7 +89,7 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
         <p className="font-heading text-2xl">Request received</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Thank you, {fields.name.trim()}. The admissions desk will follow up on {fields.phone.trim()}.
-          For a faster reply, call or WhatsApp +91 98960 00223.
+          For a faster reply, call or WhatsApp +91 99964 75223.
         </p>
         <Button
           className="mt-5 h-11 rounded-full px-4"

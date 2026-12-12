@@ -12,13 +12,13 @@ export default function ContactPage() {
   return (
     <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:py-16">
       <div className="page-enter">
-        <p className="text-xs uppercase tracking-[0.18em] text-gold">Contact</p>
-        <h1 className="mt-2 font-heading text-4xl tracking-tight sm:text-6xl">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Contact</p>
+        <h1 className="mt-2 text-4xl tracking-tight sm:text-5xl">
           Book the conversation.
         </h1>
         <p className="mt-4 text-base leading-7 text-muted-foreground">
-          Reach the Panipat office for career counselling, study abroad, MBBS abroad, Indian campus
-          options, test series access, or a franchise discussion.
+          Reach the Panipat office for career architecture, IELTS preparation, study abroad, India
+          admissions, medical admissions, online courses, or an add-on service.
         </p>
         <dl className="mt-8 space-y-4 text-sm">
           <div>
@@ -42,6 +42,22 @@ export default function ContactPage() {
             <dd>
               <a className="font-medium text-primary" href={`mailto:${site.admissionsEmail}`}>
                 {site.admissionsEmail}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-muted-foreground">Work with us</dt>
+            <dd>
+              <a className="font-medium text-primary" href={`mailto:${site.workEmail}`}>
+                {site.workEmail}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-muted-foreground">LinkedIn</dt>
+            <dd>
+              <a className="font-medium text-primary" href={site.linkedin}>
+                Novo Eduversity on LinkedIn
               </a>
             </dd>
           </div>

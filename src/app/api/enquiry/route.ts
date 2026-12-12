@@ -1,9 +1,13 @@
 const interests = new Set([
-  "Career counselling",
-  "Study abroad",
-  "MBBS abroad",
-  "Indian campus or online",
-  "Test series",
+  "Career Architect",
+  "IELTS Preparation",
+  "Study Abroad",
+  "India Admissions",
+  "Medical Admissions",
+  "Online Courses",
+  "Education Loan",
+  "Ticket Booking",
+  "Hostel or Hotel Booking",
   "Franchise",
 ]);
 
@@ -34,7 +38,7 @@ export async function POST(request: Request) {
 
   if (limited(clientKey(request))) {
     return Response.json(
-      { error: "Too many requests. Please wait a few minutes or call +91 98960 00223." },
+      { error: "Too many requests. Please wait a few minutes or call +91 99964 75223." },
       { status: 429 },
     );
   }

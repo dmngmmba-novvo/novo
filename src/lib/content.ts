@@ -1,23 +1,101 @@
 export const site = {
   name: "NovoEduversity",
-  phone: "+91 98960 00223",
-  phoneHref: "tel:+919896000223",
-  whatsapp: "https://wa.me/919896000223",
+  phone: "+91 99964 75223",
+  phoneHref: "tel:+919996475223",
+  whatsapp: "https://wa.me/919996475223",
   neuroPhone: "+91 99961 55223",
   neuroPhoneHref: "tel:+919996155223",
   neuroEmail: "hello@neuroglyphmba.in",
-  admissionsEmail: "firstchoicekyc@gmail.com",
+  admissionsEmail: "novvoeduversity@gmail.com",
+  workEmail: "novvoeduversity@gmail.com",
+  linkedin: "https://www.linkedin.com/in/novo-eduversity-0481ba372",
   address: "23, 2nd Floor, Golden Complex, Gohana Road, Panipat-132103, Haryana, India",
   hours: "Monday to Saturday, 10:00 am to 6:00 pm",
 };
 
 export const nav = [
-  { href: "/study-abroad", label: "Study abroad" },
+  { href: "/services", label: "Services" },
+  { href: "/countries", label: "Countries" },
+  { href: "/ielts", label: "IELTS" },
   { href: "/career-counselling", label: "Career architect" },
-  { href: "/mbbs-abroad", label: "MBBS abroad" },
-  { href: "/indian-campus", label: "Indian campus" },
-  { href: "/test-series", label: "Test series" },
-  { href: "/franchise", label: "Franchise" },
+  { href: "/contact", label: "Contact" },
+];
+
+export const servicesOffered = [
+  {
+    title: "Career Architect",
+    href: "/career-counselling",
+    copy: "NeuroGlyph-MBA counselling that reads strengths, learning style, and direction before a course is chosen.",
+  },
+  {
+    title: "IELTS Preparation",
+    href: "/ielts",
+    copy: "Online IELTS preparation aimed at the score the chosen universities ask for.",
+  },
+  {
+    title: "Study Abroad",
+    href: "/study-abroad",
+    copy: "Country and university shortlisting, applications, scholarships, visas, and departure briefing.",
+  },
+  {
+    title: "India Admissions",
+    href: "/indian-campus",
+    copy: "Admissions support for recognised Indian campuses and programmes closer to home.",
+  },
+  {
+    title: "Medical Admissions",
+    href: "/mbbs-abroad",
+    copy: "Guidance for medical admissions in India and abroad, with recognition, fees, and clinical training discussed first.",
+  },
+  {
+    title: "Online Courses",
+    href: "/indian-campus",
+    copy: "Online and distance programmes, including business, computing, commerce, and specialist diplomas.",
+  },
+];
+
+export const addOnServices = [
+  {
+    title: "Education loan",
+    copy: "Help gathering the papers and comparing loan options when a family needs funding support.",
+  },
+  {
+    title: "Ticket booking",
+    copy: "Travel booking support once the admission and visa plan is in place.",
+  },
+  {
+    title: "Hostel or hotel booking abroad",
+    copy: "Help arranging a hostel or hotel stay for the first weeks after arrival.",
+  },
+];
+
+export const workflow = [
+  { step: "01", title: "Enquiry", copy: "Share the student's stage, preferred countries, and the service you need." },
+  { step: "02", title: "Career Architect", copy: "Where counselling is the right start, strengths and direction are mapped before the shortlist." },
+  { step: "03", title: "Country and university", copy: "Destinations are compared by subject, industry focus, and the universities currently listed." },
+  { step: "04", title: "IELTS and documents", copy: "Online IELTS preparation and the application file move together." },
+  { step: "05", title: "Admission and visa", copy: "Applications, offers, loan papers, and visa documents are followed through." },
+  { step: "06", title: "Travel and stay", copy: "Ticket booking, hostel or hotel stay, and a pre-departure briefing close the plan." },
+];
+
+export const usps = [
+  { title: "Counselling before the brochure", copy: "Career Architect work looks at how the student learns before a country is treated as the answer." },
+  { title: "A country list with university counts", copy: "Each destination shows how many universities are listed, so the comparison starts with scale as well as preference." },
+  { title: "Support after the offer", copy: "Loan guidance, tickets, and hostel or hotel booking abroad sit beside admissions work." },
+  { title: "India and overseas together", copy: "Study abroad, India admissions, medical admissions, and online courses can be compared in one conversation." },
+];
+
+export const interests = [
+  "Career Architect",
+  "IELTS Preparation",
+  "Study Abroad",
+  "India Admissions",
+  "Medical Admissions",
+  "Online Courses",
+  "Education Loan",
+  "Ticket Booking",
+  "Hostel or Hotel Booking",
+  "Franchise",
 ];
 
 export const stats = [
@@ -210,7 +288,7 @@ export const faqs = [
   },
   {
     q: "How do I book?",
-    a: "Use the enquiry form, call +91 98960 00223, or message the same number on WhatsApp. The Panipat office is open Monday to Saturday, 10:00 am to 6:00 pm.",
+    a: "Use the enquiry form, call +91 99964 75223, or message the same number on WhatsApp. The Panipat office is open Monday to Saturday, 10:00 am to 6:00 pm.",
   },
 ];
 

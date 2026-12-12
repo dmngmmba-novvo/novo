@@ -1,6 +1,6 @@
 # NovoEduversity
 
-A redesigned marketing website for NovoEduversity, the Panipat counselling and study-abroad practice. It presents career architecture (NeuroGlyph-MBA), study abroad, MBBS abroad, Indian campus and online programmes, the online test series, franchise enquiries, and a callback form.
+A study-abroad and admissions website for NovoEduversity. It presents country banners, university lists, services, online IELTS preparation, testimonials, and an enquiry form.
 
 ## Run locally
 
@@ -18,8 +18,15 @@ Open [http://127.0.0.1:43147](http://127.0.0.1:43147).
 - `npm run start` serves the production build
 - `npm run lint` runs ESLint
 
+## Contact
+
+- Phone and WhatsApp: +91 99964 75223
+- Email: novvoeduversity@gmail.com
+
 ## Notes
 
-Enquiry submissions are validated by `/api/enquiry` and acknowledged in the browser. They are not stored, because this project has no database or mail service yet. Visitors are asked to call or WhatsApp +91 98960 00223 for a reply.
+Enquiry submissions are validated by `/api/enquiry` and acknowledged in the browser. They are not stored, because this project has no database or mail service yet. Visitors are asked to call or WhatsApp +91 99964 75223 for a reply.
 
-Brand images in `public/images` come from the current NovoEduversity website.
+University names shown on country pages come from the names supplied for this site. Where fewer than five names were available, the page shows the names on hand and a counsellor confirms the rest.
+
+Brand images in `public/images` come from the current NovoEduversity website. Country flags are stored locally in `public/images/flags`.

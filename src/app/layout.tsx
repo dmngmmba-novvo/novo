@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
-import { Newsreader, Source_Sans_3 } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import { Chatbot } from "@/components/chatbot";
 import { PageMotion } from "@/components/motion/page-motion";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import { site } from "@/lib/content";
 import "./globals.css";
 
-const sourceSans = Source_Sans_3({
+const jakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const jakartaHeading = Plus_Jakarta_Sans({
   variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
@@ -33,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sourceSans.variable} ${newsreader.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${jakartaHeading.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <a
@@ -48,19 +50,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PageMotion>{children}</PageMotion>
         </main>
         <SiteFooter />
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-[#f6f3ec]/95 p-2 backdrop-blur md:hidden">
+        <WhatsAppButton />
+        <Chatbot />
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-white/95 p-2 backdrop-blur md:hidden">
           <div className="flex gap-2">
             <a
-              href={site.phoneHref}
-              className="flex h-11 flex-1 items-center justify-center rounded-full border border-border bg-card text-sm font-medium"
+              href={site.whatsapp}
+              className="flex h-11 flex-1 items-center justify-center rounded-full bg-[#1fad5a] text-sm font-medium text-white"
             >
-              Call
+              WhatsApp
             </a>
             <a
               href="/contact"
               className="flex h-11 flex-1 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground"
             >
-              Book a session
+              Enquire
             </a>
           </div>
         </div>

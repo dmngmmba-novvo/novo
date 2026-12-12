@@ -109,16 +109,6 @@ export function HomeMotion({ children }: { children: ReactNode }) {
           },
         });
 
-        const track = scope.querySelector<HTMLElement>(".marquee-track");
-        if (track) {
-          gsap.to(track, {
-            xPercent: -50,
-            duration: 28,
-            ease: "none",
-            repeat: -1,
-          });
-        }
-
         const line = scope.querySelector(".journey-progress");
         const journey = scope.querySelector(".journey-track");
         if (line && journey) {
