@@ -1,0 +1,217 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+
+const interests = [
+  "Career counselling",
+  "Study abroad",
+  "MBBS abroad",
+  "Indian campus or online",
+  "Test series",
+  "Franchise",
+];
+
+type Fields = {
+  name: string;
+  phone: string;
+  email: string;
+  interest: string;
+  message: string;
+  company: string;
+};
+
+const empty: Fields = {
+  name: "",
+  phone: "",
+  email: "",
+  interest: interests[0],
+  message: "",
+  company: "",
+};
+
+export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
+  const [fields, setFields] = useState<Fields>({
+    ...empty,
+    interest: defaultInterest && interests.includes(defaultInterest) ? defaultInterest : interests[0],
+  });
+  const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [serverError, setServerError] = useState("");
+
+  function update<K extends keyof Fields>(key: K, value: Fields[K]) {
+    setFields((current) => ({ ...current, [key]: value }));
+  }
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const next: Partial<Record<keyof Fields, string>> = {};
+    if (fields.name.trim().length < 2) next.name = "Enter your name.";
+    if (!/^[0-9+\s-]{8,18}$/.test(fields.phone.trim())) {
+      next.phone = "Enter a phone number we can call.";
+    }
+    if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
+      next.email = "Enter a valid email, or leave this blank.";
+    }
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
+
+    setStatus("sending");
+    setServerError("");
+    try {
+      const response = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(fields),
+      });
+      const data = (await response.json()) as { error?: string };
+      if (!response.ok) {
+        setStatus("error");
+        setServerError(data.error || "The request could not be sent. Please call us.");
+        return;
+      }
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+      setServerError("Network error. Please call +91 98960 00223.");
+    }
+  }
+
+  if (status === "sent") {
+    return (
+      <div className="rounded-2xl border border-border bg-card p-6" role="status">
+        <p className="font-heading text-2xl">Request received</p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          Thank you, {fields.name.trim()}. The admissions desk will follow up on {fields.phone.trim()}.
+          For a faster reply, call or WhatsApp +91 98960 00223.
+        </p>
+        <Button
+          className="mt-5 h-11 rounded-full px-4"
+          variant="outline"
+          onClick={() => {
+            setFields({ ...empty, interest: fields.interest });
+            setStatus("idle");
+          }}
+        >
+          Send another request
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="rounded-2xl border border-border bg-card p-5 shadow-[0_20px_50px_-32px_rgba(14,74,70,0.55)] sm:p-6" noValidate>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-2">
+          <Label htmlFor="name">Full name</Label>
+          <Input
+            id="name"
+            name="name"
+            autoComplete="name"
+            value={fields.name}
+            onChange={(event) => update("name", event.target.value)}
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? "name-error" : undefined}
+            className="h-11 bg-white"
+          />
+          {errors.name ? (
+            <p id="name-error" className="text-sm text-destructive">
+              {errors.name}
+            </p>
+          ) : null}
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="phone">Phone</Label>
+          <Input
+            id="phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            value={fields.phone}
+            onChange={(event) => update("phone", event.target.value)}
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? "phone-error" : undefined}
+            className="h-11 bg-white"
+          />
+          {errors.phone ? (
+            <p id="phone-error" className="text-sm text-destructive">
+              {errors.phone}
+            </p>
+          ) : null}
+        </div>
+      </div>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-2">
+          <Label htmlFor="email">Email (optional)</Label>
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            value={fields.email}
+            onChange={(event) => update("email", event.target.value)}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "email-error" : undefined}
+            className="h-11 bg-white"
+          />
+          {errors.email ? (
+            <p id="email-error" className="text-sm text-destructive">
+              {errors.email}
+            </p>
+          ) : null}
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="interest">I am asking about</Label>
+          <select
+            id="interest"
+            name="interest"
+            value={fields.interest}
+            onChange={(event) => update("interest", event.target.value)}
+            className="h-11 rounded-lg border border-input bg-white px-2.5 text-sm"
+          >
+            {interests.map((item) => (
+              <option key={item}>{item}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <div className="mt-4 grid gap-2">
+        <Label htmlFor="message">What should we know?</Label>
+        <Textarea
+          id="message"
+          name="message"
+          value={fields.message}
+          onChange={(event) => update("message", event.target.value)}
+          placeholder="Class or degree, preferred countries, and a good time to call."
+          className="min-h-28 bg-white"
+          maxLength={1000}
+        />
+      </div>
+      <div className="hidden" aria-hidden>
+        <Label htmlFor="company">Company</Label>
+        <Input
+          id="company"
+          name="company"
+          tabIndex={-1}
+          autoComplete="off"
+          value={fields.company}
+          onChange={(event) => update("company", event.target.value)}
+        />
+      </div>
+      {status === "error" ? (
+        <p className="mt-3 text-sm text-destructive" role="alert">
+          {serverError}
+        </p>
+      ) : null}
+      <Button type="submit" className="mt-5 h-12 w-full rounded-full text-base" disabled={status === "sending"}>
+        {status === "sending" ? "Sending request…" : "Request a callback"}
+      </Button>
+      <p className="mt-3 text-xs leading-5 text-muted-foreground">
+        We use these details only to reply about counselling or admissions. Nothing is shared with a mailing list.
+      </p>
+    </form>
+  );
+}

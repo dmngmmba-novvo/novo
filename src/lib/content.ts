@@ -1,0 +1,182 @@
+export const site = {
+  name: "NovoEduversity",
+  phone: "+91 98960 00223",
+  phoneHref: "tel:+919896000223",
+  whatsapp: "https://wa.me/919896000223",
+  neuroPhone: "+91 99961 55223",
+  neuroPhoneHref: "tel:+919996155223",
+  neuroEmail: "hello@neuroglyphmba.in",
+  admissionsEmail: "firstchoicekyc@gmail.com",
+  address: "23, 2nd Floor, Golden Complex, Gohana Road, Panipat-132103, Haryana, India",
+  hours: "Monday to Saturday, 10:00 am to 6:00 pm",
+};
+
+export const nav = [
+  { href: "/study-abroad", label: "Study abroad" },
+  { href: "/career-counselling", label: "Career architect" },
+  { href: "/mbbs-abroad", label: "MBBS abroad" },
+  { href: "/indian-campus", label: "Indian campus" },
+  { href: "/test-series", label: "Test series" },
+  { href: "/franchise", label: "Franchise" },
+];
+
+export const stats = [
+  { value: "25+", label: "Years of guidance" },
+  { value: "41+", label: "Countries" },
+  { value: "1,000+", label: "Universities" },
+  { value: "50,000", label: "Courses mapped" },
+];
+
+export const destinations = [
+  {
+    name: "United Kingdom",
+    note: "Russell Group shortlists, CAS guidance, and scholarship search.",
+    courses: "Medicine, business, engineering, and taught master's degrees.",
+  },
+  {
+    name: "United States",
+    note: "Profile building, SOP mentoring, and visa interview practice.",
+    courses: "Undergraduate pathways, STEM master's, and research programmes.",
+  },
+  {
+    name: "Canada",
+    note: "Programme matching with study-permit documentation support.",
+    courses: "Diplomas, bachelor's degrees, and postgraduate certificates.",
+  },
+  {
+    name: "Australia",
+    note: "Group of Eight options alongside career-aligned universities.",
+    courses: "Health, IT, business, and pathway programmes.",
+  },
+  {
+    name: "Germany",
+    note: "Public university routes, APS planning, and low-tuition options.",
+    courses: "Engineering, applied sciences, and English-taught master's.",
+  },
+  {
+    name: "Ireland",
+    note: "University shortlists with admission-to-visa coordination.",
+    courses: "Technology, pharmacy, business, and postgraduate study.",
+  },
+  {
+    name: "Italy",
+    note: "Public university applications and regional scholarship guidance.",
+    courses: "Design, engineering, medicine pathways, and architecture.",
+  },
+  {
+    name: "Singapore",
+    note: "Selective admissions with a tight academic profile review.",
+    courses: "Business, computing, and specialist undergraduate degrees.",
+  },
+];
+
+export const services = [
+  {
+    href: "/career-counselling",
+    kicker: "NeuroGlyph-MBA",
+    title: "Career architect",
+    copy: "Dermatoglyphics, psychometric tools, and one-to-one counselling that turn a student's strengths into a written career blueprint.",
+    image: "/images/blueprint.jpg",
+    alt: "Illustration of a student silhouette with a fingerprint and brain motif",
+  },
+  {
+    href: "/study-abroad",
+    kicker: "41+ countries",
+    title: "Study abroad",
+    copy: "Country and university shortlists, applications, essays, scholarships, education loans, visas, mock interviews, and pre-departure briefings.",
+    image: "/images/students.jpg",
+    alt: "Students preparing for international study",
+  },
+  {
+    href: "/mbbs-abroad",
+    kicker: "Medical pathways",
+    title: "MBBS abroad",
+    copy: "Guidance toward recognised foreign medical universities, with attention to fee structure, clinical training, and post-arrival support.",
+    image: "/images/medical-happy.jpg",
+    alt: "Medical students in conversation during counselling",
+  },
+  {
+    href: "/indian-campus",
+    kicker: "India and online",
+    title: "Indian campus",
+    copy: "Admissions support for recognised private and deemed universities, plus online and regular programmes for students who stay closer to home.",
+    image: "/images/campus.jpg",
+    alt: "Campus learning environment used for Indian university pathways",
+  },
+];
+
+export const journey = [
+  {
+    step: "01",
+    title: "Discovery",
+    copy: "A conversation about stage, subjects, budget, and the life the student actually wants.",
+  },
+  {
+    step: "02",
+    title: "Blueprint",
+    copy: "Where counselling is the right start, fingerprint analysis and psychometrics sit beside interests and family goals.",
+  },
+  {
+    step: "03",
+    title: "Shortlist",
+    copy: "Countries, campuses, and courses are matched to profile, fees, and the exams still ahead.",
+  },
+  {
+    step: "04",
+    title: "Application",
+    copy: "Documents, essays, SOPs, scholarships, and loan paperwork move on a shared checklist.",
+  },
+  {
+    step: "05",
+    title: "Departure",
+    copy: "Visa guidance, mock interviews, and a pre-departure briefing before the student travels.",
+  },
+];
+
+export const testimonials = [
+  {
+    quote:
+      "Novoeduversity transformed my career path with their expert guidance and innovative neuroglyph MBA program.",
+    name: "Sagar Mahalle",
+    role: "Career counselling",
+  },
+  {
+    quote:
+      "The study abroad support was incredible, helping me secure admission to my dream university effortlessly.",
+    name: "Karim Virwani",
+    role: "Study abroad",
+  },
+];
+
+export const faqs = [
+  {
+    q: "Who is counselling for?",
+    a: "Students after Class 10 and Class 12, graduates choosing a master's path, and families comparing India, online study, and overseas options. Professionals considering a career change can also book a session.",
+  },
+  {
+    q: "What happens in a NeuroGlyph-MBA session?",
+    a: "The career architect work uses dermatoglyphics and psychometric tools to describe learning style, strengths, and possible directions. A counsellor then turns that reading into a practical plan. Sessions are offered offline and in person from Panipat.",
+  },
+  {
+    q: "Do you only place students overseas?",
+    a: "No. Alongside study abroad across 41+ countries, the team supports MBBS abroad, Indian campus admissions, online degrees, IELTS preparation, and an online test series.",
+  },
+  {
+    q: "Can parents join the first conversation?",
+    a: "Yes. The first call is meant to be shared. Bring mark sheets if you have them, plus a rough budget and the countries or courses already under discussion.",
+  },
+  {
+    q: "How do I book?",
+    a: "Use the enquiry form, call +91 98960 00223, or message the same number on WhatsApp. The Panipat office is open Monday to Saturday, 10:00 am to 6:00 pm.",
+  },
+];
+
+export const skills = [
+  "Canva",
+  "AI video",
+  "Meta Ads",
+  "Website",
+  "LinkedIn",
+  "Book writing",
+  "Claude",
+];
