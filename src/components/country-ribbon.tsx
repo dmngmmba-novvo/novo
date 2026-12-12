@@ -21,7 +21,7 @@ export function CountryRibbon() {
       if (media.matches) return;
       const tween = gsap.to(track, {
         xPercent: -50,
-        duration: 88,
+        duration: 96,
         ease: "none",
         repeat: -1,
       });
@@ -45,54 +45,53 @@ export function CountryRibbon() {
   return (
     <section
       ref={root}
-      className="country-ribbon relative overflow-hidden border-y border-[#e6e0d4] bg-[#f7f4ee]"
+      className="country-ribbon relative overflow-hidden bg-[#f7f4ee] py-8"
       aria-label="Study destinations"
     >
-      <div className="mx-auto flex max-w-7xl items-end justify-between gap-4 px-4 pb-3 pt-5 sm:px-6">
+      <div className="mx-auto mb-5 flex max-w-7xl items-end justify-between gap-4 px-4 sm:px-6">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1f6b5c]">Study destinations</p>
-          <p className="mt-1 text-lg font-bold tracking-tight text-[#0c3c3c]">Countries with a page of their own</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1f6b5c]">Study destinations</p>
+          <h2 className="mt-1 text-2xl tracking-tight text-[#0c3c3c] sm:text-3xl">Explore a country, then open its page</h2>
         </div>
         <Link
           href="/study-abroad"
-          className="hidden text-sm font-semibold text-[#1f6b5c] underline-offset-4 hover:underline sm:inline"
+          className="hidden rounded-full border border-[#0c3c3c]/15 bg-white px-4 py-2 text-sm font-semibold text-[#0c3c3c] shadow-sm hover:border-[#c6a15a] sm:inline-flex"
         >
           View every country
         </Link>
       </div>
-      <div className="relative bg-[#0c3c3c] py-3.5">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#0c3c3c] to-transparent sm:w-20" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#0c3c3c] to-transparent sm:w-20" />
-        <div className="marquee-track flex w-max items-center will-change-transform">
+      <div className="relative">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#f7f4ee] to-transparent sm:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#f7f4ee] to-transparent sm:w-24" />
+        <div className="marquee-track flex w-max items-stretch gap-3 px-3 will-change-transform">
           {loop.map((country, index) => (
             <Link
               key={`${country.slug}-${index}`}
               href={`/study-abroad/${country.slug}`}
               aria-hidden={index >= countries.length ? true : undefined}
               tabIndex={index >= countries.length ? -1 : undefined}
-              className="group flex items-center gap-3 border-r border-white/10 px-5 py-1 text-[#f7f4ee] transition-colors hover:bg-white/6"
+              className="group flex min-w-[13.5rem] items-center gap-3 rounded-2xl border border-[#e6e0d4] bg-white px-3 py-2.5 shadow-[0_10px_24px_-20px_rgba(12,60,60,0.8)] transition-all hover:-translate-y-0.5 hover:border-[#c6a15a] hover:shadow-[0_16px_28px_-20px_rgba(12,60,60,0.7)]"
             >
-              <span className="flex h-8 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-white shadow-[0_0_0_1px_rgba(198,161,90,0.85)]">
+              <span className="relative h-11 w-16 shrink-0 overflow-hidden rounded-lg bg-[#f7f4ee] ring-1 ring-[#e6e0d4]">
                 <Image
                   src={country.flag}
                   alt=""
-                  width={44}
-                  height={28}
+                  fill
                   loading="eager"
-                  className="h-7 w-11 object-cover"
+                  className="object-cover"
+                  sizes="64px"
                 />
               </span>
-              <span className="whitespace-nowrap">
-                <span className="block text-sm font-semibold leading-5 tracking-tight">{country.name}</span>
-                <span className="block text-[11px] leading-4 text-[#d4b06a]">
-                  {country.universitiesListed} universities
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-semibold text-[#0c3c3c]">{country.name}</span>
+                <span className="mt-0.5 block text-xs text-[#6d5224]">
+                  {country.universitiesListed} {country.universitiesListed === 1 ? "university" : "universities"}
                 </span>
               </span>
             </Link>
           ))}
         </div>
       </div>
-      <div className="h-1 bg-[linear-gradient(90deg,#c6a15a,transparent_28%,#1f6b5c_62%,#c6a15a)]" />
     </section>
   );
 }
