@@ -246,12 +246,32 @@ export default function HomePage() {
           {destinations.map((item) => (
             <article
               key={item.name}
-              className="w-[16.5rem] shrink-0 rounded-[1.4rem] border border-border bg-card p-5 sm:w-[19rem]"
+              className="w-[16.5rem] shrink-0 overflow-hidden rounded-[1.4rem] border border-border bg-card sm:w-[19rem]"
             >
-              <p className="text-xs uppercase tracking-[0.16em] text-gold">Destination</p>
-              <h3 className="mt-2 font-heading text-3xl">{item.name}</h3>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.note}</p>
-              <p className="mt-3 text-sm leading-6 text-ink/80">{item.courses}</p>
+              <div className="relative h-36">
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  className="object-cover"
+                  sizes="304px"
+                  loading="eager"
+                />
+                <Image
+                  src={item.flag}
+                  alt={`${item.name} flag`}
+                  width={42}
+                  height={28}
+                  loading="eager"
+                  className="absolute bottom-2 left-2 h-6 w-9 rounded-sm object-cover ring-1 ring-white/80"
+                />
+              </div>
+              <div className="p-5">
+                <p className="text-xs uppercase tracking-[0.16em] text-gold">Destination</p>
+                <h3 className="mt-2 font-heading text-3xl">{item.name}</h3>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.note}</p>
+                <p className="mt-3 text-sm leading-6 text-ink/80">{item.courses}</p>
+              </div>
             </article>
           ))}
         </div>

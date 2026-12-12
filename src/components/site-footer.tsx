@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { nav, site } from "@/lib/content";
+import { nav, photoCredits, site } from "@/lib/content";
 
 export function SiteFooter() {
   return (
@@ -66,6 +66,9 @@ export function SiteFooter() {
         <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-[#f6f3ec]/65 sm:px-6">
           © 2026 NovoEduversity. Career counselling, study abroad, and
           admissions guidance.
+        </p>
+        <p className="mx-auto max-w-6xl px-4 pb-4 text-xs leading-5 text-[#f6f3ec]/55 sm:px-6">
+          Destination photographs: {photoCredits.join("; ")}.
         </p>
       </div>
     </footer>
