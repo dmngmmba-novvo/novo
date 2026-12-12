@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Country } from "@/lib/countries";
 
-export function CountryBanner({ country }: { country: Country }) {
+export function CountryBanner({ country, href }: { country: Country; href?: string }) {
   return (
     <Link
-      href={`/countries/${country.slug}`}
+      href={href ?? `/countries/${country.slug}`}
       className="country-banner group relative block h-52 overflow-hidden rounded-2xl bg-[#163a8a] shadow-[0_18px_40px_-28px_rgba(22,58,138,0.9)]"
     >
       {country.photo ? (

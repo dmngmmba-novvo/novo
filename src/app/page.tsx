@@ -1,12 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CountryBanner } from "@/components/country-banner";
-import { CountryRibbon } from "@/components/country-ribbon";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { HomeMotion } from "@/components/motion/home-motion";
 import { TestimonialSlider } from "@/components/testimonial-slider";
 import { LinkButton } from "@/components/link-button";
-import { briefCountries, tabCountries } from "@/lib/countries";
+import { tabCountries } from "@/lib/countries";
 import { addOnServices, servicesOffered, site, usps, workflow } from "@/lib/content";
 
 const scenes = [
@@ -67,8 +65,8 @@ export default function HomePage() {
               <LinkButton href="/contact" className="h-12 rounded-full bg-[#ff6a56] px-5 text-base text-white hover:bg-[#ff6a56]/90">
                 Start an enquiry
               </LinkButton>
-              <LinkButton href="/countries" variant="outline" className="h-12 rounded-full px-5 text-base">
-                Browse countries
+              <LinkButton href="/study-abroad" variant="outline" className="h-12 rounded-full px-5 text-base">
+                Study abroad
               </LinkButton>
             </div>
             <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -120,8 +118,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CountryRibbon />
-
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <p className="rise text-xs font-semibold uppercase tracking-[0.16em] text-primary">How support feels</p>
         <h2 className="rise mt-2 text-3xl tracking-tight sm:text-4xl">From the first conversation to departure.</h2>
@@ -136,25 +132,6 @@ export default function HomePage() {
                 <p className="mt-1 text-sm leading-6 text-muted-foreground">{scene.copy}</p>
               </div>
             </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
-        <div className="rise flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Study destinations</p>
-            <h2 className="mt-2 text-3xl tracking-tight sm:text-4xl">Country banners</h2>
-          </div>
-          <Link href="/countries" className="text-sm font-semibold text-primary">
-            See every country
-          </Link>
-        </div>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {briefCountries.map((country) => (
-            <div key={country.slug} className="rise">
-              <CountryBanner country={country} />
-            </div>
           ))}
         </div>
       </section>
@@ -225,33 +202,6 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <p className="rise text-xs font-semibold uppercase tracking-[0.16em] text-primary">Why this country</p>
-        <h2 className="rise mt-2 text-3xl tracking-tight sm:text-4xl">A short brief for the main destinations.</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {briefCountries.map((country) => (
-            <article key={country.slug} className="rise overflow-hidden rounded-2xl border border-border bg-white">
-              {country.photo ? (
-                <div className="relative h-36">
-                  <Image src={country.photo} alt="" fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
-                </div>
-              ) : null}
-              <div className="p-5">
-                <div className="flex items-center gap-3">
-                  <Image src={country.flag} alt="" width={36} height={24} className="h-6 w-9 rounded-sm object-cover" />
-                  <h3 className="text-xl font-bold">{country.name}</h3>
-                </div>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{country.why}</p>
-                <p className="mt-2 text-sm leading-6">{country.industry}</p>
-                <Link href={`/countries/${country.slug}`} className="mt-3 inline-block text-sm font-semibold text-primary">
-                  View {country.name}
-                </Link>
-              </div>
-            </article>
-          ))}
         </div>
       </section>
 

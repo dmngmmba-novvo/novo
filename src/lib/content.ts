@@ -14,6 +14,7 @@ export const site = {
 };
 
 export const nav = [
+  { href: "/study-abroad", label: "Study abroad" },
   { href: "/services", label: "Services" },
   { href: "/countries", label: "Countries" },
   { href: "/ielts", label: "IELTS" },

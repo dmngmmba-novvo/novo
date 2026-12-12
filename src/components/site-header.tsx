@@ -14,7 +14,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { menuCountries } from "@/lib/countries";
+import { countries } from "@/lib/countries";
 import { nav, site } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -64,19 +64,29 @@ export function SiteHeader() {
               >
                 {item.label}
               </Link>
-              {item.href === "/countries" ? (
-                <div className="invisible absolute left-0 top-full z-50 w-56 rounded-xl border border-border bg-white p-2 opacity-0 shadow-lg group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                  {menuCountries.map((country) => (
-                    <Link
-                      key={country.slug}
-                      href={`/countries/${country.slug}`}
-                      className="block rounded-lg px-3 py-2 text-sm hover:bg-secondary"
-                    >
-                      {country.name}
-                    </Link>
-                  ))}
-                  <Link href="/countries" className="block rounded-lg px-3 py-2 text-sm font-semibold text-primary">
-                    All countries
+              {item.href === "/study-abroad" ? (
+                <div className="invisible absolute left-0 top-full z-50 w-[min(44rem,calc(100vw-2rem))] rounded-2xl border border-border bg-white p-3 opacity-0 shadow-xl group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">All countries</p>
+                  <div className="grid max-h-[70vh] grid-cols-2 gap-1 overflow-y-auto sm:grid-cols-3">
+                    {countries.map((country) => (
+                      <Link
+                        key={country.slug}
+                        href={`/study-abroad/${country.slug}`}
+                        className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm hover:bg-secondary"
+                      >
+                        <Image
+                          src={country.flag}
+                          alt=""
+                          width={28}
+                          height={18}
+                          className="h-4 w-7 shrink-0 rounded-[2px] object-cover"
+                        />
+                        <span className="truncate">{country.name}</span>
+                      </Link>
+                    ))}
+                  </div>
+                  <Link href="/study-abroad" className="mt-2 block rounded-lg px-2 py-2 text-sm font-semibold text-primary">
+                    Open the study abroad page
                   </Link>
                 </div>
               ) : null}
@@ -125,15 +135,16 @@ export function SiteHeader() {
                     {item.label}
                   </SheetClose>
                 ))}
-                {menuCountries.map((country) => (
+                {countries.map((country) => (
                   <SheetClose
                     key={country.slug}
                     nativeButton={false}
                     render={
-                      <Link href={`/countries/${country.slug}`} className="rounded-lg px-3 py-2 text-sm text-muted-foreground" />
+                      <Link href={`/study-abroad/${country.slug}`} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground" />
                     }
                   >
-                    Study in {country.name}
+                    <Image src={country.flag} alt="" width={28} height={18} className="h-4 w-7 rounded-[2px] object-cover" />
+                    {country.name}
                   </SheetClose>
                 ))}
                 <SheetClose

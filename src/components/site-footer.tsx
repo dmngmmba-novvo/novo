@@ -28,11 +28,6 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/study-abroad" className="hover:underline">
-                Study abroad
-              </Link>
-            </li>
           </ul>
         </div>
         <div>
@@ -40,7 +35,7 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2 text-sm">
             {menuCountries.map((country) => (
               <li key={country.slug}>
-                <Link href={`/countries/${country.slug}`} className="hover:underline">
+                <Link href={`/study-abroad/${country.slug}`} className="hover:underline">
                   {country.name}
                 </Link>
               </li>
