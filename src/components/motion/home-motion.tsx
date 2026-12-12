@@ -13,7 +13,7 @@ export function HomeMotion({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const id = window.setTimeout(() => setReady(true), 50);
+    const id = window.setTimeout(() => setReady(true), 350);
     return () => window.clearTimeout(id);
   }, []);
 
@@ -62,6 +62,15 @@ export function HomeMotion({ children }: { children: ReactNode }) {
           .from(".hero-photo", { scale: 1.06, autoAlpha: 0, duration: 0.9 }, 0.15)
           .from(".hero-float", { y: 18, autoAlpha: 0, duration: 0.5, stagger: 0.1 }, "-=0.45");
 
+        gsap.to(".hero-float", {
+          y: -8,
+          duration: 2.6,
+          yoyo: true,
+          repeat: -1,
+          stagger: 0.35,
+          ease: "sine.inOut",
+        });
+
         scope.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
           const end = Number(el.dataset.count);
           const suffix = el.dataset.suffix ?? "";
@@ -90,6 +99,39 @@ export function HomeMotion({ children }: { children: ReactNode }) {
             end: "bottom top",
             scrub: 0.6,
           },
+        });
+
+        scope.querySelectorAll<HTMLElement>(".scene-photo").forEach((image) => {
+          gsap.fromTo(
+            image,
+            { scale: 1.12 },
+            {
+              scale: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: image,
+                start: "top 95%",
+                end: "bottom 40%",
+                scrub: 0.5,
+              },
+            },
+          );
+        });
+
+        const hoverCleanups: Array<() => void> = [];
+        scope.querySelectorAll<HTMLElement>(".country-banner").forEach((banner) => {
+          const enter = () => {
+            gsap.to(banner, { y: -6, duration: 0.28, ease: "power2.out" });
+          };
+          const leave = () => {
+            gsap.to(banner, { y: 0, duration: 0.28, ease: "power2.out" });
+          };
+          banner.addEventListener("mouseenter", enter);
+          banner.addEventListener("mouseleave", leave);
+          hoverCleanups.push(() => {
+            banner.removeEventListener("mouseenter", enter);
+            banner.removeEventListener("mouseleave", leave);
+          });
         });
 
         ScrollTrigger.batch(scope.querySelectorAll(".rise"), {
@@ -130,6 +172,7 @@ export function HomeMotion({ children }: { children: ReactNode }) {
 
         return () => {
           split?.revert();
+          hoverCleanups.forEach((cleanup) => cleanup());
         };
       });
 

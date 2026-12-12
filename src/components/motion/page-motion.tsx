@@ -14,7 +14,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const id = window.setTimeout(() => setReady(true), 50);
+    const id = window.setTimeout(() => setReady(true), 350);
     return () => window.clearTimeout(id);
   }, []);
 
@@ -33,6 +33,14 @@ export function PageMotion({ children }: { children: ReactNode }) {
             autoAlpha: 0,
             duration: 0.65,
             stagger: 0.08,
+            ease: "power2.out",
+            clearProps: "transform,opacity,visibility",
+          });
+          gsap.from(scope.querySelectorAll(".country-banner"), {
+            y: 24,
+            autoAlpha: 0,
+            duration: 0.55,
+            stagger: 0.03,
             ease: "power2.out",
             clearProps: "transform,opacity,visibility",
           });

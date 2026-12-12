@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { menuCountries } from "@/lib/countries";
 import { nav, photoCredits, site } from "@/lib/content";
+import { destinationCredits } from "@/lib/destination-credits";
 
 export function SiteFooter() {
   return (
@@ -78,7 +79,7 @@ export function SiteFooter() {
           © 2026 NovoEduversity. Career counselling, study abroad, and admissions guidance.
         </p>
         <p className="mx-auto max-w-7xl px-4 pb-4 text-xs leading-5 text-white/55 sm:px-6">
-          Destination photographs: {photoCredits.join("; ")}.
+          Destination photographs: {photoCredits.join("; ")}. Additional destination photographs from Wikimedia Commons: {destinationCredits.join("; ")}. Student scenes are illustrative photographs made for this site.
         </p>
       </div>
     </footer>

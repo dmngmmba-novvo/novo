@@ -35,14 +35,14 @@ async function CountryDetail({ params }: { params: Promise<{ slug: string }> }) 
 
   return (
     <>
-      <section className="relative min-h-72 overflow-hidden">
+      <section className="relative min-h-[22rem] overflow-hidden">
         {country.photo ? (
           <Image src={country.photo} alt="" fill className="object-cover" sizes="100vw" priority />
         ) : (
           <Image src={country.flag} alt="" fill className="object-cover" sizes="100vw" priority />
         )}
         <div className="absolute inset-0 bg-[#0d2158]/70" />
-        <div className="relative mx-auto flex min-h-72 max-w-7xl flex-col justify-end px-4 py-10 text-white sm:px-6">
+        <div className="relative mx-auto flex min-h-[22rem] max-w-7xl flex-col justify-end px-4 py-10 text-white sm:px-6">
           <div className="flex items-center gap-3">
             <Image src={country.flag} alt="" width={48} height={32} className="h-8 w-12 rounded-sm object-cover" />
             <p className="text-sm uppercase tracking-[0.16em] text-[#fdaf4d]">Study destination</p>

@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { addOnServices, servicesOffered, workflow } from "@/lib/content";
+
+const images: Record<string, string> = {
+  "Career Architect": "/images/scenes/counselling.jpg",
+  "IELTS Preparation": "/images/scenes/ielts-study.jpg",
+  "Study Abroad": "/images/scenes/hero-campus.jpg",
+  "India Admissions": "/images/scenes/library-study.jpg",
+  "Medical Admissions": "/images/scenes/medical-path.jpg",
+  "Online Courses": "/images/campus.jpg",
+};
 
 export const metadata: Metadata = {
   title: "Services",
@@ -14,9 +24,14 @@ export default function ServicesPage() {
       <h1 className="page-enter mt-2 text-4xl tracking-tight sm:text-5xl">Support from counselling to arrival.</h1>
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {servicesOffered.map((service) => (
-          <Link key={service.title} href={service.href} className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="text-xl font-bold">{service.title}</h2>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">{service.copy}</p>
+          <Link key={service.title} href={service.href} className="rise overflow-hidden rounded-2xl border border-border bg-white">
+            <div className="relative h-40">
+              <Image src={images[service.title]} alt="" fill className="object-cover" sizes="(min-width: 1024px) 33vw, 100vw" />
+            </div>
+            <div className="p-5">
+              <h2 className="text-xl font-bold">{service.title}</h2>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{service.copy}</p>
+            </div>
           </Link>
         ))}
       </div>

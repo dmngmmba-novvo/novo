@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { EnquiryForm } from "@/components/enquiry-form";
 
 export const metadata: Metadata = {
@@ -9,7 +10,8 @@ export const metadata: Metadata = {
 export default function IeltsPage() {
   return (
     <>
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <section className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2">
+        <div>
         <p className="page-enter text-xs font-semibold uppercase tracking-[0.16em] text-primary">IELTS preparation</p>
         <h1 className="page-enter mt-2 max-w-3xl text-4xl tracking-tight sm:text-5xl">
           Online preparation for the score your shortlist needs.
@@ -18,6 +20,10 @@ export default function IeltsPage() {
           IELTS preparation is offered online. Practice is planned around the destination and the score
           the chosen universities ask for, with guidance while the student builds consistency.
         </p>
+        </div>
+        <div className="page-enter relative min-h-72 overflow-hidden rounded-[1.6rem]">
+          <Image src="/images/scenes/ielts-study.jpg" alt="A student preparing for IELTS online" fill className="object-cover" sizes="(min-width: 1024px) 42vw, 100vw" priority />
+        </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {[
             ["Online sessions", "Preparation can continue while the country and university shortlist is being shaped."],
