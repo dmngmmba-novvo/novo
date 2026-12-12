@@ -103,6 +103,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .country-ribbon {
+    overflow-x: auto;
+  }
+  .country-ribbon .marquee-track {
+    padding-inline: 1rem;
+  }
   html {
     scroll-behavior: auto;
   }

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CountryRibbon } from "@/components/country-ribbon";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { HomeMotion } from "@/components/motion/home-motion";
 import { TestimonialSlider } from "@/components/testimonial-slider";
@@ -121,6 +122,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <CountryRibbon />
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
