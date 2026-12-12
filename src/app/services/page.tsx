@@ -40,6 +40,35 @@ export default function ServicesPage() {
           </Link>
         ))}
       </div>
+      <h2 className="mt-10 text-2xl font-bold">How guidance is organised</h2>
+      <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+        {[
+          ["Career architecture", "Understand potential, interests, aptitude, and aspirations before choosing an educational pathway."],
+          ["Educational planning", "Compare courses, universities, countries, and learning formats using documented information."],
+          ["Mentorship", "Help students, parents, and professionals work through academic and career decisions."],
+          ["Global opportunity", "Connect families with international universities, Indian institutions, medical education, and digital skills."],
+        ].map(([title, copy]) => (
+          <article key={title} className="rounded-2xl border border-border bg-white p-5">
+            <h3 className="text-lg font-bold">{title}</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p>
+          </article>
+        ))}
+      </div>
+      <ol className="mt-6 grid gap-3 md:grid-cols-4">
+        {[
+          ["Discover", "Understand interests, aspirations, academic background, and priorities."],
+          ["Explore", "Identify suitable courses, institutions, countries, and learning formats."],
+          ["Plan", "Compare eligibility, costs, entry requirements, timelines, and longer-term considerations."],
+          ["Move forward", "Support the next steps for the services agreed and the pathway chosen."],
+        ].map(([title, copy], index) => (
+          <li key={title} className="rounded-2xl bg-[#e4efeb] p-5">
+            <p className="text-sm font-bold text-[#1f6b5c]">0{index + 1}</p>
+            <h3 className="mt-1 text-lg font-bold">{title}</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p>
+          </li>
+        ))}
+      </ol>
+
       <h2 className="mt-10 text-2xl font-bold">Our workflow</h2>
       <ol className="mt-4 grid gap-3 md:grid-cols-3">
         {workflow.map((item) => (

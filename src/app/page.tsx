@@ -157,6 +157,31 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
+        <div className="rise rounded-[1.6rem] border border-[#e6e0d4] bg-white p-6 sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">About NovoEduversity</p>
+          <h2 className="mt-2 text-3xl tracking-tight">Discover yourself. Design your future. Go beyond boundaries.</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
+            NovoEduversity is a career architecture, educational planning, and mentorship organisation established on 1 October 2022, with its head office in Panipat. Recommendations are built on documented information, and the first step is understanding the student before a course or country is chosen.
+          </p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["Clarity", "Complex choices are explained in plain language."],
+              ["Personalisation", "Each student has a different journey, budget, and set of constraints."],
+              ["Knowledge", "Decisions should rest on authentic, documented information."],
+              ["Growth", "Learning continues after the first qualification."],
+              ["Integrity", "Advice is communicated realistically, including what cannot be promised."],
+              ["Connection", "Students, families, institutions, and communities stay part of the plan."],
+            ].map(([title, copy]) => (
+              <article key={title} className="rounded-2xl bg-[#f7f4ee] p-4">
+                <h3 className="font-bold text-[#0c3c3c]">{title}</h3>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">{copy}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-4 pb-6 sm:px-6">
         <div className="grid gap-4 md:grid-cols-3">
           {promises.map(([step, title, copy]) => (
@@ -325,6 +350,24 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
         <div className="rise">
           <TestimonialSlider />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+        <p className="rise text-xs font-semibold uppercase tracking-[0.16em] text-primary">Common questions</p>
+        <h2 className="rise mt-2 text-3xl tracking-tight">What families usually ask first.</h2>
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
+          {[
+            ["When should planning start?", "Many families start 12 to 18 months before the intended intake, then check each university deadline."],
+            ["Is a scholarship guaranteed?", "No. Scholarships depend on each provider's criteria and should be applied for only through official channels."],
+            ["Can the team promise a visa?", "No. Guidance covers documents and preparation. Universities and governments make the decisions."],
+            ["Who can join the first conversation?", "Parents are welcome. Bring mark sheets if you have them, a rough budget, and any countries or courses already under discussion."],
+          ].map(([question, answer]) => (
+            <article key={question} className="rise rounded-2xl border border-border bg-white p-5">
+              <h3 className="text-lg font-bold">{question}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{answer}</p>
+            </article>
+          ))}
         </div>
       </section>
 

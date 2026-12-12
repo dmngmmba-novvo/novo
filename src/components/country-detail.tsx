@@ -38,6 +38,35 @@ export function CountryDetail({ slug }: { slug: string }) {
         </article>
       </section>
 
+      {country.facts ? (
+        <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6">
+          <h2 className="text-2xl font-bold">Study notes for {country.name}</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">{country.facts.summary}</p>
+          {country.facts.intakes ? (
+            <p className="mt-2 text-sm font-medium">Intakes: {country.facts.intakes}</p>
+          ) : null}
+          <dl className="mt-5 grid gap-3 md:grid-cols-2">
+            {[
+              ["Culture, climate, and sectors", country.facts.culture],
+              ["Language and scores", country.facts.language],
+              ["Tuition", country.facts.tuition],
+              ["Living costs", country.facts.living],
+              ["Work during study", country.facts.work],
+              ["After study", country.facts.postStudy],
+              ["Popular courses", country.facts.courses],
+            ].map(([label, value]) => (
+              <div key={label} className="rounded-2xl border border-border bg-white p-4">
+                <dt className="text-sm font-semibold text-[#0c3c3c]">{label}</dt>
+                <dd className="mt-1 text-sm leading-6 text-muted-foreground">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-sm leading-6 text-muted-foreground">
+            These are planning figures. Fees, work rules, and visa requirements change, so confirm the current position for the intake year before applying.
+          </p>
+        </section>
+      ) : null}
+
       <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6">
         <h2 className="text-2xl font-bold">Universities</h2>
         {country.universities.length > 0 ? (
@@ -57,6 +86,11 @@ export function CountryDetail({ slug }: { slug: string }) {
         {country.universities.length > 0 && country.universities.length < 5 ? (
           <p className="mt-3 text-sm text-muted-foreground">
             These are the universities currently named for {country.name}. A counsellor can add further options from the listed set.
+          </p>
+        ) : null}
+        {country.universities.length > 0 ? (
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            Names are a selection from the university list. A listing is not an endorsement, ranking, partnership, or admission claim.
           </p>
         ) : null}
       </section>

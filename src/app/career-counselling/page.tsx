@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { PageHero } from "@/components/page-hero";
 import { site } from "@/lib/content";
+import { careerStages, reportCovers } from "@/lib/booklet";
 
 export const metadata: Metadata = {
   title: "Career architect",
@@ -73,6 +74,31 @@ export default function CareerPage() {
           <a href={site.neuroPhoneHref} className="mt-6 inline-flex h-11 items-center rounded-full bg-gold px-4 text-sm font-medium text-[#1a1408]">
             Call {site.neuroPhone}
           </a>
+        </div>
+      </section>
+      <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
+        <h2 className="font-heading text-3xl">Assessment first, then a recommendation</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
+          Career choices often follow imitation, social trends, or advice that has not been tested. The career architecture approach studies the profile before recommending a stream, a university, or a career direction. Assessment is one input into counselling, not a prediction of the student&apos;s future.
+        </p>
+        <ul className="mt-5 grid gap-2 md:grid-cols-2">
+          {reportCovers.map((item) => (
+            <li key={item} className="rounded-xl border border-border bg-card px-4 py-3 text-sm leading-6 text-muted-foreground">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
+        <h2 className="font-heading text-3xl">Support at each stage</h2>
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
+          {careerStages.map(([age, title, copy]) => (
+            <article key={title} className="rounded-2xl border border-border bg-card p-5">
+              <p className="text-sm font-semibold text-primary">{age}</p>
+              <h3 className="mt-1 font-heading text-2xl">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p>
+            </article>
+          ))}
         </div>
       </section>
       <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-20 sm:px-6 lg:grid-cols-2">

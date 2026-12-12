@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { PageHero } from "@/components/page-hero";
+import { medicalChecks, medicalDestinations } from "@/lib/booklet";
 
 export const metadata: Metadata = {
   title: "MBBS abroad",
@@ -43,6 +44,46 @@ export default function MbbsPage() {
             offers change, and a counsellor should confirm the current position for the student&apos;s year.
           </p>
         </div>
+      </section>
+      <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
+        <h2 className="font-heading text-3xl">Domestic and overseas medical routes</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          <article className="rounded-2xl border border-border bg-card p-5">
+            <h3 className="font-heading text-2xl">Study in India</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              Admission follows the NEET-UG rank and cut-off process, through government medical colleges and deemed or private universities. After internship, this route leads to practice rights in India.
+            </p>
+          </article>
+          <article className="rounded-2xl bg-[#e4efeb] p-5">
+            <h3 className="font-heading text-2xl">Study abroad</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              Overseas applications usually consider NEET qualification and the high-school Biology score. Families should look for English-medium clinical training and confirm recognition against National Medical Commission norms.
+            </p>
+          </article>
+        </div>
+        <p className="mt-4 text-sm leading-6 text-muted-foreground">
+          National Medical Commission guidance for a foreign medical course includes at least 54 months of study, a 12-month internship, and English as the medium of instruction. Licensing preparation later may involve NExT in India, USMLE for the United States, or PLAB or UKMLA for the United Kingdom.
+        </p>
+        <h3 className="mt-8 font-heading text-2xl">Checks before applying</h3>
+        <ul className="mt-3 space-y-2">
+          {medicalChecks.map((item) => (
+            <li key={item} className="rounded-xl border border-border bg-card px-4 py-3 text-sm leading-6 text-muted-foreground">
+              {item}
+            </li>
+          ))}
+        </ul>
+        <h3 className="mt-8 font-heading text-2xl">Destinations families often compare</h3>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {medicalDestinations.map(([name, copy]) => (
+            <article key={name} className="rounded-2xl border border-border bg-card p-4">
+              <h4 className="font-semibold">{name}</h4>
+              <p className="mt-1 text-sm leading-6 text-muted-foreground">{copy}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-4 text-sm leading-6 text-muted-foreground">
+          Fees should be explained in full before a family decides. Direct payment to the university, and a clear hostel and food arrangement, should be confirmed for the chosen campus.
+        </p>
       </section>
       <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-20 sm:px-6 lg:grid-cols-2">
         <div>

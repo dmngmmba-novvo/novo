@@ -1,3 +1,6 @@
+import { bookletUniversities } from "@/lib/booklet-universities";
+import { destinationFacts, type DestinationFacts } from "@/lib/booklet";
+
 export type Country = {
   name: string;
   slug: string;
@@ -9,7 +12,28 @@ export type Country = {
   industry: string;
   why: string;
   universities: string[];
+  facts?: DestinationFacts;
 };
+
+function usableUniversity(name: string) {
+  if (name.length > 78) return false;
+  if (/language school|language package|language centre|all program|level 1|combined spanish/i.test(name)) return false;
+  if (/guidance for aspiring|follow strict regulations|pathways compared|licensing checks|medical destinations|before you apply/i.test(name)) {
+    return false;
+  }
+  return true;
+}
+
+function mergeUniversities(slug: string, existing: string[]) {
+  const names: string[] = [];
+  for (const name of [...existing, ...(bookletUniversities[slug] ?? [])]) {
+    if (!usableUniversity(name)) continue;
+    if (names.some((item) => item.toLowerCase() === name.toLowerCase())) continue;
+    names.push(name);
+    if (names.length === 5) break;
+  }
+  return names;
+}
 
 const photos: Record<string, string> = {
   australia: "/images/destinations/australia.png",
@@ -319,7 +343,8 @@ export const countries: Country[] = rows.map(([name, code, universitiesListed, i
     why:
       brief?.why ??
       `${name === "UK" ? "The United Kingdom" : name} is on the study list. Ask for a current university shortlist before choosing this destination.`,
-    universities: universities[slug] ?? [],
+    universities: mergeUniversities(slug, universities[slug] ?? []),
+    facts: destinationFacts[slug],
   };
 });
 
