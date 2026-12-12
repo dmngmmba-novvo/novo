@@ -26,31 +26,43 @@ export const servicesOffered = [
   {
     title: "Career Architect",
     href: "/career-counselling",
+    image: "/images/services/career-architect.jpg",
+    alt: "A counsellor reviewing study options with a student and parent",
     copy: "NeuroGlyph-MBA counselling that reads strengths, learning style, and direction before a course is chosen.",
   },
   {
     title: "IELTS Preparation",
     href: "/ielts",
+    image: "/images/services/ielts-prep.jpg",
+    alt: "A student preparing for IELTS online with headphones",
     copy: "Online IELTS preparation aimed at the score the chosen universities ask for.",
   },
   {
     title: "Study Abroad",
     href: "/study-abroad",
+    image: "/images/services/study-abroad-service.jpg",
+    alt: "International students walking together on a university campus",
     copy: "Country and university shortlisting, applications, scholarships, visas, and departure briefing.",
   },
   {
     title: "India Admissions",
     href: "/indian-campus",
+    image: "/images/services/india-admissions.jpg",
+    alt: "Students arriving at an Indian university campus",
     copy: "Admissions support for recognised Indian campuses and programmes closer to home.",
   },
   {
     title: "Medical Admissions",
     href: "/mbbs-abroad",
+    image: "/images/services/medical-admissions.jpg",
+    alt: "Medical students walking through a teaching hospital corridor",
     copy: "Guidance for medical admissions in India and abroad, with recognition, fees, and clinical training discussed first.",
   },
   {
     title: "Online Courses",
     href: "/indian-campus",
+    image: "/images/services/online-courses.jpg",
+    alt: "A student attending an online course from home",
     copy: "Online and distance programmes, including business, computing, commerce, and specialist diplomas.",
   },
 ];
@@ -58,17 +70,28 @@ export const servicesOffered = [
 export const addOnServices = [
   {
     title: "Education loan",
+    href: "/contact?interest=Education%20Loan",
+    image: "/images/services/education-loan.jpg",
+    alt: "A family reviewing education loan papers with a counsellor",
     copy: "Help gathering the papers and comparing loan options when a family needs funding support.",
   },
   {
     title: "Ticket booking",
+    href: "/contact?interest=Ticket%20Booking",
+    image: "/images/services/ticket-booking.jpg",
+    alt: "A student with a passport and suitcase at an airport check-in desk",
     copy: "Travel booking support once the admission and visa plan is in place.",
   },
   {
     title: "Hostel or hotel booking abroad",
+    href: "/contact?interest=Hostel%20or%20Hotel%20Booking",
+    image: "/images/services/hostel-booking.jpg",
+    alt: "A student room prepared for arrival abroad",
     copy: "Help arranging a hostel or hotel stay for the first weeks after arrival.",
   },
 ];
+
+export const menuServices = [...servicesOffered, ...addOnServices];
 
 export const workflow = [
   { step: "01", title: "Enquiry", copy: "Share the student's stage, preferred countries, and the service you need." },

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Phone } from "lucide-react";
+import { ChevronDown, Menu, Phone } from "lucide-react";
 import { LinkButton } from "@/components/link-button";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,7 +15,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { countries } from "@/lib/countries";
-import { nav, site } from "@/lib/content";
+import { menuServices, nav, site } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -58,36 +58,72 @@ export function SiteHeader() {
               <Link
                 href={item.href}
                 className={cn(
-                  "whitespace-nowrap rounded-full px-3 py-2 text-sm text-ink/80 transition-colors hover:bg-secondary hover:text-ink",
+                  "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm text-ink/80 transition-colors hover:bg-secondary hover:text-ink",
                   pathname === item.href && "bg-secondary text-ink",
                 )}
+                aria-haspopup={item.href === "/study-abroad" || item.href === "/services" ? "true" : undefined}
               >
                 {item.label}
+                {item.href === "/study-abroad" || item.href === "/services" ? (
+                  <ChevronDown className="size-3.5 opacity-70" aria-hidden />
+                ) : null}
               </Link>
               {item.href === "/study-abroad" ? (
-                <div className="invisible absolute left-0 top-full z-50 w-[min(44rem,calc(100vw-2rem))] rounded-2xl border border-border bg-white p-3 opacity-0 shadow-xl group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                  <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">All countries</p>
-                  <div className="grid max-h-[70vh] grid-cols-2 gap-1 overflow-y-auto sm:grid-cols-3">
-                    {countries.map((country) => (
-                      <Link
-                        key={country.slug}
-                        href={`/study-abroad/${country.slug}`}
-                        className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm hover:bg-secondary"
-                      >
-                        <Image
-                          src={country.flag}
-                          alt=""
-                          width={28}
-                          height={18}
-                          className="h-4 w-7 shrink-0 rounded-[2px] object-cover"
-                        />
-                        <span className="truncate">{country.name}</span>
-                      </Link>
-                    ))}
+                <div className="invisible absolute left-0 top-full z-50 w-[min(44rem,calc(100vw-2rem))] pt-2 opacity-0 shadow-none group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="rounded-2xl border border-border bg-white p-3 shadow-xl">
+                    <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">All countries</p>
+                    <div className="grid max-h-[70vh] grid-cols-2 gap-1 overflow-y-auto sm:grid-cols-3">
+                      {countries.map((country) => (
+                        <Link
+                          key={country.slug}
+                          href={`/study-abroad/${country.slug}`}
+                          className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm hover:bg-secondary"
+                        >
+                          <Image
+                            src={country.flag}
+                            alt=""
+                            width={28}
+                            height={18}
+                            className="h-4 w-7 shrink-0 rounded-[2px] object-cover"
+                          />
+                          <span className="truncate">{country.name}</span>
+                        </Link>
+                      ))}
+                    </div>
+                    <Link href="/study-abroad" className="mt-2 block rounded-lg px-2 py-2 text-sm font-semibold text-primary">
+                      Open the study abroad page
+                    </Link>
                   </div>
-                  <Link href="/study-abroad" className="mt-2 block rounded-lg px-2 py-2 text-sm font-semibold text-primary">
-                    Open the study abroad page
-                  </Link>
+                </div>
+              ) : null}
+              {item.href === "/services" ? (
+                <div className="invisible absolute left-1/2 top-full z-50 w-[min(40rem,calc(100vw-2rem))] -translate-x-1/2 pt-2 opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="rounded-2xl border border-border bg-white p-3 shadow-xl">
+                    <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">Our services</p>
+                    <div className="grid max-h-[70vh] grid-cols-2 gap-2 overflow-y-auto lg:grid-cols-3">
+                      {menuServices.map((service) => (
+                        <Link
+                          key={service.title}
+                          href={service.href}
+                          className="overflow-hidden rounded-xl border border-border bg-[#f7f9ff] transition-colors hover:border-primary/40 hover:bg-white"
+                        >
+                          <span className="relative block h-20">
+                            <Image
+                              src={service.image}
+                              alt=""
+                              fill
+                              className="object-cover"
+                              sizes="180px"
+                            />
+                          </span>
+                          <span className="block px-2 py-2 text-sm font-semibold leading-5 text-ink">{service.title}</span>
+                        </Link>
+                      ))}
+                    </div>
+                    <Link href="/services" className="mt-2 block rounded-lg px-2 py-2 text-sm font-semibold text-primary">
+                      Open the services page
+                    </Link>
+                  </div>
                 </div>
               ) : null}
             </div>
@@ -126,15 +162,12 @@ export function SiteHeader() {
                 <SheetClose nativeButton={false} render={<Link href="/" className="rounded-lg px-3 py-3 text-base" />}>
                   Home
                 </SheetClose>
-                {nav.map((item) => (
-                  <SheetClose
-                    key={item.href}
-                    nativeButton={false}
-                    render={<Link href={item.href} className="rounded-lg px-3 py-3 text-base" />}
-                  >
-                    {item.label}
-                  </SheetClose>
-                ))}
+                <SheetClose
+                  nativeButton={false}
+                  render={<Link href="/study-abroad" className="rounded-lg px-3 py-3 text-base" />}
+                >
+                  Study abroad
+                </SheetClose>
                 {countries.map((country) => (
                   <SheetClose
                     key={country.slug}
@@ -147,6 +180,41 @@ export function SiteHeader() {
                     {country.name}
                   </SheetClose>
                 ))}
+                <SheetClose
+                  nativeButton={false}
+                  render={<Link href="/services" className="rounded-lg px-3 py-3 text-base" />}
+                >
+                  Services
+                </SheetClose>
+                {menuServices.map((service) => (
+                  <SheetClose
+                    key={service.title}
+                    nativeButton={false}
+                    render={
+                      <Link href={service.href} className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground" />
+                    }
+                  >
+                    <Image
+                      src={service.image}
+                      alt=""
+                      width={48}
+                      height={36}
+                      className="h-9 w-12 shrink-0 rounded-md object-cover"
+                    />
+                    {service.title}
+                  </SheetClose>
+                ))}
+                {nav
+                  .filter((item) => item.href !== "/study-abroad" && item.href !== "/services")
+                  .map((item) => (
+                    <SheetClose
+                      key={item.href}
+                      nativeButton={false}
+                      render={<Link href={item.href} className="rounded-lg px-3 py-3 text-base" />}
+                    >
+                      {item.label}
+                    </SheetClose>
+                  ))}
                 <SheetClose
                   nativeButton={false}
                   render={

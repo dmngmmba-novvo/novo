@@ -3,15 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { addOnServices, servicesOffered, workflow } from "@/lib/content";
 
-const images: Record<string, string> = {
-  "Career Architect": "/images/scenes/counselling.jpg",
-  "IELTS Preparation": "/images/scenes/ielts-study.jpg",
-  "Study Abroad": "/images/scenes/hero-campus.jpg",
-  "India Admissions": "/images/scenes/library-study.jpg",
-  "Medical Admissions": "/images/scenes/medical-path.jpg",
-  "Online Courses": "/images/campus.jpg",
-};
-
 export const metadata: Metadata = {
   title: "Services",
   description: "Career Architect, IELTS preparation, study abroad, India admissions, medical admissions, online courses, and add-on services.",
@@ -25,8 +16,8 @@ export default function ServicesPage() {
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {servicesOffered.map((service) => (
           <Link key={service.title} href={service.href} className="rise overflow-hidden rounded-2xl border border-border bg-white">
-            <div className="relative h-40">
-              <Image src={images[service.title]} alt="" fill className="object-cover" sizes="(min-width: 1024px) 33vw, 100vw" />
+            <div className="relative h-44">
+              <Image src={service.image} alt={service.alt} fill className="object-cover" sizes="(min-width: 1024px) 33vw, 100vw" />
             </div>
             <div className="p-5">
               <h2 className="text-xl font-bold">{service.title}</h2>
@@ -38,10 +29,15 @@ export default function ServicesPage() {
       <h2 className="mt-10 text-2xl font-bold">Add-on services</h2>
       <div className="mt-4 grid gap-4 md:grid-cols-3">
         {addOnServices.map((service) => (
-          <article key={service.title} className="rounded-2xl bg-[#ffe7c9] p-5">
-            <h3 className="text-lg font-bold">{service.title}</h3>
-            <p className="mt-2 text-sm leading-6">{service.copy}</p>
-          </article>
+          <Link key={service.title} href={service.href} className="overflow-hidden rounded-2xl bg-[#ffe7c9]">
+            <div className="relative h-40">
+              <Image src={service.image} alt={service.alt} fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
+            </div>
+            <div className="p-5">
+              <h3 className="text-lg font-bold">{service.title}</h3>
+              <p className="mt-2 text-sm leading-6">{service.copy}</p>
+            </div>
+          </Link>
         ))}
       </div>
       <h2 className="mt-10 text-2xl font-bold">Our workflow</h2>
