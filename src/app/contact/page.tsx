@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { EnquiryForm } from "@/components/enquiry-form";
+import { Suspense } from "react";
+import { ContactForm } from "@/components/contact-form";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -7,23 +8,7 @@ export const metadata: Metadata = {
   description: "Book a counselling or admissions conversation with NovoEduversity in Panipat.",
 };
 
-const allowed = [
-  "Career counselling",
-  "Study abroad",
-  "MBBS abroad",
-  "Indian campus or online",
-  "Test series",
-  "Franchise",
-];
-
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ interest?: string }>;
-}) {
-  const params = await searchParams;
-  const interest = params.interest && allowed.includes(params.interest) ? params.interest : undefined;
-
+export default function ContactPage() {
   return (
     <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:py-16">
       <div>
@@ -70,7 +55,9 @@ export default async function ContactPage({
           </div>
         </dl>
       </div>
-      <EnquiryForm defaultInterest={interest} />
+      <Suspense fallback={<div className="h-80 animate-pulse rounded-2xl bg-muted" role="status" aria-label="Loading form" />}>
+        <ContactForm />
+      </Suspense>
     </section>
   );
 }

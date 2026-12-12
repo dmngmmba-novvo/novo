@@ -7,7 +7,7 @@ import { FaqList } from "@/components/faq-list";
 import { PathFinder } from "@/components/path-finder";
 import { Reveal } from "@/components/reveal";
 import { TestimonialSlider } from "@/components/testimonial-slider";
-import { Button } from "@/components/ui/button";
+import { LinkButton } from "@/components/link-button";
 import { journey, services, site, skills, stats } from "@/lib/content";
 
 const icons = [Compass, Globe2, Stethoscope, GraduationCap];
@@ -30,16 +30,16 @@ export default function HomePage() {
               across 41+ countries, Indian campuses, and medical pathways abroad.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button render={<Link href="/contact" />} className="h-12 rounded-full px-5 text-base">
+              <LinkButton href="/contact" className="h-12 rounded-full px-5 text-base">
                 Book a counselling session
-              </Button>
-              <Button
-                render={<Link href="#path" />}
+              </LinkButton>
+              <LinkButton
+                href="#path"
                 variant="outline"
                 className="h-12 rounded-full px-5 text-base"
               >
                 Find the right starting point
-              </Button>
+              </LinkButton>
             </div>
             <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {stats.map((item) => (
@@ -153,12 +153,12 @@ export default function HomePage() {
               and direction. A counsellor then turns that reading into a plan for study, exams, and
               the next decision.
             </p>
-            <Button
-              render={<Link href="/career-counselling" />}
+            <LinkButton
+              href="/career-counselling"
               className="mt-6 h-12 rounded-full bg-gold px-5 text-[#1a1408] hover:bg-gold/90"
             >
               See how a session works
-            </Button>
+            </LinkButton>
           </div>
           <ol className="grid gap-3 sm:grid-cols-2">
             {[

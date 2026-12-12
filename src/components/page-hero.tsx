@@ -1,6 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { LinkButton } from "@/components/link-button";
 
 export function PageHero({
   kicker,
@@ -25,12 +24,12 @@ export function PageHero({
         <h1 className="mt-3 font-heading text-4xl leading-[1.05] tracking-tight sm:text-6xl">{title}</h1>
         <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">{copy}</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button render={<Link href={href} />} className="h-12 rounded-full px-5">
+          <LinkButton href={href} className="h-12 rounded-full px-5">
             Book a conversation
-          </Button>
-          <Button render={<Link href="/" />} variant="outline" className="h-12 rounded-full px-5">
+          </LinkButton>
+          <LinkButton href="/" variant="outline" className="h-12 rounded-full px-5">
             Back to overview
-          </Button>
+          </LinkButton>
         </div>
       </div>
       <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem]">

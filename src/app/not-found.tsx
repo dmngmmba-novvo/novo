@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { LinkButton } from "@/components/link-button";
 
 export default function NotFound() {
   return (
@@ -10,12 +9,12 @@ export default function NotFound() {
         The link may be old. Return to the overview, or book a session if you were trying to reach the desk.
       </p>
       <div className="mt-6 flex justify-center gap-3">
-        <Button render={<Link href="/" />} className="h-11 rounded-full px-4">
+        <LinkButton href="/" className="h-11 rounded-full px-4">
           Go home
-        </Button>
-        <Button render={<Link href="/contact" />} variant="outline" className="h-11 rounded-full px-4">
+        </LinkButton>
+        <LinkButton href="/contact" variant="outline" className="h-11 rounded-full px-4">
           Contact
-        </Button>
+        </LinkButton>
       </div>
     </section>
   );

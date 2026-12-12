@@ -1,8 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { LinkButton } from "@/components/link-button";
 
 const stages = [
   { id: "school", label: "Class 8 to 10" },
@@ -180,19 +179,19 @@ export function PathFinder() {
           <p className="mt-3 text-sm leading-6 text-[#f6f3ec]/80">{result.copy}</p>
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button
-            render={<Link href={result.href} />}
+          <LinkButton
+            href={result.href}
             className="h-11 rounded-full bg-gold px-4 text-[#1a1408] hover:bg-gold/90"
           >
             {result.cta}
-          </Button>
-          <Button
-            render={<Link href="/contact" />}
+          </LinkButton>
+          <LinkButton
+            href="/contact"
             variant="outline"
             className="h-11 rounded-full border-white/30 bg-transparent px-4 text-[#f6f3ec] hover:bg-white/10 hover:text-white"
           >
             Talk it through
-          </Button>
+          </LinkButton>
         </div>
       </div>
     </div>

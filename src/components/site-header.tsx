@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Phone } from "lucide-react";
+import { LinkButton } from "@/components/link-button";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -64,12 +65,9 @@ export function SiteHeader() {
             <Phone className="size-4" aria-hidden />
             {site.phone}
           </a>
-          <Button
-            render={<Link href="/contact" />}
-            className="hidden h-11 rounded-full px-4 sm:inline-flex"
-          >
+          <LinkButton href="/contact" className="hidden h-11 rounded-full px-4 sm:inline-flex">
             Book a session
-          </Button>
+          </LinkButton>
           <Sheet>
             <SheetTrigger
               render={
@@ -88,12 +86,16 @@ export function SiteHeader() {
                 <SheetTitle className="font-heading text-xl">Menu</SheetTitle>
               </SheetHeader>
               <nav className="flex flex-col gap-1 px-4" aria-label="Mobile">
-                <SheetClose render={<Link href="/" className="rounded-lg px-3 py-3 text-base" />}>
+                <SheetClose
+                  nativeButton={false}
+                  render={<Link href="/" className="rounded-lg px-3 py-3 text-base" />}
+                >
                   Home
                 </SheetClose>
                 {nav.map((item) => (
                   <SheetClose
                     key={item.href}
+                    nativeButton={false}
                     render={
                       <Link href={item.href} className="rounded-lg px-3 py-3 text-base" />
                     }
@@ -102,6 +104,7 @@ export function SiteHeader() {
                   </SheetClose>
                 ))}
                 <SheetClose
+                  nativeButton={false}
                   render={
                     <Link
                       href="/contact"
