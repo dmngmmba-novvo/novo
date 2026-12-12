@@ -6,7 +6,7 @@ export function CountryBanner({ country, href }: { country: Country; href?: stri
   return (
     <Link
       href={href ?? `/countries/${country.slug}`}
-      className="country-banner group relative block h-52 overflow-hidden rounded-2xl bg-[#163a8a] shadow-[0_18px_40px_-28px_rgba(22,58,138,0.9)]"
+      className="country-banner group relative block h-52 overflow-hidden rounded-2xl bg-[#0c3c3c] shadow-[0_18px_40px_-28px_rgba(12,60,60,0.9)]"
     >
       {country.photo ? (
         <Image
@@ -25,8 +25,8 @@ export function CountryBanner({ country, href }: { country: Country; href?: stri
           sizes="(min-width: 1024px) 25vw, 50vw"
         />
       )}
-      <span className="absolute inset-0 bg-gradient-to-t from-[#0d2158]/90 via-[#0d2158]/20 to-transparent" />
-      <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2 py-1 text-[11px] font-semibold text-[#163a8a]">
+      <span className="absolute inset-0 bg-gradient-to-t from-[#082828]/90 via-[#082828]/20 to-transparent" />
+      <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2 py-1 text-[11px] font-semibold text-[#0c3c3c]">
         {country.universitiesListed} universities
       </span>
       <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 text-white">

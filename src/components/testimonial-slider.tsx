@@ -21,11 +21,11 @@ export function TestimonialSlider() {
 
   return (
     <div
-      className="rounded-[1.6rem] border border-border bg-[#ffdcd8] p-6 sm:p-10"
+      className="rounded-[1.6rem] border border-border bg-[#f3ead6] p-6 sm:p-10"
       onMouseEnter={() => setPaused(true)}
       onFocusCapture={() => setPaused(true)}
     >
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#c2413a]">Testimonials</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1f6b5c]">Testimonials</p>
       <blockquote className="mt-4 max-w-3xl">
         <p className="font-heading text-2xl leading-snug text-ink sm:text-4xl">“{item.quote}”</p>
         <footer className="mt-5 text-sm text-muted-foreground">

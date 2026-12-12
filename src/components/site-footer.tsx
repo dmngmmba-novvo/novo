@@ -6,7 +6,7 @@ import { destinationCredits } from "@/lib/destination-credits";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-[#163a8a] text-white">
+    <footer className="mt-auto bg-[#0c3c3c] text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">
@@ -19,7 +19,7 @@ export function SiteFooter() {
           <p className="mt-4 text-sm leading-6 text-white/80">{site.address}</p>
         </div>
         <div>
-          <p className="text-xs uppercase tracking-[0.16em] text-[#fdaf4d]">Explore</p>
+          <p className="text-xs uppercase tracking-[0.16em] text-[#d4b06a]">Explore</p>
           <ul className="mt-3 space-y-2 text-sm">
             {nav.map((item) => (
               <li key={item.href}>
@@ -31,7 +31,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <p className="text-xs uppercase tracking-[0.16em] text-[#fdaf4d]">Study abroad</p>
+          <p className="text-xs uppercase tracking-[0.16em] text-[#d4b06a]">Study abroad</p>
           <ul className="mt-3 space-y-2 text-sm">
             {menuCountries.map((country) => (
               <li key={country.slug}>
@@ -43,7 +43,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <p className="text-xs uppercase tracking-[0.16em] text-[#fdaf4d]">Talk to us</p>
+          <p className="text-xs uppercase tracking-[0.16em] text-[#d4b06a]">Talk to us</p>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
               <a href={site.phoneHref} className="hover:underline">

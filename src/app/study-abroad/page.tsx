@@ -33,7 +33,7 @@ export default function StudyAbroadPage() {
           <p className="page-enter mt-4 max-w-xl text-base leading-7 text-muted-foreground">
             Each destination has its own page with the industry focus, why students consider it, and the universities currently named for that country.
           </p>
-          <LinkButton href="/contact" className="page-enter mt-6 h-12 rounded-full bg-[#ff6a56] px-5 text-white hover:bg-[#ff6a56]/90">
+          <LinkButton href="/contact" className="page-enter mt-6 h-12 rounded-full bg-[#1f6b5c] px-5 text-white hover:bg-[#1f6b5c]/90">
             Ask for a study abroad review
           </LinkButton>
         </div>

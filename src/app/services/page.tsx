@@ -29,7 +29,7 @@ export default function ServicesPage() {
       <h2 className="mt-10 text-2xl font-bold">Add-on services</h2>
       <div className="mt-4 grid gap-4 md:grid-cols-3">
         {addOnServices.map((service) => (
-          <Link key={service.title} href={service.href} className="overflow-hidden rounded-2xl bg-[#ffe7c9]">
+          <Link key={service.title} href={service.href} className="overflow-hidden rounded-2xl bg-[#f4ead4]">
             <div className="relative h-40">
               <Image src={service.image} alt={service.alt} fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
             </div>
@@ -44,7 +44,7 @@ export default function ServicesPage() {
       <ol className="mt-4 grid gap-3 md:grid-cols-3">
         {workflow.map((item) => (
           <li key={item.step} className="rounded-2xl border border-border bg-white p-5">
-            <p className="text-sm font-bold text-[#ff6a56]">{item.step}</p>
+            <p className="text-sm font-bold text-[#1f6b5c]">{item.step}</p>
             <h3 className="mt-1 text-xl font-bold">{item.title}</h3>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.copy}</p>
           </li>

@@ -23,7 +23,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur-md">
-      <div className="hidden bg-[#163a8a] text-white md:block">
+      <div className="hidden bg-[#0c3c3c] text-white md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-xs sm:px-6">
           <p>Study abroad, career guidance, and admissions support</p>
           <div className="flex items-center gap-4">
@@ -105,7 +105,7 @@ export function SiteHeader() {
                         <Link
                           key={service.title}
                           href={service.href}
-                          className="overflow-hidden rounded-xl border border-border bg-[#f7f9ff] transition-colors hover:border-primary/40 hover:bg-white"
+                          className="overflow-hidden rounded-xl border border-border bg-[#f7f4ee] transition-colors hover:border-primary/40 hover:bg-white"
                         >
                           <span className="relative block h-20">
                             <Image
@@ -138,7 +138,7 @@ export function SiteHeader() {
             <Phone className="size-4 shrink-0" aria-hidden />
             {site.phone}
           </a>
-          <LinkButton href="/contact" className="hidden h-11 whitespace-nowrap rounded-full bg-[#ff6a56] px-4 text-white hover:bg-[#ff6a56]/90 sm:inline-flex">
+          <LinkButton href="/contact" className="hidden h-11 whitespace-nowrap rounded-full bg-[#1f6b5c] px-4 text-white hover:bg-[#1f6b5c]/90 sm:inline-flex">
             Enquire now
           </LinkButton>
           <Sheet>

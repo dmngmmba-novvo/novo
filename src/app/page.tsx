@@ -42,13 +42,13 @@ const scenes = [
 export default function HomePage() {
   return (
     <HomeMotion>
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f4f7ff_0%,#ffffff_72%)]">
-        <div className="pointer-events-none absolute -left-16 top-10 size-56 rounded-full bg-[#fdaf4d]/30 blur-3xl" />
-        <div className="pointer-events-none absolute -right-10 top-24 size-64 rounded-full bg-[#226cf5]/20 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 left-1/3 size-40 rounded-full bg-[#ff6a56]/15 blur-3xl" />
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f6f3ec_0%,#ffffff_72%)]">
+        <div className="pointer-events-none absolute -left-16 top-10 size-56 rounded-full bg-[#d4b06a]/30 blur-3xl" />
+        <div className="pointer-events-none absolute -right-10 top-24 size-64 rounded-full bg-[#246c60]/20 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-0 left-1/3 size-40 rounded-full bg-[#1f6b5c]/15 blur-3xl" />
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:py-16">
           <div>
-            <p className="hero-kicker inline-flex rounded-full bg-[#ffe7c9] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#9a5b10]">
+            <p className="hero-kicker inline-flex rounded-full bg-[#f4ead4] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#7a5a28]">
               Study abroad · Career architect · Admissions
             </p>
             <h1 className="hero-title mt-5 text-4xl leading-[1.05] tracking-tight text-ink sm:text-6xl">
@@ -59,7 +59,7 @@ export default function HomePage() {
               from counselling to admission, travel, and arrival support.
             </p>
             <div className="hero-actions mt-7 flex flex-wrap gap-3">
-              <LinkButton href="/contact" className="h-12 rounded-full bg-[#ff6a56] px-5 text-base text-white hover:bg-[#ff6a56]/90">
+              <LinkButton href="/contact" className="h-12 rounded-full bg-[#1f6b5c] px-5 text-base text-white hover:bg-[#1f6b5c]/90">
                 Start an enquiry
               </LinkButton>
               <LinkButton href="/study-abroad" variant="outline" className="h-12 rounded-full px-5 text-base">
@@ -91,7 +91,7 @@ export default function HomePage() {
             </dl>
           </div>
           <div className="relative pb-8 pr-2 sm:pb-10">
-            <div className="hero-photo relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_30px_80px_-40px_rgba(22,58,138,0.7)] sm:aspect-[5/4] lg:aspect-[4/5]">
+            <div className="hero-photo relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_30px_80px_-40px_rgba(12,60,60,0.7)] sm:aspect-[5/4] lg:aspect-[4/5]">
               <Image
                 src="/images/scenes/hero-campus.jpg"
                 alt="Students walking together across a university campus"
@@ -100,8 +100,8 @@ export default function HomePage() {
                 className="hero-photo-img object-cover object-center"
                 sizes="(min-width: 1024px) 42vw, 90vw"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#163a8a]/90 to-transparent p-5 text-white">
-                <p className="text-xs uppercase tracking-[0.16em] text-[#fdaf4d]">Study abroad</p>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0c3c3c]/90 to-transparent p-5 text-white">
+                <p className="text-xs uppercase tracking-[0.16em] text-[#d4b06a]">Study abroad</p>
                 <p className="mt-1 text-2xl font-bold">A clearer path from counselling to campus.</p>
               </div>
             </div>
@@ -152,14 +152,14 @@ export default function HomePage() {
               className="object-cover"
               sizes="(min-width: 1280px) 1200px, 100vw"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#163a8a]/90 via-[#163a8a]/55 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0c3c3c]/90 via-[#0c3c3c]/55 to-transparent" />
             <div className="relative flex min-h-[18rem] max-w-xl flex-col justify-end p-6 text-white sm:min-h-[22rem] sm:p-10">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#fdaf4d]">Start with a conversation</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#d4b06a]">Start with a conversation</p>
               <h2 className="mt-2 text-3xl tracking-tight sm:text-4xl">A plan that fits the student, the course, and the country.</h2>
               <p className="mt-3 text-sm leading-6 text-white/85">
                 Families can compare study abroad, India admissions, medical pathways, and online courses before any application starts.
               </p>
-              <LinkButton href="/contact" className="mt-5 h-11 w-fit rounded-full bg-[#ff6a56] px-5 text-white hover:bg-[#ff6a56]/90">
+              <LinkButton href="/contact" className="mt-5 h-11 w-fit rounded-full bg-[#1f6b5c] px-5 text-white hover:bg-[#1f6b5c]/90">
                 Book a first conversation
               </LinkButton>
             </div>
@@ -185,7 +185,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#f4f7ff] py-14">
+      <section className="bg-[#f6f3ec] py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -207,7 +207,7 @@ export default function HomePage() {
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(min-width: 1024px) 33vw, 100vw"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#163a8a]/80 to-transparent p-4">
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0c3c3c]/80 to-transparent p-4">
                     <h3 className="text-xl font-bold text-white">{service.title}</h3>
                   </div>
                 </div>
@@ -221,13 +221,13 @@ export default function HomePage() {
           <h3 className="rise mt-10 text-2xl font-bold">Add-on services</h3>
           <div className="mt-4 grid gap-4 md:grid-cols-3">
             {addOnServices.map((service) => (
-              <Link key={service.title} href={service.href} className="rise group overflow-hidden rounded-[1.4rem] bg-[#ffe7c9] shadow-sm transition-transform hover:-translate-y-1">
+              <Link key={service.title} href={service.href} className="rise group overflow-hidden rounded-[1.4rem] bg-[#f4ead4] shadow-sm transition-transform hover:-translate-y-1">
                 <div className="relative h-40 overflow-hidden">
                   <Image src={service.image} alt={service.alt} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(min-width: 768px) 33vw, 100vw" />
                 </div>
                 <div className="p-5">
                   <h4 className="text-lg font-bold">{service.title}</h4>
-                  <p className="mt-2 text-sm leading-6 text-[#6a4310]">{service.copy}</p>
+                  <p className="mt-2 text-sm leading-6 text-[#6d5224]">{service.copy}</p>
                 </div>
               </Link>
             ))}
@@ -239,13 +239,13 @@ export default function HomePage() {
         <p className="rise text-xs font-semibold uppercase tracking-[0.16em] text-primary">Our workflow</p>
         <h2 className="rise mt-2 text-3xl tracking-tight sm:text-4xl">From the first enquiry to arrival.</h2>
         <div className="journey-track relative mt-6">
-          <div className="mb-4 h-1 overflow-hidden rounded-full bg-[#dbe8ff]">
-            <div className="journey-progress h-full origin-left rounded-full bg-[#ff6a56]" />
+          <div className="mb-4 h-1 overflow-hidden rounded-full bg-[#e4efeb]">
+            <div className="journey-progress h-full origin-left rounded-full bg-[#1f6b5c]" />
           </div>
           <ol className="grid gap-3 md:grid-cols-3">
             {workflow.map((item) => (
               <li key={item.step} className="rise rounded-2xl border border-border bg-white p-5 shadow-sm">
-                <p className="inline-flex rounded-full bg-[#ffdcd8] px-2.5 py-1 text-sm font-bold text-[#ff6a56]">{item.step}</p>
+                <p className="inline-flex rounded-full bg-[#f3ead6] px-2.5 py-1 text-sm font-bold text-[#1f6b5c]">{item.step}</p>
                 <h3 className="mt-3 text-xl font-bold">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.copy}</p>
               </li>
@@ -254,14 +254,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#163a8a] py-14 text-white">
+      <section className="bg-[#0c3c3c] py-14 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#fdaf4d]">Our USPs</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#d4b06a]">Our USPs</p>
           <h2 className="mt-2 text-3xl tracking-tight sm:text-4xl">Why families start here.</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {usps.map((item, index) => (
               <article key={item.title} className="rise rounded-2xl bg-white/10 p-5">
-                <p className="text-sm font-bold text-[#fdaf4d]">0{index + 1}</p>
+                <p className="text-sm font-bold text-[#d4b06a]">0{index + 1}</p>
                 <h3 className="mt-1 text-xl font-bold">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-white/80">{item.copy}</p>
               </article>
@@ -271,7 +271,7 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="rise grid overflow-hidden rounded-[1.6rem] bg-[#dbe8ff] shadow-sm lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="rise grid overflow-hidden rounded-[1.6rem] bg-[#e4efeb] shadow-sm lg:grid-cols-[0.9fr_1.1fr]">
           <div className="relative min-h-56">
             <Image src="/images/services/ielts-prep.jpg" alt="Online IELTS preparation at a study desk" fill className="object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />
           </div>
@@ -314,12 +314,12 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto grid max-w-7xl items-start gap-8 px-4 pb-20 sm:px-6 lg:grid-cols-2">
-        <div className="rise overflow-hidden rounded-[1.6rem] bg-[#163a8a] text-white">
+        <div className="rise overflow-hidden rounded-[1.6rem] bg-[#0c3c3c] text-white">
           <div className="relative h-44">
             <Image src="/images/services/india-admissions.jpg" alt="Students at a university campus entrance" fill className="object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />
           </div>
           <div className="p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#fdaf4d]">Enquiry form</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#d4b06a]">Enquiry form</p>
             <h2 className="mt-2 text-3xl tracking-tight sm:text-4xl">Tell us what you want to study, and where.</h2>
             <p className="mt-4 text-sm leading-7 text-white/80">
               Call {site.phone}, WhatsApp the same number, or email {site.workEmail}. {tabCountries.length} destinations
