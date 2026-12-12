@@ -40,7 +40,7 @@ export default function CareerPage() {
       <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
         <div className="grid gap-3 md:grid-cols-2">
           {steps.map(([title, copy], index) => (
-            <article key={title} className="rounded-2xl border border-border bg-card p-5">
+            <article key={title} className="rise rounded-2xl border border-border bg-card p-5">
               <p className="font-heading text-3xl text-gold">0{index + 1}</p>
               <h2 className="mt-1 font-heading text-2xl">{title}</h2>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p>

@@ -26,7 +26,7 @@ export default function FranchisePage() {
           ["What a conversation covers", "Territory, the services you want to offer, training, and how enquiries would be supported."],
           ["How to begin", `Send a franchise enquiry or call ${site.phone}. Terms are discussed directly; this page does not publish a fee.`],
         ].map(([title, copy]) => (
-          <article key={title} className="rounded-2xl border border-border bg-card p-5">
+          <article key={title} className="rise rounded-2xl border border-border bg-card p-5">
             <h2 className="font-heading text-2xl">{title}</h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p>
           </article>

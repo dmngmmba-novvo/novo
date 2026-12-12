@@ -180,3 +180,80 @@ export const skills = [
   "Book writing",
   "Claude",
 ];
+
+export const audiences = [
+  {
+    title: "After Class 10",
+    copy: "Stream choice is easier when subjects, temperament, and the exams ahead are discussed together, before a branch is locked in.",
+  },
+  {
+    title: "After Class 12",
+    copy: "Families comparing India, overseas study, and medical pathways can sort profile, budget, and intake timing in one conversation.",
+  },
+  {
+    title: "Graduates",
+    copy: "A master's shortlist works better when the course is matched to direction, scholarships, and the country rules that apply that year.",
+  },
+  {
+    title: "Career change",
+    copy: "Professionals weighing a new field can use a counselling session to test fit before committing time and fees.",
+  },
+];
+
+export const firstVisit = [
+  {
+    title: "What to bring",
+    copy: "Recent mark sheets, a rough budget, and any countries, courses, or colleges already under discussion. Parents are welcome.",
+  },
+  {
+    title: "What is discussed",
+    copy: "Stage, subjects, preferred study place, exam status, and the life the student wants after the degree.",
+  },
+  {
+    title: "What you leave with",
+    copy: "A clearer next step: counselling, a shortlist review, test preparation, or a document checklist for the chosen path.",
+  },
+];
+
+export const documents = [
+  "Academic transcripts and mark sheets",
+  "Passport copies, when overseas study is likely",
+  "English-test scores, if already taken",
+  "A statement of purpose or essay draft",
+  "Letters of recommendation, where the university asks",
+  "Financial papers needed for scholarships or an education loan",
+];
+
+export const afterOffer = [
+  {
+    title: "Offer review",
+    copy: "Compare the admitted programme, fees, and conditions before the family accepts.",
+  },
+  {
+    title: "Visa file",
+    copy: "Guidance on the documents and interview practice the destination asks for.",
+  },
+  {
+    title: "Before travel",
+    copy: "A pre-departure briefing covering arrival, study expectations, and the first weeks away.",
+  },
+  {
+    title: "Stay reachable",
+    copy: "The Panipat desk remains available by phone and WhatsApp while plans are still moving.",
+  },
+];
+
+export const examSupport = [
+  {
+    title: "IELTS preparation",
+    copy: "Training aimed at the score the chosen universities actually ask for, rather than a generic target.",
+  },
+  {
+    title: "Online test series",
+    copy: "Timed papers, study materials, and guidance while a student builds consistency for a competitive exam.",
+  },
+  {
+    title: "When the plan changes",
+    copy: "Results can reopen the country or course discussion. A counsellor can help read the score against the original shortlist.",
+  },
+];

@@ -32,7 +32,7 @@ export default function StudyAbroadPage() {
       <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {includes.map(([title, copy]) => (
-            <article key={title} className="rounded-2xl border border-border bg-card p-5">
+            <article key={title} className="rise rounded-2xl border border-border bg-card p-5">
               <h2 className="font-heading text-2xl">{title}</h2>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p>
             </article>

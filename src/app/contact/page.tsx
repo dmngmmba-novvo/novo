@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:py-16">
-      <div>
+      <div className="page-enter">
         <p className="text-xs uppercase tracking-[0.18em] text-gold">Contact</p>
         <h1 className="mt-2 font-heading text-4xl tracking-tight sm:text-6xl">
           Book the conversation.

@@ -93,6 +93,16 @@
   }
 }
 
+.dest-pin {
+  overflow-x: auto;
+}
+
+@media (min-width: 1024px) {
+  .dest-pin {
+    overflow: hidden;
+  }
+}
+
 .grain {
   position: relative;
 }

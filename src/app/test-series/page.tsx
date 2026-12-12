@@ -25,7 +25,7 @@ export default function TestSeriesPage() {
           ["Study materials", "Notes and practice sets chosen to support the weak areas a test reveals."],
           ["Guidance", "A counsellor can help interpret results and decide whether the exam plan should change."],
         ].map(([title, copy]) => (
-          <article key={title} className="rounded-2xl border border-border bg-card p-5">
+          <article key={title} className="rise rounded-2xl border border-border bg-card p-5">
             <h2 className="font-heading text-2xl">{title}</h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p>
           </article>

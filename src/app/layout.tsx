@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Newsreader, Source_Sans_3 } from "next/font/google";
+import { PageMotion } from "@/components/motion/page-motion";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/content";
@@ -40,9 +42,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <ScrollProgress />
         <SiteHeader />
         <main id="main" className="flex-1">
-          {children}
+          <PageMotion>{children}</PageMotion>
         </main>
         <SiteFooter />
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-[#f6f3ec]/95 p-2 backdrop-blur md:hidden">

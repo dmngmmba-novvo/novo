@@ -1,0 +1,183 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
+
+export function HomeMotion({ children }: { children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setReady(true), 50);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  useGSAP(
+    () => {
+      if (!ready) return;
+      const scope = root.current;
+      if (!scope) return;
+
+      let mm: gsap.MatchMedia | undefined;
+      let frame = 0;
+      let cancelled = false;
+
+      const setup = () => {
+      if (cancelled) return;
+      mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(scope.querySelectorAll("[data-count]"), { clearProps: "all" });
+      });
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const title = scope.querySelector<HTMLElement>(".hero-title");
+        let split: SplitText | undefined;
+        if (title) {
+          split = SplitText.create(title, {
+            type: "words",
+            mask: "words",
+            aria: "auto",
+          });
+        }
+
+        const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+        intro.from(".hero-kicker", { y: 16, autoAlpha: 0, duration: 0.5 });
+        if (split) {
+          intro.from(
+            split.words,
+            { yPercent: 110, duration: 0.8, stagger: 0.035 },
+            "-=0.2",
+          );
+        }
+        intro
+          .from(".hero-copy", { y: 18, autoAlpha: 0, duration: 0.55 }, "-=0.45")
+          .from(".hero-actions", { y: 14, autoAlpha: 0, duration: 0.45 }, "-=0.3")
+          .from(".hero-stat", { y: 16, autoAlpha: 0, duration: 0.45, stagger: 0.08 }, "-=0.2")
+          .from(".hero-photo", { scale: 1.06, autoAlpha: 0, duration: 0.9 }, 0.15)
+          .from(".hero-float", { y: 18, autoAlpha: 0, duration: 0.5, stagger: 0.1 }, "-=0.45");
+
+        scope.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
+          const end = Number(el.dataset.count);
+          const suffix = el.dataset.suffix ?? "";
+          const finalText = el.dataset.final ?? el.textContent ?? "";
+          const counter = { n: 0 };
+          gsap.to(counter, {
+            n: end,
+            duration: 1.5,
+            delay: 0.45,
+            ease: "power2.out",
+            onUpdate: () => {
+              el.textContent = `${Math.round(counter.n).toLocaleString("en-IN")}${suffix}`;
+            },
+            onComplete: () => {
+              el.textContent = finalText;
+            },
+          });
+        });
+
+        gsap.to(".hero-photo-img", {
+          yPercent: 8,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".hero-photo",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        });
+
+        ScrollTrigger.batch(scope.querySelectorAll(".rise"), {
+          start: "top 88%",
+          once: true,
+          interval: 0.08,
+          batchMax: 6,
+          onEnter: (batch) => {
+            gsap.from(batch, {
+              y: 28,
+              autoAlpha: 0,
+              duration: 0.7,
+              stagger: 0.08,
+              ease: "power2.out",
+              overwrite: true,
+            });
+          },
+        });
+
+        const track = scope.querySelector<HTMLElement>(".marquee-track");
+        if (track) {
+          gsap.to(track, {
+            xPercent: -50,
+            duration: 28,
+            ease: "none",
+            repeat: -1,
+          });
+        }
+
+        const line = scope.querySelector(".journey-progress");
+        const journey = scope.querySelector(".journey-track");
+        if (line && journey) {
+          gsap.fromTo(
+            line,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: journey,
+                start: "top 75%",
+                end: "bottom 45%",
+                scrub: 0.5,
+              },
+            },
+          );
+        }
+
+        return () => {
+          split?.revert();
+        };
+      });
+
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        const pin = scope.querySelector<HTMLElement>(".dest-pin");
+        const track = scope.querySelector<HTMLElement>(".dest-track");
+        if (!pin || !track) return;
+        const distance = () => Math.max(0, track.scrollWidth - pin.clientWidth);
+        gsap.to(track, {
+          x: () => -distance(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: pin,
+            start: "top 14%",
+            end: () => `+=${Math.max(distance(), 1)}`,
+            pin: true,
+            scrub: 0.7,
+            invalidateOnRefresh: true,
+          },
+        });
+      });
+
+      const refresh = () => ScrollTrigger.refresh();
+      void document.fonts?.ready.then(refresh);
+      };
+
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(setup);
+      });
+
+      return () => {
+        cancelled = true;
+        cancelAnimationFrame(frame);
+        mm?.revert();
+      };
+    },
+    { scope: root, dependencies: [ready], revertOnUpdate: true },
+  );
+
+  return <div ref={root}>{children}</div>;
+}
