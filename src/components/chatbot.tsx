@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChatIcon, WhatsAppIcon } from "@/components/contact-icons";
 import { site } from "@/lib/content";
 
 const replies: Array<{ match: RegExp; answer: string }> = [
@@ -63,7 +64,10 @@ export function Chatbot() {
       {open ? (
         <div className="w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-border bg-white p-3 shadow-xl">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-sm font-semibold text-[#0c3c3c]">Novo assistant</p>
+            <p className="flex items-center gap-2 text-sm font-semibold text-[#0c3c3c]">
+              <ChatIcon className="size-4" />
+              Novo assistant
+            </p>
             <button type="button" className="text-sm text-muted-foreground" onClick={() => setOpen(false)}>
               Close
             </button>
@@ -103,8 +107,9 @@ export function Chatbot() {
             href={whatsappHref(input || lastQuestion)}
             target="_blank"
             rel="noreferrer"
-            className="mt-2 flex h-10 items-center justify-center rounded-full bg-[#1fad5a] text-sm font-semibold text-white"
+            className="mt-2 flex h-10 items-center justify-center gap-2 rounded-full bg-[#1fad5a] text-sm font-semibold text-white"
           >
+            <WhatsAppIcon className="size-4" />
             Continue on WhatsApp
           </a>
         </div>
@@ -115,16 +120,18 @@ export function Chatbot() {
           href={whatsappHref()}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex h-12 items-center rounded-full bg-[#1fad5a] px-4 text-sm font-semibold text-white shadow-lg"
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-[#1fad5a] px-4 text-sm font-semibold text-white shadow-lg"
         >
+          <WhatsAppIcon />
           WhatsApp us
         </a>
         <button
           type="button"
-          className="inline-flex h-12 items-center rounded-full bg-[#0c3c3c] px-4 text-sm font-semibold text-white shadow-lg"
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-[#0c3c3c] px-4 text-sm font-semibold text-white shadow-lg"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
         >
+          <ChatIcon />
           Chat
         </button>
       </div>

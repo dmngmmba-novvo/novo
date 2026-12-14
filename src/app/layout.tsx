@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { Chatbot } from "@/components/chatbot";
+import { WhatsAppIcon } from "@/components/contact-icons";
 import { PageMotion } from "@/components/motion/page-motion";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
@@ -54,8 +55,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="flex gap-2">
             <a
               href={site.whatsapp}
-              className="flex h-11 flex-1 items-center justify-center rounded-full bg-[#1fad5a] text-sm font-medium text-white"
+              className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[#1fad5a] text-sm font-medium text-white"
             >
+              <WhatsAppIcon className="size-4" />
               WhatsApp
             </a>
             <a
