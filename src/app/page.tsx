@@ -429,8 +429,34 @@ export default function HomePage() {
             . Include your city, the work you do with students, and how you would like to work with NovoEduversity.
           </p>
         </div>
-        <div className="relative min-h-56 overflow-hidden rounded-[1.6rem]">
-          <Image src="/images/presence.jpg" alt="A learning space used for partnership conversations" fill className="motion-photo object-cover" sizes="(min-width: 1024px) 36vw, 100vw" />
+        <div className="grid grid-cols-2 gap-3">
+          <div className="relative col-span-2 min-h-52 overflow-hidden rounded-[1.4rem] sm:min-h-60">
+            <Image
+              src="/images/partners/partnership-meeting.jpg"
+              alt="Education professionals reviewing counselling notes together"
+              fill
+              className="motion-photo object-cover"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+            />
+          </div>
+          <div className="relative min-h-36 overflow-hidden rounded-[1.2rem] sm:min-h-44">
+            <Image
+              src="/images/partners/partner-counselling.jpg"
+              alt="A counsellor speaking with a student and a parent"
+              fill
+              className="motion-photo object-cover"
+              sizes="(min-width: 1024px) 20vw, 50vw"
+            />
+          </div>
+          <div className="relative min-h-36 overflow-hidden rounded-[1.2rem] sm:min-h-44">
+            <Image
+              src="/images/partners/partner-team.jpg"
+              alt="An education team planning student support together"
+              fill
+              className="motion-photo object-cover"
+              sizes="(min-width: 1024px) 20vw, 50vw"
+            />
+          </div>
         </div>
       </section>
 
