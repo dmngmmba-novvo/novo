@@ -47,7 +47,7 @@ export function SiteHeader() {
               NovoEduversity
             </span>
             <span className="block whitespace-nowrap text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-              Global Education Architect
+              Global Career Architect
             </span>
           </span>
         </Link>
