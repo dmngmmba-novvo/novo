@@ -21,7 +21,7 @@ export function SiteFooter() {
         <div>
           <p className="text-xs uppercase tracking-[0.16em] text-[#d4b06a]">Explore</p>
           <ul className="mt-3 space-y-2 text-sm">
-            {nav.map((item) => (
+            {[{ href: "/programs", label: "Study directions" }, ...nav].map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="hover:underline">
                   {item.label}

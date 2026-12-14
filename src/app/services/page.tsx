@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { addOnServices, servicesOffered, workflow } from "@/lib/content";
+import { LinkButton } from "@/components/link-button";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -13,6 +14,11 @@ export default function ServicesPage() {
     <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <p className="page-enter text-xs font-semibold uppercase tracking-[0.16em] text-primary">Our services</p>
       <h1 className="page-enter mt-2 text-4xl tracking-tight sm:text-5xl">Support from counselling to arrival.</h1>
+      <div className="mt-4">
+        <LinkButton href="/programs" variant="outline" className="h-11 rounded-full px-4">
+          Explore study directions
+        </LinkButton>
+      </div>
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {servicesOffered.map((service) => (
           <Link key={service.title} href={service.href} className="rise overflow-hidden rounded-2xl border border-border bg-white">
