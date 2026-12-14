@@ -104,11 +104,12 @@ export default function HomePage() {
                 See services
               </LinkButton>
             </div>
-            <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               {[
-                ["52", "Destinations", "52", ""],
+                ["41", "Destinations", "41+", "+"],
                 ["1000", "Universities listed", "1,000+", "+"],
                 ["25", "Years of guidance", "25+", "+"],
+                ["5", "Students guided", "5k+", "k+"],
                 ["", "IELTS preparation", "Online", ""],
               ].map(([count, label, finalText, suffix]) => (
                 <div key={label} className="hero-stat border-l border-[#d4b06a]/50 px-3 py-1">
