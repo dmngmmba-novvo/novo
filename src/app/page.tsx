@@ -8,7 +8,6 @@ import { LinkButton } from "@/components/link-button";
 import { PathFinder } from "@/components/path-finder";
 import { FaqShowcase, homeFaqs } from "@/components/faq-showcase";
 import { ProgramExplorer } from "@/components/program-explorer";
-import { guidanceSteps } from "@/lib/programs";
 import { tabCountries } from "@/lib/countries";
 import { addOnServices, servicesOffered, site, usps, workflow } from "@/lib/content";
 
@@ -204,15 +203,6 @@ export default function HomePage() {
         <div className="mt-6">
           <ProgramExplorer limit={6} />
         </div>
-        <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {guidanceSteps.map((item) => (
-            <li key={item.step} className="border-t border-[#d4b06a] pt-3">
-              <p className="text-sm font-bold text-[#c6a15a]">{item.step}</p>
-              <h3 className="mt-1 text-lg font-bold text-[#0c3c3c]">{item.title}</h3>
-              <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.copy}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section className="bg-[#f6f3ec] py-16">
