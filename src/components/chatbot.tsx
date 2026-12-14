@@ -43,10 +43,7 @@ export function Chatbot() {
   const [messages, setMessages] = useState<string[]>([
     "Hello. Ask about countries, IELTS, services, or how to contact the desk.",
   ]);
-  const lastQuestion = [...messages].reverse().find((_, index, list) => {
-    const originalIndex = messages.length - 1 - index;
-    return originalIndex % 2 === 1;
-  });
+  const lastQuestion = messages.filter((_, index) => index % 2 === 1).at(-1);
 
   function send() {
     const text = input.trim();
