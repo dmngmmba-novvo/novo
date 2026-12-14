@@ -104,24 +104,33 @@ export default function HomePage() {
                 See services
               </LinkButton>
             </div>
-            <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <dl className="mt-8 grid grid-cols-2 overflow-hidden rounded-2xl border border-[#d4b06a]/25 bg-white/[0.04] md:grid-cols-5">
               {[
                 ["41", "Destinations", "41+", "+"],
                 ["1000", "Universities listed", "1,000+", "+"],
                 ["25", "Years of guidance", "25+", "+"],
                 ["5", "Students guided", "5k+", "k+"],
                 ["", "IELTS preparation", "Online", ""],
-              ].map(([count, label, finalText, suffix]) => (
-                <div key={label} className="hero-stat border-l border-[#d4b06a]/50 px-3 py-1">
-                  <dt className="text-xs text-white/65">{label}</dt>
+              ].map(([count, label, finalText, suffix], index) => (
+                <div
+                  key={label}
+                  className={`hero-stat flex min-h-[6.25rem] flex-col justify-center px-4 py-4 ${
+                    index > 0 ? "border-t border-white/10 md:border-t-0 md:border-l" : ""
+                  } ${index === 1 ? "border-l border-t-0 border-white/10 md:border-l" : ""} ${
+                    index === 3 ? "border-l border-white/10" : ""
+                  } ${index === 4 ? "col-span-2 border-t border-white/10 md:col-span-1 md:border-t-0 md:border-l" : ""}`}
+                >
                   <dd
-                    className="text-2xl font-bold text-[#f0d7a4]"
+                    className="text-[1.7rem] font-semibold leading-none tracking-tight text-[#f0d7a4]"
                     data-count={count || undefined}
                     data-suffix={suffix || undefined}
                     data-final={finalText}
                   >
                     {finalText}
                   </dd>
+                  <dt className="mt-2 min-h-8 text-[11px] font-medium uppercase leading-4 tracking-[0.12em] text-white/70">
+                    {label}
+                  </dt>
                 </div>
               ))}
             </dl>
