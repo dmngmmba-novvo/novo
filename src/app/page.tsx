@@ -7,8 +7,6 @@ import { TestimonialSlider } from "@/components/testimonial-slider";
 import { LinkButton } from "@/components/link-button";
 import { PathFinder } from "@/components/path-finder";
 import { FaqShowcase, homeFaqs } from "@/components/faq-showcase";
-import { ProgramExplorer } from "@/components/program-explorer";
-import { guidanceSteps } from "@/lib/programs";
 import { tabCountries } from "@/lib/countries";
 import { addOnServices, servicesOffered, site, usps, workflow } from "@/lib/content";
 
@@ -186,33 +184,6 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Study directions</p>
-            <h2 className="mt-2 text-3xl tracking-tight sm:text-4xl">Start with the subject, then choose the route.</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-              Filter by interest to see who a direction suits and what to prepare before counselling.
-            </p>
-          </div>
-          <Link href="/programs" className="text-sm font-semibold text-primary hover:underline">
-            See every direction
-          </Link>
-        </div>
-        <div className="mt-6">
-          <ProgramExplorer limit={6} />
-        </div>
-        <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {guidanceSteps.map((item) => (
-            <li key={item.step} className="border-t border-[#d4b06a] pt-3">
-              <p className="text-sm font-bold text-[#c6a15a]">{item.step}</p>
-              <h3 className="mt-1 text-lg font-bold text-[#0c3c3c]">{item.title}</h3>
-              <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.copy}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section className="bg-[#f6f3ec] py-16">
