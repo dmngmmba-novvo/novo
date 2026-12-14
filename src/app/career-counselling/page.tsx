@@ -32,7 +32,14 @@ export default function CareerPage() {
     <>
       <PageHero
         kicker="Career architect · NeuroGlyph-MBA"
-        title="Decode the blueprint, then choose the path."
+        title={
+          <>
+            Understand Yourself. Discover Your Direction.
+            <br />
+            Build Your Future with NeuroGlyph-MBA.
+          </>
+        }
+        titleClassName="mt-3 font-heading text-3xl leading-[1.12] tracking-tight sm:text-5xl"
         copy="NeuroGlyph-MBA combines dermatoglyphics, brain-lobe mapping, and psychometric intelligence so students and professionals can see a direction with more confidence."
         image="/images/blueprint.jpg"
         alt="Visual of a fingerprint and brain used to represent career blueprint work"
