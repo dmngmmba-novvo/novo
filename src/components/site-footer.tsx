@@ -17,6 +17,13 @@ export function SiteFooter() {
             Career architecture, study abroad, India admissions, and preparation support for students and families.
           </p>
           <p className="mt-4 text-sm leading-6 text-white/80">{site.address}</p>
+          <a
+            href="/NovoEduversity-website-content.docx"
+            download="NovoEduversity-website-content.docx"
+            className="mt-4 inline-flex text-sm font-semibold text-[#d4b06a] hover:underline"
+          >
+            Download website content
+          </a>
         </div>
         <div>
           <p className="text-xs uppercase tracking-[0.16em] text-[#d4b06a]">Explore</p>
