@@ -257,7 +257,7 @@ export default function StudyAbroadPage() {
         <FaqShowcase
           eyebrow="Study abroad questions"
           title="Answers families check before they apply."
-          copy="Search the study abroad questions, or narrow them by topic."
+          copy="Open a question to read a short answer."
           items={bookletFaqs.map((item) => ({
             q: item.q,
             a: item.a,

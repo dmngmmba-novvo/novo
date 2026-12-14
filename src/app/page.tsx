@@ -383,7 +383,7 @@ export default function HomePage() {
         <FaqShowcase
           eyebrow="Common questions"
           title="What families usually ask first."
-          copy="Filter by topic, search a word, and open the answer that matches the decision in front of you."
+          copy="Open a question to read a short answer."
           items={homeFaqs}
         />
       </div>
