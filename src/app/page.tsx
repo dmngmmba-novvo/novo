@@ -352,20 +352,28 @@ export default function HomePage() {
       </section>
 
       <section className="bg-[#f7f4ee] py-16">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="relative min-h-80 overflow-hidden rounded-[1.6rem]">
-            <Image src="/images/blueprint.jpg" alt="A career blueprint illustration" fill className="motion-photo object-cover" sizes="(min-width: 1024px) 32vw, 100vw" />
+        <div className="mx-auto grid max-w-7xl items-stretch gap-8 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+          <div className="relative min-h-72 overflow-hidden rounded-[1.6rem] lg:min-h-full">
+            <Image
+              src="/images/scenes/counselling.jpg"
+              alt="A counsellor discussing study options with a student"
+              fill
+              className="motion-photo object-cover"
+              sizes="(min-width: 1024px) 36vw, 100vw"
+            />
           </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Our USPs</p>
-            <h2 className="mt-2 text-3xl tracking-tight sm:text-4xl">Why families start here.</h2>
-            <ol className="mt-6 space-y-5">
+          <div className="flex flex-col justify-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Why choose NovoEduversity</p>
+            <h2 className="mt-2 max-w-xl text-3xl tracking-tight text-[#0c3c3c] sm:text-4xl">
+              Your study abroad journey begins with a clear plan.
+            </h2>
+            <ol className="mt-6 divide-y divide-[#e4dccb] border-y border-[#e4dccb]">
               {usps.map((item, index) => (
-                <li key={item.title} className="rise grid gap-2 sm:grid-cols-[3rem_1fr]">
-                  <span className="text-2xl font-bold text-[#c6a15a]">0{index + 1}</span>
+                <li key={item.title} className="rise grid gap-2 py-4 sm:grid-cols-[2.75rem_1fr] sm:gap-3">
+                  <span className="text-lg font-bold tracking-tight text-[#c6a15a]">0{index + 1}</span>
                   <span>
-                    <span className="block text-xl font-bold text-[#0c3c3c]">{item.title}</span>
-                    <span className="mt-1 block text-sm leading-6 text-muted-foreground">{item.copy}</span>
+                    <span className="block text-lg font-bold leading-6 text-[#0c3c3c]">{item.title}</span>
+                    <span className="mt-1 block max-w-2xl text-sm leading-6 text-muted-foreground">{item.copy}</span>
                   </span>
                 </li>
               ))}

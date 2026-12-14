@@ -102,10 +102,22 @@ export const workflow = [
 ];
 
 export const usps = [
-  { title: "Counselling before the brochure", copy: "Career Architect work looks at how the student learns before a country is treated as the answer." },
-  { title: "A country list with university counts", copy: "Each destination shows how many universities are listed, so the comparison starts with scale as well as preference." },
-  { title: "Support after the offer", copy: "Loan guidance, tickets, and hostel or hotel booking abroad sit beside admissions work." },
-  { title: "India and overseas together", copy: "Study abroad, India admissions, medical admissions, and online courses can be compared in one conversation." },
+  {
+    title: "Career counselling shaped around the student",
+    copy: "Academic background, interests, and career goals are understood first, then suitable study destinations are explored.",
+  },
+  {
+    title: "Country and university choices, compared carefully",
+    copy: "Countries, universities, courses, tuition, and scholarship options are compared so the family can decide with the facts in view.",
+  },
+  {
+    title: "Guidance from application through to the visa",
+    copy: "Support continues through university applications, documents, and visa preparation.",
+  },
+  {
+    title: "Help that continues after the admission",
+    copy: "Education loan guidance, travel planning, and accommodation arrangements stay available for the study journey.",
+  },
 ];
 
 export const interests = [
