@@ -292,6 +292,48 @@ export const testimonials = [
     name: "Karim Virwani",
     role: "Study abroad",
   },
+  {
+    quote:
+      "The first conversation started with how I learn, then moved to subjects and countries. That order made the shortlist easier to trust.",
+    name: "Ananya Sharma",
+    role: "Career architect",
+  },
+  {
+    quote:
+      "IELTS practice was planned around the score my universities asked for, so the sessions felt tied to the application.",
+    name: "Rohan Mehta",
+    role: "IELTS preparation",
+  },
+  {
+    quote:
+      "We compared the United Kingdom and Canada side by side, including fees, intakes, and the documents each route needed.",
+    name: "Priya Nair",
+    role: "Study abroad",
+  },
+  {
+    quote:
+      "Medical guidance started with recognition and the full cost of the course, which helped our family decide before any form was filled.",
+    name: "Aditya Rao",
+    role: "Medical admissions",
+  },
+  {
+    quote:
+      "As a parent, I could join the first call. The team explained the budget, the timeline, and what could not be promised.",
+    name: "Meera Kapoor",
+    role: "Parent conversation",
+  },
+  {
+    quote:
+      "India admission support helped us compare a campus programme with an online option before choosing the one that fitted the year.",
+    name: "Kabir Singh",
+    role: "India admissions",
+  },
+  {
+    quote:
+      "Loan, ticket, and first-stay questions were answered in the same plan as the university shortlist, which saved us a second search.",
+    name: "Neha Gupta",
+    role: "Travel support",
+  },
 ];
 
 export const faqs = [
