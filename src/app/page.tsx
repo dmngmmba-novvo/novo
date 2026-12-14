@@ -82,8 +82,12 @@ export default function HomePage() {
             <p className="hero-kicker inline-flex rounded-full border border-[#d4b06a]/40 bg-[#d4b06a]/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#f0d7a4]">
               Study abroad · Career architect · Admissions
             </p>
-            <h1 className="hero-title mt-5 text-4xl leading-[1.05] tracking-tight text-white sm:text-6xl">
-              Choose the country, then the university that fits.
+            <h1 className="hero-title mt-5 text-4xl leading-[1.08] tracking-tight text-white sm:text-5xl">
+              Discover Potential.
+              <br />
+              Design Careers.
+              <br />
+              Create Global Opportunities.
             </h1>
             <p className="hero-copy mt-5 max-w-xl text-base leading-7 text-white/80 sm:text-lg">
               NovoEduversity helps students compare destinations, prepare for IELTS online, and move
