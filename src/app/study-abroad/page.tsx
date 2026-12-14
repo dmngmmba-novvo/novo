@@ -53,7 +53,7 @@ export default function StudyAbroadPage() {
         </div>
         <div className="page-enter relative min-h-72 overflow-hidden rounded-[1.6rem]">
           <Image
-            src="/images/scenes/hero-campus.jpg"
+            src="/images/students.jpg"
             alt="Students walking together across a university campus"
             fill
             className="object-cover"

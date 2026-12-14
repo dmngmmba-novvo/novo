@@ -101,21 +101,45 @@ export function HomeMotion({ children }: { children: ReactNode }) {
           },
         });
 
-        scope.querySelectorAll<HTMLElement>(".scene-photo").forEach((image) => {
+        scope.querySelectorAll<HTMLElement>(".motion-photo").forEach((image) => {
           gsap.fromTo(
             image,
-            { scale: 1.12 },
+            { scale: 1.14, yPercent: -4 },
             {
               scale: 1,
+              yPercent: 4,
               ease: "none",
               scrollTrigger: {
-                trigger: image,
+                trigger: image.parentElement ?? image,
                 start: "top 95%",
-                end: "bottom 40%",
-                scrub: 0.5,
+                end: "bottom 20%",
+                scrub: 0.6,
               },
             },
           );
+        });
+
+        scope.querySelectorAll<HTMLElement>(".dest-tile").forEach((tile, index) => {
+          gsap.from(tile, {
+            clipPath: "inset(12% 12% 12% 12%)",
+            autoAlpha: 0,
+            duration: 0.9,
+            delay: index * 0.08,
+            ease: "power3.out",
+            scrollTrigger: { trigger: tile, start: "top 88%", once: true },
+          });
+        });
+
+        const hoverCleanupsEarly: Array<() => void> = [];
+        scope.querySelectorAll<HTMLElement>(".lift").forEach((item) => {
+          const enter = () => gsap.to(item, { y: -6, duration: 0.28, ease: "power2.out" });
+          const leave = () => gsap.to(item, { y: 0, duration: 0.28, ease: "power2.out" });
+          item.addEventListener("mouseenter", enter);
+          item.addEventListener("mouseleave", leave);
+          hoverCleanupsEarly.push(() => {
+            item.removeEventListener("mouseenter", enter);
+            item.removeEventListener("mouseleave", leave);
+          });
         });
 
         const hoverCleanups: Array<() => void> = [];
@@ -173,6 +197,7 @@ export function HomeMotion({ children }: { children: ReactNode }) {
         return () => {
           split?.revert();
           hoverCleanups.forEach((cleanup) => cleanup());
+          hoverCleanupsEarly.forEach((cleanup) => cleanup());
         };
       });
 

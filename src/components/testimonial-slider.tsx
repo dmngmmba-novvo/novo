@@ -7,8 +7,8 @@ import { testimonials } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 
 const portraits = [
-  "/images/services/career-architect.jpg",
-  "/images/services/study-abroad-service.jpg",
+  "/images/students.jpg",
+  "/images/global-learning.png",
 ];
 
 export function TestimonialSlider() {

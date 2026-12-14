@@ -36,6 +36,28 @@ export function PageMotion({ children }: { children: ReactNode }) {
             ease: "power2.out",
             clearProps: "transform,opacity,visibility",
           });
+          scope.querySelectorAll<HTMLElement>("main img, img").forEach((image) => {
+            if (image.closest("header, footer, .country-ribbon")) return;
+          });
+          gsap.utils.toArray<HTMLElement>(scope.querySelectorAll("img")).forEach((image) => {
+            if (image.closest("header") || image.closest(".country-ribbon") || image.closest("footer")) return;
+            const frame = image.parentElement;
+            if (!frame || frame.clientHeight < 80) return;
+            gsap.fromTo(
+              image,
+              { scale: 1.08 },
+              {
+                scale: 1,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: frame,
+                  start: "top 95%",
+                  end: "bottom 30%",
+                  scrub: 0.5,
+                },
+              },
+            );
+          });
           gsap.from(scope.querySelectorAll(".country-banner"), {
             y: 24,
             autoAlpha: 0,
