@@ -102,44 +102,6 @@
   overflow-x: auto;
 }
 
-.review-wall {
-  mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
-}
-
-.review-track {
-  animation: review-up 42s linear infinite;
-}
-
-.review-track-reverse {
-  animation: review-up 52s linear infinite reverse;
-}
-
-.review-wall:hover .review-track,
-.review-wall:hover .review-track-reverse,
-.review-wall:focus-within .review-track,
-.review-wall:focus-within .review-track-reverse {
-  animation-play-state: paused;
-}
-
-@keyframes review-up {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .review-motion {
-    display: none;
-  }
-  .review-static {
-    display: grid;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .country-ribbon {
     overflow-x: auto;
