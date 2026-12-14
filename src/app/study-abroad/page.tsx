@@ -3,6 +3,7 @@ import Image from "next/image";
 import { CountryBanner } from "@/components/country-banner";
 import { CountryRibbon } from "@/components/country-ribbon";
 import { EnquiryForm } from "@/components/enquiry-form";
+import { FaqShowcase } from "@/components/faq-showcase";
 import { LinkButton } from "@/components/link-button";
 import { countries, tabCountries } from "@/lib/countries";
 import {
@@ -34,6 +35,14 @@ const includes = [
   ["IELTS preparation", "Training aimed at the score the chosen universities actually ask for."],
   ["Visa and departure", "Visa guidance, mock interviews, and a briefing before travel."],
 ];
+
+function studyAbroadTopic(question: string) {
+  if (/scam|refus|guarantee/i.test(question)) return "Safety";
+  if (/scholarship|cost|fund/i.test(question)) return "Costs";
+  if (/visa|work|recogn/i.test(question)) return "Visa and work";
+  if (/IELTS|score|English/i.test(question)) return "Language";
+  return "Planning";
+}
 
 export default function StudyAbroadPage() {
   return (
@@ -244,17 +253,18 @@ export default function StudyAbroadPage() {
         </p>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6">
-        <h2 className="text-3xl font-bold">Study abroad questions</h2>
-        <div className="mt-5 grid gap-3 md:grid-cols-2">
-          {bookletFaqs.map((item) => (
-            <article key={item.q} className="rounded-2xl border border-border bg-white p-5">
-              <h3 className="text-lg font-bold">{item.q}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.a}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <div className="pb-12">
+        <FaqShowcase
+          eyebrow="Study abroad questions"
+          title="Answers families check before they apply."
+          copy="Search the study abroad questions, or narrow them by topic."
+          items={bookletFaqs.map((item) => ({
+            q: item.q,
+            a: item.a,
+            topic: studyAbroadTopic(item.q),
+          }))}
+        />
+      </div>
 
       <section className="mx-auto grid max-w-7xl gap-8 px-4 pb-20 sm:px-6 lg:grid-cols-2">
         <div>

@@ -1,24 +1,15 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { FaqShowcase, type FaqEntry } from "@/components/faq-showcase";
 import { faqs } from "@/lib/content";
+
+const items: FaqEntry[] = faqs.map((item) => ({ ...item, topic: "General" }));
 
 export function FaqList() {
   return (
-    <Accordion className="rounded-2xl border border-border bg-card px-4 sm:px-6">
-      {faqs.map((item) => (
-        <AccordionItem key={item.q} value={item.q}>
-          <AccordionTrigger className="py-4 text-base hover:no-underline">
-            {item.q}
-          </AccordionTrigger>
-          <AccordionContent className="pb-4 text-sm leading-6 text-muted-foreground">
-            {item.a}
-          </AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
+    <FaqShowcase
+      eyebrow="Common questions"
+      title="What families usually ask first."
+      copy="Search a topic, or open a question to read the answer."
+      items={items}
+    />
   );
 }

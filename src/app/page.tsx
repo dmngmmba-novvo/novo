@@ -6,6 +6,7 @@ import { HomeMotion } from "@/components/motion/home-motion";
 import { TestimonialSlider } from "@/components/testimonial-slider";
 import { LinkButton } from "@/components/link-button";
 import { PathFinder } from "@/components/path-finder";
+import { FaqShowcase, homeFaqs } from "@/components/faq-showcase";
 import { tabCountries } from "@/lib/countries";
 import { addOnServices, servicesOffered, site, usps, workflow } from "@/lib/content";
 
@@ -378,23 +379,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
-        <p className="rise text-xs font-semibold uppercase tracking-[0.16em] text-primary">Common questions</p>
-        <h2 className="rise mt-2 text-3xl tracking-tight">What families usually ask first.</h2>
-        <div className="mt-6 divide-y divide-[#e6e0d4] border-y border-[#e6e0d4]">
-          {[
-            ["When should planning start?", "Many families start 12 to 18 months before the intended intake, then check each university deadline."],
-            ["Is a scholarship guaranteed?", "No. Scholarships depend on each provider's criteria and should be applied for only through official channels."],
-            ["Can the team promise a visa?", "No. Guidance covers documents and preparation. Universities and governments make the decisions."],
-            ["Who can join the first conversation?", "Parents are welcome. Bring mark sheets if you have them, a rough budget, and any countries or courses already under discussion."],
-          ].map(([question, answer]) => (
-            <details key={question} className="rise group py-4">
-              <summary className="cursor-pointer list-none text-lg font-bold text-[#0c3c3c]">{question}</summary>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <div className="pb-16">
+        <FaqShowcase
+          eyebrow="Common questions"
+          title="What families usually ask first."
+          copy="Filter by topic, search a word, and open the answer that matches the decision in front of you."
+          items={homeFaqs}
+        />
+      </div>
 
       <section className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
