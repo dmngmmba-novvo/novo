@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import gsap from "gsap";
+import { useMemo, useState } from "react";
+import { ChevronDown } from "lucide-react";
 
 export type FaqEntry = {
   q: string;
@@ -24,7 +24,6 @@ export function FaqShowcase({
   const [topic, setTopic] = useState("All");
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(items[0]?.q ?? "");
-  const answerRef = useRef<HTMLDivElement>(null);
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -35,114 +34,89 @@ export function FaqShowcase({
     });
   }, [items, query, topic]);
 
-  const active = visible.find((item) => item.q === open) ?? visible[0];
-
-  useEffect(() => {
-    const node = answerRef.current;
-    if (!node || !active) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const tween = gsap.fromTo(
-      node,
-      { autoAlpha: 0, y: 16 },
-      { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" },
-    );
-    return () => {
-      tween.kill();
-    };
-  }, [active]);
-
   return (
-    <section className="relative overflow-hidden bg-[#0c3c3c] py-16 text-white">
-      <div className="pointer-events-none absolute -left-16 top-10 size-64 rounded-full bg-[#d4b06a]/15 blur-3xl" />
-      <div className="pointer-events-none absolute -right-10 bottom-0 size-72 rounded-full bg-[#1f6b5c]/50 blur-3xl" />
-      <div className="relative mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr]">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#d4b06a]">{eyebrow}</p>
-          <h2 className="mt-2 text-3xl tracking-tight sm:text-4xl">{title}</h2>
-          <p className="mt-3 max-w-md text-sm leading-6 text-white/75">{copy}</p>
-
-          <label className="mt-6 block text-sm font-medium text-white/80">
+    <section className="bg-[#f7f4ee] py-16 sm:py-20">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <div className="flex flex-col gap-6 border-b border-[#e0d8c8] pb-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1f6b5c]">{eyebrow}</p>
+            <h2 className="mt-2 text-3xl tracking-tight text-[#142422] sm:text-4xl">{title}</h2>
+            <p className="mt-3 text-sm leading-6 text-[#4d5f5a]">{copy}</p>
+          </div>
+          <label className="block w-full text-sm font-medium text-[#142422] lg:max-w-xs">
             Search questions
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Try scholarship, visa, or IELTS"
-              className="mt-2 h-12 w-full rounded-full border border-white/15 bg-white/10 px-4 text-sm text-white outline-none placeholder:text-white/45 focus:border-[#d4b06a]"
+              placeholder="Search by keyword"
+              className="mt-2 h-11 w-full rounded-lg border border-[#ddd6c8] bg-white px-3 text-sm text-[#142422] outline-none placeholder:text-[#7a8a85] focus:border-[#1f6b5c]"
             />
           </label>
-
-          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Question topics">
-            {topics.map((item) => (
-              <button
-                key={item}
-                type="button"
-                aria-pressed={topic === item}
-                onClick={() => setTopic(item)}
-                className={`min-h-10 rounded-full px-3 text-sm font-semibold transition-colors ${
-                  topic === item ? "bg-[#d4b06a] text-[#0c3c3c]" : "bg-white/10 text-white hover:bg-white/15"
-                }`}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-6 hidden rounded-[1.6rem] border border-white/10 bg-white/5 p-6 lg:block">
-            {active ? (
-              <div ref={answerRef} aria-live="polite">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#d4b06a]">{active.topic}</p>
-                <h3 className="mt-2 text-2xl font-bold leading-tight">{active.q}</h3>
-                <p className="mt-3 text-sm leading-7 text-white/80">{active.a}</p>
-              </div>
-            ) : (
-              <p className="text-sm leading-6 text-white/75">No question matches that search. Try a shorter word, or choose All.</p>
-            )}
-          </div>
         </div>
 
-        <div>
-          <p className="mb-3 text-sm text-white/65" aria-live="polite">
-            {visible.length} {visible.length === 1 ? "question" : "questions"}
-          </p>
+        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2" role="group" aria-label="Question topics">
+          {topics.map((item) => (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={topic === item}
+              onClick={() => {
+                setTopic(item);
+                setOpen("");
+              }}
+              className={`border-b-2 pb-1 text-sm font-semibold transition-colors ${
+                topic === item
+                  ? "border-[#c6a15a] text-[#0c3c3c]"
+                  : "border-transparent text-[#4d5f5a] hover:text-[#0c3c3c]"
+              }`}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+
+        <p className="sr-only" aria-live="polite">
+          {visible.length} {visible.length === 1 ? "question" : "questions"}
+        </p>
+
+        <div className="mt-6 overflow-hidden rounded-xl border border-[#e0d8c8] bg-white">
           {visible.length === 0 ? (
-            <p className="rounded-[1.4rem] border border-dashed border-white/20 px-5 py-8 text-sm leading-6 text-white/75 lg:hidden">
+            <p className="px-5 py-8 text-sm leading-6 text-[#4d5f5a]">
               No question matches that search. Try a shorter word, or choose All.
             </p>
           ) : (
-            <ul className="space-y-2">
-              {visible.map((item, index) => {
-                const selected = active?.q === item.q;
+            <ul>
+              {visible.map((item) => {
+                const selected = open === item.q;
+                const panelId = `faq-${item.q.replace(/[^a-zA-Z0-9]+/g, "-").toLowerCase()}`;
                 return (
-                  <li key={item.q}>
-                    <button
-                      type="button"
-                      aria-expanded={selected}
-                      onClick={() => setOpen(item.q)}
-                      className={`flex w-full items-start gap-3 rounded-[1.2rem] border px-4 py-4 text-left transition-colors ${
-                        selected
-                          ? "border-[#d4b06a] bg-[#f7f4ee] text-[#0c3c3c]"
-                          : "border-white/10 bg-white/5 text-white hover:bg-white/10"
-                      }`}
-                    >
-                      <span className={`mt-0.5 text-sm font-bold ${selected ? "text-[#9a7840]" : "text-[#d4b06a]"}`}>
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="flex-1">
-                        <span className="block text-base font-bold leading-6">{item.q}</span>
-                        <span className={`mt-1 block text-xs ${selected ? "text-[#6d5224]" : "text-white/55"}`}>{item.topic}</span>
-                        {selected ? (
-                          <span className="mt-3 block text-sm font-normal leading-6 text-[#3d524e] lg:hidden">{item.a}</span>
-                        ) : null}
-                      </span>
-                      <span
-                        aria-hidden
-                        className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-full text-lg leading-none transition-transform ${
-                          selected ? "rotate-45 bg-[#0c3c3c] text-[#d4b06a]" : "bg-white/10 text-[#d4b06a]"
-                        }`}
+                  <li key={item.q} className="border-b border-[#eee8dc] last:border-b-0">
+                    <h3>
+                      <button
+                        type="button"
+                        aria-expanded={selected}
+                        aria-controls={panelId}
+                        onClick={() => setOpen(selected ? "" : item.q)}
+                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
                       >
-                        +
-                      </span>
-                    </button>
+                        <span>
+                          <span className="block text-base font-semibold leading-6 text-[#142422]">{item.q}</span>
+                          <span className="mt-1 block text-xs font-medium text-[#6d7c77]">{item.topic}</span>
+                        </span>
+                        <ChevronDown
+                          aria-hidden
+                          className={`size-4 shrink-0 text-[#1f6b5c] transition-transform duration-200 ${selected ? "rotate-180" : ""}`}
+                        />
+                      </button>
+                    </h3>
+                    <div
+                      id={panelId}
+                      className={`grid transition-[grid-template-rows] duration-200 ease-out ${selected ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="px-5 pb-5 text-sm leading-7 text-[#4d5f5a] sm:px-6">{item.a}</p>
+                      </div>
+                    </div>
                   </li>
                 );
               })}
