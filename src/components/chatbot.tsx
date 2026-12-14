@@ -30,12 +30,23 @@ const replies: Array<{ match: RegExp; answer: string }> = [
   },
 ];
 
+function whatsappHref(text?: string) {
+  const message = text?.trim()
+    ? `Hello NovoEduversity, ${text.trim()}`
+    : "Hello NovoEduversity, I would like guidance on study options.";
+  return `${site.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
 export function Chatbot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<string[]>([
     "Hello. Ask about countries, IELTS, services, or how to contact the desk.",
   ]);
+  const lastQuestion = [...messages].reverse().find((_, index, list) => {
+    const originalIndex = messages.length - 1 - index;
+    return originalIndex % 2 === 1;
+  });
 
   function send() {
     const text = input.trim();
@@ -45,22 +56,22 @@ export function Chatbot() {
       ...current,
       text,
       found?.answer ??
-        `I can help with countries, services, IELTS, and contact details. For a personal reply, WhatsApp ${site.phone}.`,
+        `I can help with countries, services, IELTS, and contact details. For a personal reply, continue on WhatsApp at ${site.phone}.`,
     ]);
     setInput("");
   }
 
   return (
-    <div className="fixed bottom-36 right-4 z-40 md:bottom-20">
+    <div className="fixed bottom-24 right-4 z-40 flex flex-col items-end gap-2 md:bottom-6">
       {open ? (
-        <div className="mb-3 ml-auto w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-border bg-white p-3 shadow-xl">
-          <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold">Novo assistant</p>
+        <div className="w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-border bg-white p-3 shadow-xl">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm font-semibold text-[#0c3c3c]">Novo assistant</p>
             <button type="button" className="text-sm text-muted-foreground" onClick={() => setOpen(false)}>
               Close
             </button>
           </div>
-          <div className="mt-2 max-h-56 space-y-2 overflow-y-auto text-sm" aria-live="polite">
+          <div className="mt-2 max-h-52 space-y-2 overflow-y-auto text-sm" aria-live="polite">
             {messages.map((message, index) => (
               <p
                 key={`${message}-${index}`}
@@ -91,16 +102,35 @@ export function Chatbot() {
               Send
             </button>
           </form>
+          <a
+            href={whatsappHref(input || lastQuestion)}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-2 flex h-10 items-center justify-center rounded-full bg-[#1fad5a] text-sm font-semibold text-white"
+          >
+            Continue on WhatsApp
+          </a>
         </div>
       ) : null}
-      <button
-        type="button"
-        className="ml-auto flex h-12 items-center rounded-full bg-primary px-4 text-sm font-semibold text-white shadow-lg"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
-      >
-        Chat
-      </button>
+
+      <div className="flex items-center gap-2">
+        <a
+          href={whatsappHref()}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex h-12 items-center rounded-full bg-[#1fad5a] px-4 text-sm font-semibold text-white shadow-lg"
+        >
+          WhatsApp us
+        </a>
+        <button
+          type="button"
+          className="inline-flex h-12 items-center rounded-full bg-[#0c3c3c] px-4 text-sm font-semibold text-white shadow-lg"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+        >
+          Chat
+        </button>
+      </div>
     </div>
   );
 }

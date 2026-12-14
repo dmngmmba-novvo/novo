@@ -5,7 +5,6 @@ import { PageMotion } from "@/components/motion/page-motion";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { WhatsAppButton } from "@/components/whatsapp-button";
 import { site } from "@/lib/content";
 import "./globals.css";
 
@@ -50,7 +49,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PageMotion>{children}</PageMotion>
         </main>
         <SiteFooter />
-        <WhatsAppButton />
         <Chatbot />
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-white/95 p-2 backdrop-blur md:hidden">
           <div className="flex gap-2">
