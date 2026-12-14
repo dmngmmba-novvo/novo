@@ -5,6 +5,7 @@ import { EnquiryForm } from "@/components/enquiry-form";
 import { HomeMotion } from "@/components/motion/home-motion";
 import { TestimonialSlider } from "@/components/testimonial-slider";
 import { LinkButton } from "@/components/link-button";
+import { PathFinder } from "@/components/path-finder";
 import { tabCountries } from "@/lib/countries";
 import { addOnServices, servicesOffered, site, usps, workflow } from "@/lib/content";
 
@@ -146,6 +147,18 @@ export default function HomePage() {
       </section>
 
       <CountryRibbon />
+
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <PathFinder />
+        <div className="mt-6 flex flex-wrap gap-3">
+          <LinkButton href="/planner" className="h-11 rounded-full px-4">
+            Open the study planner
+          </LinkButton>
+          <Link href="/planner" className="inline-flex h-11 items-center text-sm font-semibold text-primary hover:underline">
+            Compare countries, estimate costs, and save a shortlist
+          </Link>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">

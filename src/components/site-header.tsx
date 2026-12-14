@@ -52,13 +52,13 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden min-w-0 items-center gap-1 lg:flex" aria-label="Primary">
+        <nav className="hidden min-w-0 items-center gap-0.5 xl:flex" aria-label="Primary">
           {nav.map((item) => (
             <div key={item.href} className="group relative">
               <Link
                 href={item.href}
                 className={cn(
-                  "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm text-ink/80 transition-colors hover:bg-secondary hover:text-ink",
+                  "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm text-ink/80 transition-colors hover:bg-secondary hover:text-ink",
                   pathname === item.href && "bg-secondary text-ink",
                 )}
                 aria-haspopup={item.href === "/study-abroad" || item.href === "/services" ? "true" : undefined}
@@ -133,7 +133,7 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center gap-2">
           <a
             href={site.phoneHref}
-            className="hidden items-center gap-2 whitespace-nowrap rounded-full px-2 py-2 text-sm text-ink xl:inline-flex"
+            className="hidden items-center gap-2 whitespace-nowrap rounded-full px-2 py-2 text-sm text-ink 2xl:inline-flex"
           >
             <Phone className="size-4 shrink-0" aria-hidden />
             {site.phone}
@@ -147,7 +147,7 @@ export function SiteHeader() {
                 <Button
                   variant="outline"
                   size="icon-lg"
-                  className="size-11 lg:hidden"
+                  className="size-11 xl:hidden"
                   aria-label="Open menu"
                 />
               }

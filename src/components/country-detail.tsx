@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { LinkButton } from "@/components/link-button";
 import { getCountry } from "@/lib/countries";
+import { SaveCountry } from "@/components/save-country";
 
 export function CountryDetail({ slug }: { slug: string }) {
   const country = getCountry(slug);
@@ -101,9 +102,12 @@ export function CountryDetail({ slug }: { slug: string }) {
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
             Share the course family, intake, and budget. The desk will suggest a next step.
           </p>
-          <LinkButton href="/study-abroad" variant="outline" className="mt-5 h-11 rounded-full px-4">
-            Back to study abroad
-          </LinkButton>
+          <div className="flex flex-wrap items-center gap-3">
+            <LinkButton href="/study-abroad" variant="outline" className="mt-5 h-11 rounded-full px-4">
+              Back to study abroad
+            </LinkButton>
+            <SaveCountry slug={country.slug} name={country.name} />
+          </div>
         </div>
         <EnquiryForm defaultInterest="Study Abroad" />
       </section>
