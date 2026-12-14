@@ -2,6 +2,7 @@ const interests = new Set([
   "Career Architect",
   "IELTS Preparation",
   "Study Abroad",
+  "International Branch Campus",
   "India Admissions",
   "Medical Admissions",
   "Online Courses",

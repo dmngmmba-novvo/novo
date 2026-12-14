@@ -18,6 +18,7 @@ export const site = {
 export const nav = [
   { href: "/planner", label: "Planner" },
   { href: "/study-abroad", label: "Study abroad" },
+  { href: "/international-branch-campus", label: "International branch campus" },
   { href: "/services", label: "Services" },
   { href: "/career-counselling", label: "Career architect" },
   { href: "/contact", label: "Contact" },
@@ -126,6 +127,7 @@ export const interests = [
   "Career Architect",
   "IELTS Preparation",
   "Study Abroad",
+  "International Branch Campus",
   "India Admissions",
   "Medical Admissions",
   "Online Courses",
