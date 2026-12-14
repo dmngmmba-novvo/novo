@@ -19,6 +19,7 @@ type Fields = {
   name: string;
   phone: string;
   email: string;
+  location: string;
   interest: string;
   message: string;
   company: string;
@@ -28,6 +29,7 @@ const empty: Fields = {
   name: "",
   phone: "",
   email: "",
+  location: "",
   interest: interests[0],
   message: "",
   company: "",
@@ -59,6 +61,8 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
     if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
       next.email = "Enter a valid email, or leave this blank.";
     }
+    if (fields.location.trim().length < 2) next.location = "Enter your city or location.";
+    if (fields.location.trim().length > 80) next.location = "Keep the location under 80 characters.";
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
@@ -180,6 +184,25 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
             ))}
           </select>
         </div>
+      </div>
+      <div className="mt-4 grid gap-2">
+        <Label htmlFor="location">Location</Label>
+        <Input
+          id="location"
+          name="location"
+          autoComplete="address-level2"
+          placeholder="City and state"
+          value={fields.location}
+          onChange={(event) => update("location", event.target.value)}
+          aria-invalid={Boolean(errors.location)}
+          aria-describedby={errors.location ? "location-error" : undefined}
+          className="h-11 bg-white"
+        />
+        {errors.location ? (
+          <p id="location-error" className="text-sm text-destructive">
+            {errors.location}
+          </p>
+        ) : null}
       </div>
       <div className="mt-4 grid gap-2">
         <Label htmlFor="message">What should we know?</Label>

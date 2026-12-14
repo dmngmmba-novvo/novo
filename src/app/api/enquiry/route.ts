@@ -57,6 +57,7 @@ export async function POST(request: Request) {
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const phone = typeof body.phone === "string" ? body.phone.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim() : "";
+  const location = typeof body.location === "string" ? body.location.trim() : "";
   const interest = typeof body.interest === "string" ? body.interest : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
 
@@ -68,6 +69,9 @@ export async function POST(request: Request) {
   }
   if (email && (email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
     return Response.json({ error: "Enter a valid email, or leave this blank." }, { status: 400 });
+  }
+  if (location.length < 2 || location.length > 80) {
+    return Response.json({ error: "Enter your city or location." }, { status: 400 });
   }
   if (!interests.has(interest)) {
     return Response.json({ error: "Choose what you are asking about." }, { status: 400 });
