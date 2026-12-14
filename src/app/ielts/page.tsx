@@ -4,7 +4,7 @@ import { EnquiryPanel } from "@/components/enquiry-panel";
 
 export const metadata: Metadata = {
   title: "IELTS Preparation Online",
-  description: "Online IELTS preparation from NovoEduversity, aligned with the score chosen universities ask for.",
+  description: "Online IELTS preparation from NovvoEduversity, aligned with the score chosen universities ask for.",
 };
 
 export default function IeltsPage() {

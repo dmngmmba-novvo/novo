@@ -23,11 +23,11 @@ const jakartaHeading = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "NovoEduversity | Career architecture and study abroad from Panipat",
-    template: "%s | NovoEduversity",
+    default: "NovvoEduversity | Career architecture and study abroad from Panipat",
+    template: "%s | NovvoEduversity",
   },
   description:
-    "NovoEduversity guides students through neuroscience-based career counselling, study abroad, MBBS abroad, Indian campus admissions, and test preparation.",
+    "NovvoEduversity guides students through neuroscience-based career counselling, study abroad, MBBS abroad, Indian campus admissions, and test preparation.",
   icons: { icon: "/images/logo.png" },
 };
 

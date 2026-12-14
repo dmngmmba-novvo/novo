@@ -5,7 +5,7 @@ import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Book a counselling or admissions conversation with NovoEduversity in Panipat.",
+  description: "Book a counselling or admissions conversation with NovvoEduversity in Panipat.",
 };
 
 export default function ContactPage() {
@@ -58,7 +58,7 @@ export default function ContactPage() {
             <dt className="text-muted-foreground">LinkedIn</dt>
             <dd>
               <a className="font-medium text-primary" href={site.linkedin}>
-                Novo Eduversity on LinkedIn
+                Novvo Eduversity on LinkedIn
               </a>
             </dd>
           </div>

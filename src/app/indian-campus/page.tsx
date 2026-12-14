@@ -6,7 +6,7 @@ import { domesticRoutes } from "@/lib/booklet";
 export const metadata: Metadata = {
   title: "Indian campus and online courses",
   description:
-    "Indian campus and online degree guidance from NovoEduversity for recognised private, deemed, and online university programmes.",
+    "Indian campus and online degree guidance from NovvoEduversity for recognised private, deemed, and online university programmes.",
 };
 
 const programmes = [

@@ -90,7 +90,7 @@ export default function HomePage() {
               Create Global Opportunities.
             </h1>
             <p className="hero-copy mt-5 max-w-xl text-base leading-7 text-white/80 sm:text-lg">
-              NovoEduversity helps students compare destinations, prepare for IELTS online, and move
+              NovvoEduversity helps students compare destinations, prepare for IELTS online, and move
               from counselling to admission, travel, and arrival support.
             </p>
             <div className="hero-actions mt-7 flex flex-wrap gap-3">
@@ -263,10 +263,10 @@ export default function HomePage() {
           />
         </div>
         <div>
-          <p className="rise text-xs font-semibold uppercase tracking-[0.16em] text-primary">About NovoEduversity</p>
+          <p className="rise text-xs font-semibold uppercase tracking-[0.16em] text-primary">About NovvoEduversity</p>
           <h2 className="rise mt-2 text-3xl tracking-tight sm:text-4xl">Discover yourself. Design your future. Go beyond boundaries.</h2>
           <p className="rise mt-3 text-sm leading-7 text-muted-foreground">
-            NovoEduversity is a career architecture, educational planning, and mentorship organisation established on 1 October 2022, with its head office in Panipat. Recommendations are built on documented information, and the first step is understanding the student before a course or country is chosen.
+            NovvoEduversity is a career architecture, educational planning, and mentorship organisation established on 1 October 2022, with its head office in Panipat. Recommendations are built on documented information, and the first step is understanding the student before a course or country is chosen.
           </p>
           <dl className="mt-6 divide-y divide-[#e6e0d4]">
             {values.map(([title, copy]) => (
@@ -367,7 +367,7 @@ export default function HomePage() {
             />
           </div>
           <div className="flex flex-col justify-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Why choose NovoEduversity</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Why choose NovvoEduversity</p>
             <h2 className="mt-2 max-w-xl text-3xl tracking-tight text-[#0c3c3c] sm:text-4xl">
               Your study abroad journey begins with a clear plan.
             </h2>
@@ -428,7 +428,7 @@ export default function HomePage() {
             <a className="font-semibold text-primary" href={`mailto:${site.workEmail}`}>
               {site.workEmail}
             </a>
-            . Include your city, the work you do with students, and how you would like to work with NovoEduversity.
+            . Include your city, the work you do with students, and how you would like to work with NovvoEduversity.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-3">

@@ -7,7 +7,7 @@ import { medicalChecks, medicalDestinations } from "@/lib/booklet";
 export const metadata: Metadata = {
   title: "MBBS abroad",
   description:
-    "MBBS abroad counselling from NovoEduversity, covering recognised medical universities, fees, clinical training, visas, and arrival support.",
+    "MBBS abroad counselling from NovvoEduversity, covering recognised medical universities, fees, clinical training, visas, and arrival support.",
 };
 
 export default function MbbsPage() {

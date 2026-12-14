@@ -6,7 +6,7 @@ import { site } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Franchise",
   description:
-    "Franchise conversations with NovoEduversity for educators who want to offer career counselling and admissions guidance.",
+    "Franchise conversations with NovvoEduversity for educators who want to offer career counselling and admissions guidance.",
 };
 
 export default function FranchisePage() {
@@ -15,9 +15,9 @@ export default function FranchisePage() {
       <PageHero
         kicker="Franchise"
         title="Bring this counselling practice closer to your city."
-        copy="NovoEduversity speaks with educators and local partners who want to offer career counselling, study abroad guidance, and related student services."
+        copy="NovvoEduversity speaks with educators and local partners who want to offer career counselling, study abroad guidance, and related student services."
         image="/images/presence.jpg"
-        alt="NovoEduversity presence and partner conversation"
+        alt="NovvoEduversity presence and partner conversation"
         interest="Franchise"
       />
       <section className="mx-auto grid max-w-6xl gap-3 px-4 pb-12 sm:px-6 md:grid-cols-3">

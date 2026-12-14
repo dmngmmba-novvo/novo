@@ -5,7 +5,7 @@ import { guidanceSteps } from "@/lib/programs";
 
 export const metadata: Metadata = {
   title: "Study directions",
-  description: "Explore study directions by interest, then plan preparation, country, and application support with NovoEduversity.",
+  description: "Explore study directions by interest, then plan preparation, country, and application support with NovvoEduversity.",
 };
 
 export default function ProgramsPage() {

@@ -24,7 +24,7 @@ import {
 export const metadata: Metadata = {
   title: "Study abroad",
   description:
-    "Study abroad guidance from NovoEduversity, with a page for each destination, university lists, and admissions support.",
+    "Study abroad guidance from NovvoEduversity, with a page for each destination, university lists, and admissions support.",
 };
 
 const includes = [

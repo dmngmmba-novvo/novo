@@ -11,15 +11,15 @@ export function SiteFooter() {
         <div>
           <div className="flex items-center gap-3">
             <Image src="/images/logo.png" alt="" width={48} height={48} className="size-11 rounded-full object-cover" />
-            <p className="text-2xl font-bold">NovoEduversity</p>
+            <p className="text-2xl font-bold">NovvoEduversity</p>
           </div>
           <p className="mt-4 text-sm leading-6 text-white/80">
             Career architecture, study abroad, India admissions, and preparation support for students and families.
           </p>
           <p className="mt-4 text-sm leading-6 text-white/80">{site.address}</p>
           <a
-            href="/NovoEduversity-website-content.docx"
-            download="NovoEduversity-website-content.docx"
+            href="/NovvoEduversity-website-content.docx"
+            download="NovvoEduversity-website-content.docx"
             className="mt-4 inline-flex text-sm font-semibold text-[#d4b06a] hover:underline"
           >
             Download website content
@@ -78,7 +78,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-7xl px-4 py-4 text-xs text-white/70 sm:px-6">
-          © 2026 NovoEduversity. Career counselling, study abroad, and admissions guidance.
+          © 2026 NovvoEduversity. Career counselling, study abroad, and admissions guidance.
         </p>
         <p className="mx-auto max-w-7xl px-4 pb-4 text-xs leading-5 text-white/55 sm:px-6">
           Destination photographs: {photoCredits.join("; ")}. Additional destination photographs from Wikimedia Commons: {destinationCredits.join("; ")}. Student scenes are illustrative photographs made for this site.

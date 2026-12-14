@@ -7,7 +7,7 @@ import { careerStages, reportCovers } from "@/lib/booklet";
 export const metadata: Metadata = {
   title: "Career architect",
   description:
-    "NeuroGlyph-MBA career counselling from NovoEduversity, using dermatoglyphics and psychometric tools to build a personal career blueprint.",
+    "NeuroGlyph-MBA career counselling from NovvoEduversity, using dermatoglyphics and psychometric tools to build a personal career blueprint.",
 };
 
 const steps = [

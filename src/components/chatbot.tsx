@@ -33,8 +33,8 @@ const replies: Array<{ match: RegExp; answer: string }> = [
 
 function whatsappHref(text?: string) {
   const message = text?.trim()
-    ? `Hello NovoEduversity, ${text.trim()}`
-    : "Hello NovoEduversity, I would like guidance on study options.";
+    ? `Hello NovvoEduversity, ${text.trim()}`
+    : "Hello NovvoEduversity, I would like guidance on study options.";
   return `${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
@@ -66,7 +66,7 @@ export function Chatbot() {
           <div className="flex items-center justify-between gap-3">
             <p className="flex items-center gap-2 text-sm font-semibold text-[#0c3c3c]">
               <ChatIcon className="size-4" />
-              Novo assistant
+              Novvo assistant
             </p>
             <button type="button" className="text-sm text-muted-foreground" onClick={() => setOpen(false)}>
               Close

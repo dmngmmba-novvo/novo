@@ -36,7 +36,7 @@ export function SiteHeader() {
         <Link href="/" className="flex shrink-0 items-center gap-3 rounded-md">
           <Image
             src="/images/logo.png"
-            alt="NovoEduversity logo"
+            alt="NovvoEduversity logo"
             width={48}
             height={48}
             className="size-11 shrink-0 rounded-full object-cover"
@@ -44,7 +44,7 @@ export function SiteHeader() {
           />
           <span className="leading-tight">
             <span className="block whitespace-nowrap text-lg font-bold tracking-tight text-ink">
-              NovoEduversity
+              NovvoEduversity
             </span>
             <span className="block whitespace-nowrap text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
               Global Career Architect

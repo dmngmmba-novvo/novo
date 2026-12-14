@@ -5,7 +5,7 @@ import { countries } from "@/lib/countries";
 
 export const metadata: Metadata = {
   title: "Study planner",
-  description: "Compare destinations, estimate a study budget, save a shortlist, and check planning readiness with NovoEduversity.",
+  description: "Compare destinations, estimate a study budget, save a shortlist, and check planning readiness with NovvoEduversity.",
 };
 
 const compareCountries: CompareCountry[] = countries.map((country) => ({

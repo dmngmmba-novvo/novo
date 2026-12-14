@@ -1,5 +1,5 @@
 export const site = {
-  name: "NovoEduversity",
+  name: "NovvoEduversity",
   phone: "+91 99964 75223",
   phoneHref: "tel:+919996475223",
   whatsapp: "https://wa.me/919996475223",
@@ -292,7 +292,7 @@ export const journey = [
 export const testimonials = [
   {
     quote:
-      "Novoeduversity transformed my career path with their expert guidance and innovative neuroglyph MBA program.",
+      "NovvoEduversity transformed my career path with their expert guidance and innovative neuroglyph MBA program.",
     name: "Sagar Mahalle",
     role: "Career counselling",
   },

@@ -5,7 +5,7 @@ import { PageHero } from "@/components/page-hero";
 export const metadata: Metadata = {
   title: "Online test series",
   description:
-    "NovoEduversity online test series with structured practice, study materials, and guidance for competitive exam preparation.",
+    "NovvoEduversity online test series with structured practice, study materials, and guidance for competitive exam preparation.",
 };
 
 export default function TestSeriesPage() {

@@ -1,6 +1,6 @@
-# NovoEduversity
+# NovvoEduversity
 
-A study-abroad and admissions website for NovoEduversity. It presents country banners, university lists, services, online IELTS preparation, testimonials, and an enquiry form.
+A study-abroad and admissions website for NovvoEduversity. It presents country banners, university lists, services, online IELTS preparation, testimonials, and an enquiry form.
 
 ## Run locally
 
@@ -29,4 +29,4 @@ Enquiry submissions are validated by `/api/enquiry` and acknowledged in the brow
 
 University names shown on country pages come from the names supplied for this site. Where fewer than five names were available, the page shows the names on hand and a counsellor confirms the rest.
 
-Brand images in `public/images` come from the current NovoEduversity website. Country flags are stored locally in `public/images/flags`.
+Brand images in `public/images` come from the current NovvoEduversity website. Country flags are stored locally in `public/images/flags`.

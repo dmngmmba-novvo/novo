@@ -340,7 +340,7 @@ export const bookletFaqs = [
     a: "Use official websites, never pay unofficial agents who promise admission or a visa, and keep receipts.",
   },
   {
-    q: "Does NovoEduversity guarantee admission or a visa?",
+    q: "Does NovvoEduversity guarantee admission or a visa?",
     a: "No. The team helps compare options, plan documents and funding, and prepare applications. Decisions rest with universities and governments. Admission, scholarships, visas, and jobs are not guaranteed.",
   },
 ];
