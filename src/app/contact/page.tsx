@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/contact-form";
+import { SocialLinks } from "@/components/social-links";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -55,11 +56,9 @@ export default function ContactPage() {
             </dd>
           </div>
           <div>
-            <dt className="text-muted-foreground">LinkedIn</dt>
-            <dd>
-              <a className="font-medium text-primary" href={site.linkedin}>
-                Novvo Eduversity on LinkedIn
-              </a>
+            <dt className="text-muted-foreground">Social</dt>
+            <dd className="mt-2">
+              <SocialLinks />
             </dd>
           </div>
           <div>

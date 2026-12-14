@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SocialLinks } from "@/components/social-links";
 import { menuCountries } from "@/lib/countries";
 import { nav, photoCredits, site } from "@/lib/content";
 import { destinationCredits } from "@/lib/destination-credits";
@@ -67,12 +68,10 @@ export function SiteFooter() {
                 {site.workEmail}
               </a>
             </li>
-            <li>
-              <a href={site.linkedin} className="hover:underline" rel="noreferrer">
-                LinkedIn
-              </a>
-            </li>
             <li className="text-white/75">{site.hours}</li>
+            <li className="pt-2">
+              <SocialLinks tone="dark" />
+            </li>
           </ul>
         </div>
       </div>

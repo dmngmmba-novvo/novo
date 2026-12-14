@@ -6,6 +6,32 @@ export function WhatsAppIcon({ className = "size-5" }: { className?: string }) {
   );
 }
 
+export function FacebookIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="currentColor">
+      <path d="M14.5 8.5V6.8c0-.7.5-1.3 1.3-1.3H17V3h-2.2C12.4 3 11 4.5 11 6.8v1.7H9v2.7h2V21h3.2v-9.8h2.3l.4-2.7h-2.7Z" />
+    </svg>
+  );
+}
+
+export function InstagramIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="3.6" />
+      <circle cx="16.7" cy="7.3" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function LinkedInIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="currentColor">
+      <path d="M6.4 9.2H3.8V20h2.6V9.2ZM5.1 4a1.6 1.6 0 1 0 0 3.2A1.6 1.6 0 0 0 5.1 4ZM20.2 13.3c0-2.6-1.4-4.3-3.8-4.3-1.3 0-2.2.6-2.7 1.5V9.2h-2.6c0 .7 0 10.8 0 10.8h2.6v-6c0-.3 0-.7.1-1 .3-.7.9-1.4 2-1.4 1.4 0 2 1.1 2 2.6V20h2.6v-6.7Z" />
+    </svg>
+  );
+}
+
 export function ChatIcon({ className = "size-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">

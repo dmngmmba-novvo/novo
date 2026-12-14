@@ -8,7 +8,9 @@ export const site = {
   neuroEmail: "hello@neuroglyphmba.in",
   admissionsEmail: "novvoeduversity@gmail.com",
   workEmail: "novvoeduversity@gmail.com",
-  linkedin: "https://www.linkedin.com/in/novo-eduversity-0481ba372",
+  linkedin: "https://in.linkedin.com/in/novo-eduversity-0481ba372",
+  facebook: "https://www.facebook.com/novvoeduversitystudyabroad/",
+  instagram: "https://www.instagram.com/novvoeduversity/",
   address: "23, 2nd Floor, Golden Complex, Gohana Road, Panipat-132103, Haryana, India",
   hours: "Monday to Saturday, 10:00 am to 6:00 pm",
 };
