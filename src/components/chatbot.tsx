@@ -120,19 +120,21 @@ export function Chatbot() {
           href={whatsappHref()}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-[#1fad5a] px-4 text-sm font-semibold text-white shadow-lg"
+          aria-label="WhatsApp us"
+          title="WhatsApp us"
+          className="inline-flex size-12 items-center justify-center rounded-full bg-[#1fad5a] text-white shadow-lg"
         >
-          <WhatsAppIcon />
-          WhatsApp us
+          <WhatsAppIcon className="size-6" />
         </a>
         <button
           type="button"
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-[#0c3c3c] px-4 text-sm font-semibold text-white shadow-lg"
+          className="inline-flex size-12 items-center justify-center rounded-full bg-[#0c3c3c] text-white shadow-lg"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
+          aria-label="Chat"
+          title="Chat"
         >
-          <ChatIcon />
-          Chat
+          <ChatIcon className="size-6" />
         </button>
       </div>
     </div>
