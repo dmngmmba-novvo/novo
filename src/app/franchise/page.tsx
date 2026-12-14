@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EnquiryForm } from "@/components/enquiry-form";
+import { EnquiryPanel } from "@/components/enquiry-panel";
 import { PageHero } from "@/components/page-hero";
 import { site } from "@/lib/content";
 
@@ -32,15 +32,14 @@ export default function FranchisePage() {
           </article>
         ))}
       </section>
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-20 sm:px-6 lg:grid-cols-2">
-        <div>
-          <h2 className="font-heading text-4xl">Start a franchise conversation</h2>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Include your city, current work with students, and the services you hope to offer.
-          </p>
-        </div>
-        <EnquiryForm defaultInterest="Franchise" />
-      </section>
+      <EnquiryPanel
+        image="/images/presence.jpg"
+        alt="A learning space used for partnership conversations"
+        eyebrow="Franchise"
+        title="Start a franchise conversation"
+        copy="Include your city, current work with students, and the services you hope to offer."
+        defaultInterest="Franchise"
+      />
     </>
   );
 }

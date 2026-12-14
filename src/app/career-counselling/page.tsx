@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EnquiryForm } from "@/components/enquiry-form";
+import { EnquiryPanel } from "@/components/enquiry-panel";
 import { PageHero } from "@/components/page-hero";
 import { site } from "@/lib/content";
 import { careerStages, reportCovers } from "@/lib/booklet";
@@ -108,15 +108,14 @@ export default function CareerPage() {
           ))}
         </div>
       </section>
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-20 sm:px-6 lg:grid-cols-2">
-        <div>
-          <h2 className="font-heading text-4xl">Request a counselling slot</h2>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Tell us the student&apos;s class or current role. Parents are welcome on the first call.
-          </p>
-        </div>
-        <EnquiryForm defaultInterest="Career counselling" />
-      </section>
+      <EnquiryPanel
+        image="/images/scenes/counselling.jpg"
+        alt="A counselling conversation with a student and family"
+        eyebrow="Career architect"
+        title="Request a counselling slot"
+        copy="Tell us the student's class or current role. Parents are welcome on the first call."
+        defaultInterest="Career counselling"
+      />
     </>
   );
 }

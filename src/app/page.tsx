@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CountryRibbon } from "@/components/country-ribbon";
-import { EnquiryForm } from "@/components/enquiry-form";
+import { EnquiryPanel } from "@/components/enquiry-panel";
 import { HomeMotion } from "@/components/motion/home-motion";
 import { TestimonialSlider } from "@/components/testimonial-slider";
 import { LinkButton } from "@/components/link-button";
@@ -434,30 +434,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl items-start gap-8 px-4 pb-20 sm:px-6 lg:grid-cols-2">
-        <div className="rise overflow-hidden rounded-[1.6rem] bg-[#0c3c3c] text-white">
-          <div className="relative h-52">
-            <Image src="/images/campus.jpg" alt="A university campus entrance" fill className="object-cover" sizes="(min-width: 1024px) 40vw, 100vw" />
-          </div>
-          <div className="p-6 sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#d4b06a]">Enquiry form</p>
-            <h2 className="mt-2 text-3xl tracking-tight sm:text-4xl">Tell us what you want to study, and where.</h2>
-            <p className="mt-4 text-sm leading-7 text-white/80">
-              Call {site.phone}, WhatsApp the same number, or email {site.workEmail}. {tabCountries.length} destinations
-              appear in the countries list.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <a href={site.phoneHref} className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">
-                {site.phone}
-              </a>
-              <a href={site.whatsapp} className="rounded-full bg-[#d4b06a] px-4 py-2 text-sm font-semibold text-[#0c3c3c]">
-                WhatsApp the desk
-              </a>
-            </div>
-          </div>
+      <EnquiryPanel
+        image="/images/campus.jpg"
+        alt="A university campus entrance"
+        eyebrow="Enquiry form"
+        title="Tell us what you want to study, and where."
+        copy={`Call ${site.phone}, WhatsApp the same number, or email ${site.workEmail}. ${tabCountries.length} destinations appear in the countries list.`}
+      >
+        <div className="flex flex-wrap gap-3">
+          <a href={site.phoneHref} className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">
+            {site.phone}
+          </a>
+          <a href={site.whatsapp} className="rounded-full bg-[#d4b06a] px-4 py-2 text-sm font-semibold text-[#0c3c3c]">
+            WhatsApp the desk
+          </a>
         </div>
-        <EnquiryForm />
-      </section>
+      </EnquiryPanel>
     </HomeMotion>
   );
 }

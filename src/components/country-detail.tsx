@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { EnquiryForm } from "@/components/enquiry-form";
+import { EnquiryPanel } from "@/components/enquiry-panel";
 import { LinkButton } from "@/components/link-button";
 import { getCountry } from "@/lib/countries";
 import { SaveCountry } from "@/components/save-country";
@@ -96,21 +96,21 @@ export function CountryDetail({ slug }: { slug: string }) {
         ) : null}
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-8 px-4 pb-20 sm:px-6 lg:grid-cols-2">
-        <div>
-          <h2 className="text-3xl font-bold">Ask about {country.name}</h2>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Share the course family, intake, and budget. The desk will suggest a next step.
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <LinkButton href="/study-abroad" variant="outline" className="mt-5 h-11 rounded-full px-4">
-              Back to study abroad
-            </LinkButton>
-            <SaveCountry slug={country.slug} name={country.name} />
-          </div>
+      <EnquiryPanel
+        image={country.photo ?? "/images/campus.jpg"}
+        alt={`A view associated with study in ${country.name}`}
+        eyebrow="Study abroad"
+        title={`Ask about ${country.name}`}
+        copy="Share the course family, intake, and budget. The desk will suggest a next step."
+        defaultInterest="Study Abroad"
+      >
+        <div className="flex flex-wrap items-center gap-3 [&_button]:mt-0">
+          <LinkButton href="/study-abroad" variant="outline" className="h-11 rounded-full bg-white px-4 text-ink">
+            Back to study abroad
+          </LinkButton>
+          <SaveCountry slug={country.slug} name={country.name} />
         </div>
-        <EnquiryForm defaultInterest="Study Abroad" />
-      </section>
+      </EnquiryPanel>
     </>
   );
 }

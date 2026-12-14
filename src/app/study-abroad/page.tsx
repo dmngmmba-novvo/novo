@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CountryBanner } from "@/components/country-banner";
 import { CountryRibbon } from "@/components/country-ribbon";
-import { EnquiryForm } from "@/components/enquiry-form";
+import { EnquiryPanel } from "@/components/enquiry-panel";
 import { FaqShowcase } from "@/components/faq-showcase";
 import { LinkButton } from "@/components/link-button";
 import { countries, tabCountries } from "@/lib/countries";
@@ -266,15 +266,14 @@ export default function StudyAbroadPage() {
         />
       </div>
 
-      <section className="mx-auto grid max-w-7xl gap-8 px-4 pb-20 sm:px-6 lg:grid-cols-2">
-        <div>
-          <h2 className="text-3xl font-bold">Ask for a study abroad review</h2>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Share the current qualification, preferred countries, and intake year. The desk will suggest a sensible next step.
-          </p>
-        </div>
-        <EnquiryForm defaultInterest="Study Abroad" />
-      </section>
+      <EnquiryPanel
+        image="/images/services/study-abroad-service.jpg"
+        alt="International students walking together on a university campus"
+        eyebrow="Study abroad"
+        title="Ask for a study abroad review"
+        copy="Share the current qualification, preferred countries, and intake year. The desk will suggest a sensible next step."
+        defaultInterest="Study Abroad"
+      />
     </>
   );
 }

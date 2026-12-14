@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { EnquiryForm } from "@/components/enquiry-form";
+import { EnquiryPanel } from "@/components/enquiry-panel";
 
 export const metadata: Metadata = {
   title: "IELTS Preparation Online",
@@ -37,15 +37,14 @@ export default function IeltsPage() {
           ))}
         </div>
       </section>
-      <section className="mx-auto grid max-w-7xl gap-8 px-4 pb-20 sm:px-6 lg:grid-cols-2">
-        <div>
-          <h2 className="text-3xl font-bold">Ask for IELTS preparation</h2>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Share the current level, the intended country, and the intake year.
-          </p>
-        </div>
-        <EnquiryForm defaultInterest="IELTS Preparation" />
-      </section>
+      <EnquiryPanel
+        image="/images/scenes/ielts-study.jpg"
+        alt="A student preparing for IELTS online"
+        eyebrow="IELTS preparation"
+        title="Ask for IELTS preparation"
+        copy="Share the current level, the intended country, and the intake year."
+        defaultInterest="IELTS Preparation"
+      />
     </>
   );
 }

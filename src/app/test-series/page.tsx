@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EnquiryForm } from "@/components/enquiry-form";
+import { EnquiryPanel } from "@/components/enquiry-panel";
 import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = {
@@ -40,15 +40,14 @@ export default function TestSeriesPage() {
           </p>
         </div>
       </section>
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-20 sm:px-6 lg:grid-cols-2">
-        <div>
-          <h2 className="font-heading text-4xl">Ask for test series access</h2>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Name the exam, the attempt year, and whether the student wants full papers or topic tests.
-          </p>
-        </div>
-        <EnquiryForm defaultInterest="Test series" />
-      </section>
+      <EnquiryPanel
+        image="/images/scenes/library-study.jpg"
+        alt="A student studying with notes for exam practice"
+        eyebrow="Test series"
+        title="Ask for test series access"
+        copy="Name the exam, the attempt year, and whether the student wants full papers or topic tests."
+        defaultInterest="Test series"
+      />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EnquiryForm } from "@/components/enquiry-form";
+import { EnquiryPanel } from "@/components/enquiry-panel";
 import { PageHero } from "@/components/page-hero";
 import { domesticRoutes } from "@/lib/booklet";
 
@@ -61,15 +61,14 @@ export default function IndianCampusPage() {
           </p>
         </article>
       </section>
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-20 sm:px-6 lg:grid-cols-2">
-        <div>
-          <h2 className="font-heading text-4xl">Compare campus options</h2>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Share the course family, preferred cities, and whether online study is acceptable.
-          </p>
-        </div>
-        <EnquiryForm defaultInterest="Indian campus or online" />
-      </section>
+      <EnquiryPanel
+        image="/images/services/india-admissions.jpg"
+        alt="Students considering an Indian campus admission"
+        eyebrow="India admissions"
+        title="Compare campus options"
+        copy="Share the course family, preferred cities, and whether online study is acceptable."
+        defaultInterest="Indian campus or online"
+      />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { EnquiryForm } from "@/components/enquiry-form";
+import { EnquiryPanel } from "@/components/enquiry-panel";
 import { PageHero } from "@/components/page-hero";
 import { medicalChecks, medicalDestinations } from "@/lib/booklet";
 
@@ -85,15 +85,14 @@ export default function MbbsPage() {
           Fees should be explained in full before a family decides. Direct payment to the university, and a clear hostel and food arrangement, should be confirmed for the chosen campus.
         </p>
       </section>
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-20 sm:px-6 lg:grid-cols-2">
-        <div>
-          <h2 className="font-heading text-4xl">Discuss an MBBS plan</h2>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Share NEET status if applicable, preferred countries, and the budget the family is working with.
-          </p>
-        </div>
-        <EnquiryForm defaultInterest="MBBS abroad" />
-      </section>
+      <EnquiryPanel
+        image="/images/medical-admission.jpg"
+        alt="A medical study setting used for MBBS admission guidance"
+        eyebrow="Medical admissions"
+        title="Discuss an MBBS plan"
+        copy="Share NEET status if applicable, preferred countries, and the budget the family is working with."
+        defaultInterest="MBBS abroad"
+      />
     </>
   );
 }

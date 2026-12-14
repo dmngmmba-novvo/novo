@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:py-16">
+    <>
+    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
       <div className="page-enter">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Contact</p>
         <h1 className="mt-2 text-4xl tracking-tight sm:text-5xl">
@@ -20,7 +21,7 @@ export default function ContactPage() {
           Reach the Panipat office for career architecture, IELTS preparation, study abroad, India
           admissions, medical admissions, online courses, or an add-on service.
         </p>
-        <dl className="mt-8 space-y-4 text-sm">
+        <dl className="mt-8 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <dt className="text-muted-foreground">Phone</dt>
             <dd>
@@ -71,9 +72,10 @@ export default function ContactPage() {
           </div>
         </dl>
       </div>
-      <Suspense fallback={<div className="h-80 animate-pulse rounded-2xl bg-muted" role="status" aria-label="Loading form" />}>
+    </section>
+      <Suspense fallback={<div className="mx-auto mb-20 h-80 max-w-7xl animate-pulse rounded-2xl bg-muted px-4" role="status" aria-label="Loading form" />}>
         <ContactForm />
       </Suspense>
-    </section>
+    </>
   );
 }
