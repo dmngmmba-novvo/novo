@@ -46,8 +46,8 @@ export function SiteHeader() {
             <span className="block whitespace-nowrap text-lg font-bold tracking-tight text-ink">
               NovoEduversity
             </span>
-            <span className="block whitespace-nowrap text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-              Global education
+            <span className="block whitespace-nowrap text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+              Global Education Architect
             </span>
           </span>
         </Link>
