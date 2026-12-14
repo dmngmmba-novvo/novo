@@ -12,8 +12,6 @@ import { tabCountries } from "@/lib/countries";
 import { addOnServices, servicesOffered, site, usps, workflow } from "@/lib/content";
 
 const heroPlaces = [
-  { src: "/images/destinations/france.jpg", name: "France", href: "/study-abroad/france", alt: "A study destination view associated with France" },
-  { src: "/images/destinations/dubai.jpg", name: "Dubai", href: "/study-abroad/dubai", alt: "A study destination view associated with Dubai" },
   { src: "/images/destinations/united-states.png", name: "USA", href: "/study-abroad/usa", alt: "A study destination view associated with the United States" },
   { src: "/images/destinations/germany.png", name: "Germany", href: "/study-abroad/germany", alt: "A study destination view associated with Germany" },
 ];
