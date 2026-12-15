@@ -76,8 +76,12 @@
     @apply border-border outline-ring/50;
   }
   html {
-    scroll-behavior: smooth;
     @apply font-sans;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:focus-within {
+      scroll-behavior: smooth;
+    }
   }
   body {
     @apply bg-background text-foreground;

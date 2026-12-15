@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -11,88 +11,67 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 export function PageMotion({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const root = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const id = window.setTimeout(() => setReady(true), 350);
-    return () => window.clearTimeout(id);
-  }, []);
+    ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   useGSAP(
     () => {
-      if (!ready || pathname === "/") return;
+      if (pathname === "/") return;
       const scope = root.current;
       if (!scope) return;
-      let mm: gsap.MatchMedia | undefined;
-      let frame = 0;
-      const start = () => {
-        mm = gsap.matchMedia();
-        mm.add("(prefers-reduced-motion: no-preference)", () => {
-          gsap.from(scope.querySelectorAll(".page-enter"), {
-            y: 22,
-            autoAlpha: 0,
-            duration: 0.65,
-            stagger: 0.08,
-            ease: "power2.out",
-            clearProps: "transform,opacity,visibility",
-          });
-          scope.querySelectorAll<HTMLElement>("main img, img").forEach((image) => {
-            if (image.closest("header, footer, .country-ribbon")) return;
-          });
-          gsap.utils.toArray<HTMLElement>(scope.querySelectorAll("img")).forEach((image) => {
-            if (image.closest("header") || image.closest(".country-ribbon") || image.closest("footer")) return;
-            const frame = image.parentElement;
-            if (!frame || frame.clientHeight < 80) return;
+
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const enters = scope.querySelectorAll(".page-enter");
+        if (enters.length) {
+          gsap.fromTo(
+            enters,
+            { y: 10, opacity: 0.94 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.24,
+              stagger: 0.03,
+              ease: "power2.out",
+              clearProps: "transform,opacity",
+            },
+          );
+        }
+
+        ScrollTrigger.batch(scope.querySelectorAll(".rise"), {
+          start: "top 92%",
+          once: true,
+          onEnter: (batch) => {
             gsap.fromTo(
-              image,
-              { scale: 1.08 },
+              batch,
+              { y: 12, opacity: 0.92 },
               {
-                scale: 1,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: frame,
-                  start: "top 95%",
-                  end: "bottom 30%",
-                  scrub: 0.5,
-                },
-              },
-            );
-          });
-          gsap.from(scope.querySelectorAll(".country-banner"), {
-            y: 24,
-            autoAlpha: 0,
-            duration: 0.55,
-            stagger: 0.03,
-            ease: "power2.out",
-            clearProps: "transform,opacity,visibility",
-          });
-          ScrollTrigger.batch(scope.querySelectorAll(".rise"), {
-            start: "top 90%",
-            once: true,
-            onEnter: (batch) => {
-              gsap.from(batch, {
-                y: 22,
-                autoAlpha: 0,
-                duration: 0.55,
-                stagger: 0.06,
+                y: 0,
+                opacity: 1,
+                duration: 0.28,
+                stagger: 0.03,
                 ease: "power2.out",
                 overwrite: true,
-                clearProps: "transform,opacity,visibility",
-              });
-            },
-          });
+                clearProps: "transform,opacity",
+              },
+            );
+          },
         });
-      };
-      frame = requestAnimationFrame(() => {
-        frame = requestAnimationFrame(start);
       });
+
       return () => {
-        cancelAnimationFrame(frame);
-        mm?.revert();
+        mm.revert();
       };
     },
-    { scope: root, dependencies: [pathname, ready], revertOnUpdate: true },
+    { scope: root, dependencies: [pathname], revertOnUpdate: true },
   );
 
-  return <div ref={root}>{children}</div>;
+  return (
+    <div key={pathname} ref={root}>
+      {children}
+    </div>
+  );
 }

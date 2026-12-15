@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Phone } from "lucide-react";
 import { LinkButton } from "@/components/link-button";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
-  SheetClose,
   SheetContent,
   SheetHeader,
   SheetTitle,
@@ -20,6 +20,11 @@ import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur-md">
@@ -57,6 +62,7 @@ export function SiteHeader() {
             <div key={item.href} className="group relative">
               <Link
                 href={item.href}
+                prefetch
                 className={cn(
                   "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm text-ink/80 transition-colors hover:bg-secondary hover:text-ink",
                   pathname === item.href && "bg-secondary text-ink",
@@ -69,7 +75,7 @@ export function SiteHeader() {
                 ) : null}
               </Link>
               {item.href === "/study-abroad" ? (
-                <div className="invisible absolute left-0 top-full z-50 w-[min(44rem,calc(100vw-2rem))] pt-2 opacity-0 shadow-none group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div className="pointer-events-none invisible absolute left-0 top-full z-50 w-[min(44rem,calc(100vw-2rem))] pt-2 opacity-0 shadow-none transition-opacity duration-150 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100">
                   <div className="rounded-2xl border border-border bg-white p-3 shadow-xl">
                     <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">All countries</p>
                     <div className="grid max-h-[70vh] grid-cols-2 gap-1 overflow-y-auto sm:grid-cols-3">
@@ -77,6 +83,7 @@ export function SiteHeader() {
                         <Link
                           key={country.slug}
                           href={`/study-abroad/${country.slug}`}
+                          prefetch={false}
                           className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm hover:bg-secondary"
                         >
                           <Image
@@ -97,7 +104,7 @@ export function SiteHeader() {
                 </div>
               ) : null}
               {item.href === "/services" ? (
-                <div className="invisible absolute left-1/2 top-full z-50 w-[min(40rem,calc(100vw-2rem))] -translate-x-1/2 pt-2 opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div className="pointer-events-none invisible absolute left-1/2 top-full z-50 w-[min(40rem,calc(100vw-2rem))] -translate-x-1/2 pt-2 opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100">
                   <div className="rounded-2xl border border-border bg-white p-3 shadow-xl">
                     <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">Our services</p>
                     <div className="grid max-h-[70vh] grid-cols-2 gap-2 overflow-y-auto lg:grid-cols-3">
@@ -141,7 +148,7 @@ export function SiteHeader() {
           <LinkButton href="/contact" className="hidden h-11 whitespace-nowrap rounded-full bg-[#1f6b5c] px-4 text-white hover:bg-[#1f6b5c]/90 sm:inline-flex">
             Enquire now
           </LinkButton>
-          <Sheet>
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger
               render={
                 <Button
@@ -159,40 +166,33 @@ export function SiteHeader() {
                 <SheetTitle className="text-xl">Menu</SheetTitle>
               </SheetHeader>
               <nav className="flex flex-col gap-1 overflow-y-auto px-4 pb-6" aria-label="Mobile">
-                <SheetClose nativeButton={false} render={<Link href="/" className="rounded-lg px-3 py-3 text-base" />}>
+                <Link href="/" prefetch className="rounded-lg px-3 py-3 text-base" onClick={closeMenu}>
                   Home
-                </SheetClose>
-                <SheetClose
-                  nativeButton={false}
-                  render={<Link href="/study-abroad" className="rounded-lg px-3 py-3 text-base" />}
-                >
+                </Link>
+                <Link href="/study-abroad" prefetch className="rounded-lg px-3 py-3 text-base" onClick={closeMenu}>
                   Study abroad
-                </SheetClose>
+                </Link>
                 {countries.map((country) => (
-                  <SheetClose
+                  <Link
                     key={country.slug}
-                    nativeButton={false}
-                    render={
-                      <Link href={`/study-abroad/${country.slug}`} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground" />
-                    }
+                    href={`/study-abroad/${country.slug}`}
+                    prefetch={false}
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground"
+                    onClick={closeMenu}
                   >
                     <Image src={country.flag} alt="" width={28} height={18} className="h-4 w-7 rounded-[2px] object-cover" />
                     {country.name}
-                  </SheetClose>
+                  </Link>
                 ))}
-                <SheetClose
-                  nativeButton={false}
-                  render={<Link href="/services" className="rounded-lg px-3 py-3 text-base" />}
-                >
+                <Link href="/services" prefetch className="rounded-lg px-3 py-3 text-base" onClick={closeMenu}>
                   Services
-                </SheetClose>
+                </Link>
                 {menuServices.map((service) => (
-                  <SheetClose
+                  <Link
                     key={service.title}
-                    nativeButton={false}
-                    render={
-                      <Link href={service.href} className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground" />
-                    }
+                    href={service.href}
+                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground"
+                    onClick={closeMenu}
                   >
                     <Image
                       src={service.image}
@@ -202,30 +202,29 @@ export function SiteHeader() {
                       className="h-9 w-12 shrink-0 rounded-md object-cover"
                     />
                     {service.title}
-                  </SheetClose>
+                  </Link>
                 ))}
                 {nav
                   .filter((item) => item.href !== "/study-abroad" && item.href !== "/services")
                   .map((item) => (
-                    <SheetClose
+                    <Link
                       key={item.href}
-                      nativeButton={false}
-                      render={<Link href={item.href} className="rounded-lg px-3 py-3 text-base" />}
+                      href={item.href}
+                      prefetch
+                      className="rounded-lg px-3 py-3 text-base"
+                      onClick={closeMenu}
                     >
                       {item.label}
-                    </SheetClose>
+                    </Link>
                   ))}
-                <SheetClose
-                  nativeButton={false}
-                  render={
-                    <Link
-                      href="/contact"
-                      className="mt-2 rounded-full bg-primary px-4 py-3 text-center text-primary-foreground"
-                    />
-                  }
+                <Link
+                  href="/contact"
+                  prefetch
+                  className="mt-2 rounded-full bg-primary px-4 py-3 text-center text-primary-foreground"
+                  onClick={closeMenu}
                 >
                   Enquire now
-                </SheetClose>
+                </Link>
                 <a href={site.phoneHref} className="px-3 py-3 text-sm">
                   Call {site.phone}
                 </a>
