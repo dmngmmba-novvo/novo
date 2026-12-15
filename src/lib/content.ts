@@ -21,6 +21,7 @@ export const nav = [
   { href: "/international-branch-campus", label: "International branch campus" },
   { href: "/services", label: "Services" },
   { href: "/career-counselling", label: "Career architect" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 

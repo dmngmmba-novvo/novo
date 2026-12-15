@@ -278,6 +278,9 @@ export default function HomePage() {
           <p className="rise mt-3 text-sm leading-7 text-muted-foreground">
             NovvoEduversity is a career architecture, educational planning, and mentorship organisation established on 1 October 2022, with its head office in Panipat. Recommendations are built on documented information, and the first step is understanding the student before a course or country is chosen.
           </p>
+          <LinkButton href="/about" variant="outline" className="rise mt-5 h-11 rounded-full px-4">
+            Read about us
+          </LinkButton>
           <dl className="mt-6 divide-y divide-[#e6e0d4]">
             {values.map(([title, copy]) => (
               <div key={title} className="rise grid gap-1 py-3 sm:grid-cols-[9rem_1fr]">
