@@ -220,7 +220,7 @@ export const destinations = [
   {
     name: "United Kingdom",
     slug: "united-kingdom",
-    image: "/images/destinations/united-kingdom.png",
+    image: "/images/destinations/united-kingdom.jpg",
     flag: "/images/destinations/united-kingdom-flag.png",
     alt: "London skyline along the Thames, United Kingdom",
     note: "Russell Group shortlists, CAS guidance, and scholarship search.",
@@ -229,7 +229,7 @@ export const destinations = [
   {
     name: "United States",
     slug: "united-states",
-    image: "/images/destinations/united-states.png",
+    image: "/images/destinations/united-states.jpg",
     flag: "/images/destinations/united-states-flag.png",
     alt: "Empire State Building and the New York skyline, United States",
     note: "Profile building, SOP mentoring, and visa interview practice.",
@@ -238,7 +238,7 @@ export const destinations = [
   {
     name: "Canada",
     slug: "canada",
-    image: "/images/destinations/canada.png",
+    image: "/images/destinations/canada.jpg",
     flag: "/images/destinations/canada-flag.png",
     alt: "Toronto skyline, Canada",
     note: "Programme matching with study-permit documentation support.",
@@ -247,7 +247,7 @@ export const destinations = [
   {
     name: "Australia",
     slug: "australia",
-    image: "/images/destinations/australia.png",
+    image: "/images/destinations/australia.jpg",
     flag: "/images/destinations/australia-flag.png",
     alt: "Sydney Opera House and Harbour Bridge at dusk, Australia",
     note: "Group of Eight options alongside career-aligned universities.",
@@ -256,7 +256,7 @@ export const destinations = [
   {
     name: "Germany",
     slug: "germany",
-    image: "/images/destinations/germany.png",
+    image: "/images/destinations/germany.jpg",
     flag: "/images/destinations/germany-flag.png",
     alt: "Brandenburg Gate in Berlin, Germany",
     note: "Public university routes, APS planning, and low-tuition options.",
@@ -265,7 +265,7 @@ export const destinations = [
   {
     name: "Ireland",
     slug: "ireland",
-    image: "/images/destinations/ireland.png",
+    image: "/images/destinations/ireland.jpg",
     flag: "/images/destinations/ireland-flag.png",
     alt: "River Liffey in Dublin, Ireland",
     note: "University shortlists with admission-to-visa coordination.",
@@ -274,7 +274,7 @@ export const destinations = [
   {
     name: "Italy",
     slug: "italy",
-    image: "/images/destinations/italy.png",
+    image: "/images/destinations/italy.jpg",
     flag: "/images/destinations/italy-flag.png",
     alt: "The Colosseum in Rome, Italy",
     note: "Public university applications and regional scholarship guidance.",
@@ -283,7 +283,7 @@ export const destinations = [
   {
     name: "Singapore",
     slug: "singapore",
-    image: "/images/destinations/singapore.png",
+    image: "/images/destinations/singapore.jpg",
     flag: "/images/destinations/singapore-flag.png",
     alt: "Marina Bay skyline at dusk, Singapore",
     note: "Selective admissions with a tight academic profile review.",

@@ -15,7 +15,7 @@ export default function TestSeriesPage() {
         kicker="Test series"
         title="Practice that shows where the marks are leaking."
         copy="A structured online test series for competitive exam preparation, with study materials and guidance while a student builds consistency."
-        image="/images/global-learning.png"
+        image="/images/global-learning.jpg"
         alt="Students engaged in guided academic preparation"
         interest="Test series"
       />

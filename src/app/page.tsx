@@ -26,19 +26,19 @@ const focusCountries = [
   {
     name: "Canada",
     href: "/study-abroad/canada",
-    src: "/images/destinations/canada.png",
+    src: "/images/destinations/canada.jpg",
     alt: "Toronto skyline, Canada",
   },
   {
     name: "Australia",
     href: "/study-abroad/australia",
-    src: "/images/destinations/australia.png",
+    src: "/images/destinations/australia.jpg",
     alt: "Sydney harbour at dusk, Australia",
   },
   {
     name: "United Kingdom",
     href: "/study-abroad/uk",
-    src: "/images/destinations/united-kingdom.png",
+    src: "/images/destinations/united-kingdom.jpg",
     alt: "London skyline along the Thames",
   },
   {
@@ -50,7 +50,7 @@ const focusCountries = [
   {
     name: "United States",
     href: "/study-abroad/usa",
-    src: "/images/destinations/united-states.png",
+    src: "/images/destinations/united-states.jpg",
     alt: "New York skyline, United States",
   },
 ];

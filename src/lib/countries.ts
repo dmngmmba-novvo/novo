@@ -36,14 +36,14 @@ function mergeUniversities(slug: string, existing: string[]) {
 }
 
 const photos: Record<string, string> = {
-  australia: "/images/destinations/australia.png",
-  canada: "/images/destinations/canada.png",
-  germany: "/images/destinations/germany.png",
-  ireland: "/images/destinations/ireland.png",
-  italy: "/images/destinations/italy.png",
-  singapore: "/images/destinations/singapore.png",
-  uk: "/images/destinations/united-kingdom.png",
-  usa: "/images/destinations/united-states.png",
+  australia: "/images/destinations/australia.jpg",
+  canada: "/images/destinations/canada.jpg",
+  germany: "/images/destinations/germany.jpg",
+  ireland: "/images/destinations/ireland.jpg",
+  italy: "/images/destinations/italy.jpg",
+  singapore: "/images/destinations/singapore.jpg",
+  uk: "/images/destinations/united-kingdom.jpg",
+  usa: "/images/destinations/united-states.jpg",
   armenia: "/images/destinations/armenia.jpg",
   austria: "/images/destinations/austria.jpg",
   bangladesh: "/images/destinations/bangladesh.jpg",
