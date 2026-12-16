@@ -106,6 +106,28 @@
   overflow-x: auto;
 }
 
+.hero-photo-img,
+.dest-photo {
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-kicker,
+  .hero-title,
+  .hero-copy,
+  .hero-actions,
+  .hero-photo,
+  .hero-float,
+  .page-enter {
+    opacity: 0;
+  }
+
+  .draw-rule {
+    transform: scaleX(0);
+    transform-origin: center;
+  }
+}
+
 .review-wall {
   mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);

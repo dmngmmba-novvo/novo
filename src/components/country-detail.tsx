@@ -18,7 +18,7 @@ export function CountryDetail({ slug }: { slug: string }) {
           <Image src={country.flag} alt="" fill className="object-cover" sizes="100vw" priority />
         )}
         <div className="absolute inset-0 bg-[#082828]/70" />
-        <div className="relative mx-auto flex min-h-[22rem] max-w-7xl flex-col justify-end px-4 py-10 text-white sm:px-6">
+        <div className="page-enter relative mx-auto flex min-h-[22rem] max-w-7xl flex-col justify-end px-4 py-10 text-white sm:px-6">
           <div className="flex items-center gap-3">
             <Image src={country.flag} alt="" width={48} height={32} className="h-8 w-12 rounded-sm object-cover" />
             <p className="text-sm uppercase tracking-[0.16em] text-[#d4b06a]">Study destination</p>
@@ -29,11 +29,11 @@ export function CountryDetail({ slug }: { slug: string }) {
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-6 px-4 py-12 sm:px-6 lg:grid-cols-2">
-        <article className="rounded-2xl border border-border bg-white p-6">
+        <article className="rise rounded-2xl border border-border bg-white p-6">
           <h2 className="text-2xl font-bold">Industry focus</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">{country.industry}</p>
         </article>
-        <article className="rounded-2xl bg-[#e4efeb] p-6">
+        <article className="rise rounded-2xl bg-[#e4efeb] p-6">
           <h2 className="text-2xl font-bold">Why study in {country.name}</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">{country.why}</p>
         </article>
@@ -56,7 +56,7 @@ export function CountryDetail({ slug }: { slug: string }) {
               ["After study", country.facts.postStudy],
               ["Popular courses", country.facts.courses],
             ].map(([label, value]) => (
-              <div key={label} className="rounded-2xl border border-border bg-white p-4">
+              <div key={label} className="rise rounded-2xl border border-border bg-white p-4">
                 <dt className="text-sm font-semibold text-[#0c3c3c]">{label}</dt>
                 <dd className="mt-1 text-sm leading-6 text-muted-foreground">{value}</dd>
               </div>
@@ -73,7 +73,7 @@ export function CountryDetail({ slug }: { slug: string }) {
         {country.universities.length > 0 ? (
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {country.universities.slice(0, 5).map((university) => (
-              <li key={university} className="rounded-2xl border border-border bg-white px-4 py-4 text-sm font-medium">
+              <li key={university} className="rise rounded-2xl border border-border bg-white px-4 py-4 text-sm font-medium">
                 {university}
               </li>
             ))}

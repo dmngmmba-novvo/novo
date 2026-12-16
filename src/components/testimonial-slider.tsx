@@ -71,12 +71,12 @@ export function TestimonialSlider() {
 
   return (
     <section aria-labelledby="testimonials-heading">
-      <div className="mx-auto mb-8 max-w-2xl text-center">
+      <div className="rise mx-auto mb-8 max-w-2xl text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1f6b5c]">Success stories</p>
         <h2 id="testimonials-heading" className="mt-2 text-3xl tracking-tight text-[#142422] sm:text-4xl">
           Families who started with a counselling conversation.
         </h2>
-        <span className="mx-auto mt-3 block h-1 w-12 rounded-full bg-[#d4b06a]" />
+        <span className="draw-rule mx-auto mt-3 block h-1 w-12 rounded-full bg-[#d4b06a]" />
         <p className="mt-3 text-sm leading-6 text-[#4d5f5a]">
           Notes from counselling, study abroad, IELTS, and admissions conversations.
         </p>

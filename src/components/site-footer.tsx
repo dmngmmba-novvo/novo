@@ -8,7 +8,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-auto bg-[#0c3c3c] text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
-        <div>
+        <div className="rise">
           <div className="flex items-center gap-3">
             <Image src="/images/logo.png" alt="" width={48} height={48} className="size-11 rounded-full object-cover" />
             <p className="text-2xl font-bold">NovvoEduversity</p>
@@ -18,7 +18,7 @@ export function SiteFooter() {
           </p>
           <p className="mt-4 text-sm leading-6 text-white/80">{site.address}</p>
         </div>
-        <div>
+        <div className="rise">
           <p className="text-xs uppercase tracking-[0.16em] text-[#d4b06a]">Explore</p>
           <ul className="mt-3 space-y-2 text-sm">
             {[{ href: "/programs", label: "Study directions" }, ...nav].map((item) => (
@@ -30,7 +30,7 @@ export function SiteFooter() {
             ))}
           </ul>
         </div>
-        <div>
+        <div className="rise">
           <p className="text-xs uppercase tracking-[0.16em] text-[#d4b06a]">Study abroad</p>
           <ul className="mt-3 space-y-2 text-sm">
             {menuCountries.map((country) => (
@@ -42,7 +42,7 @@ export function SiteFooter() {
             ))}
           </ul>
         </div>
-        <div>
+        <div className="rise">
           <p className="text-xs uppercase tracking-[0.16em] text-[#d4b06a]">Talk to us</p>
           <ul className="mt-3 space-y-2 text-sm">
             <li>

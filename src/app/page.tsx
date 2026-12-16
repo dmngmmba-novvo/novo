@@ -94,7 +94,7 @@ export default function HomePage() {
               alt="Students walking together across a university campus"
               fill
               priority
-              className="object-cover object-center"
+              className="hero-photo-img object-cover object-center"
               sizes="(min-width: 1024px) 42vw, 90vw"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#082828] from-35% via-[#082828]/80 to-transparent px-5 pb-5 pt-16">
@@ -128,7 +128,7 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="relative min-h-80 overflow-hidden rounded-[2rem]">
+          <div className="rise relative min-h-80 overflow-hidden rounded-[2rem]">
             <Image
               src="/images/scenes/counselling.jpg"
               alt="A counsellor discussing study options with a student"
@@ -140,7 +140,7 @@ export default function HomePage() {
           <div>
             <p className="rise text-xs font-semibold uppercase tracking-[0.16em] text-primary">About NovvoEduversity</p>
             <h2 className="rise mt-2 text-3xl tracking-tight sm:text-4xl">A study abroad desk for the decision in front of the family.</h2>
-            <span className="mt-3 block h-1 w-12 rounded-full bg-[#d4b06a]" />
+            <span className="draw-rule mt-3 block h-1 w-12 rounded-full bg-[#d4b06a]" />
             <p className="rise mt-4 text-sm leading-7 text-muted-foreground">
               NovvoEduversity is a career and admissions practice in Panipat, opened on 1 October 2022. The work is to help students choose a course and a campus with the facts written down: eligibility, fees, recognition, and what a visa file usually needs. Admission and visas are never promised.
             </p>
@@ -164,7 +164,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-2xl text-center">
             <p className="rise text-xs font-semibold uppercase tracking-[0.16em] text-primary">What we offer</p>
             <h2 className="rise mt-2 text-3xl tracking-tight sm:text-4xl">Counselling that covers the whole study plan.</h2>
-            <span className="mx-auto mt-3 block h-1 w-12 rounded-full bg-[#d4b06a]" />
+            <span className="draw-rule mx-auto mt-3 block h-1 w-12 rounded-full bg-[#d4b06a]" />
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {consultancyOffers.map((offer, index) => {
@@ -188,7 +188,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-2xl text-center">
           <p className="rise text-xs font-semibold uppercase tracking-[0.16em] text-primary">Add-on services</p>
           <h2 className="rise mt-2 text-3xl tracking-tight sm:text-4xl">Extra help once the study plan is underway.</h2>
-          <span className="mx-auto mt-3 block h-1 w-12 rounded-full bg-[#d4b06a]" />
+          <span className="draw-rule mx-auto mt-3 block h-1 w-12 rounded-full bg-[#d4b06a]" />
           <p className="rise mt-3 text-sm leading-6 text-muted-foreground">
             Education loans, ticket booking, and a hostel or hotel for the first stay are add-ons. They sit beside counselling, not in place of it.
           </p>
@@ -212,7 +212,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-2xl text-center">
           <p className="rise text-xs font-semibold uppercase tracking-[0.16em] text-primary">Study destinations</p>
           <h2 className="rise mt-2 text-3xl tracking-tight sm:text-4xl">Countries families compare first.</h2>
-          <span className="mx-auto mt-3 block h-1 w-12 rounded-full bg-[#d4b06a]" />
+          <span className="draw-rule mx-auto mt-3 block h-1 w-12 rounded-full bg-[#d4b06a]" />
           <p className="rise mt-3 text-sm leading-6 text-muted-foreground">
             Canada, Australia, the UK, New Zealand, and the USA sit beside a wider list of {tabCountries.length} destinations.
           </p>
@@ -220,7 +220,7 @@ export default function HomePage() {
         <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-5">
           {focusCountries.map((place) => (
             <Link key={place.name} href={place.href} className="dest-tile lift group relative min-h-52 overflow-hidden rounded-2xl">
-              <Image src={place.src} alt={place.alt} fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="240px" />
+              <Image src={place.src} alt={place.alt} fill className="dest-photo object-cover" sizes="240px" />
               <span className="absolute inset-0 bg-gradient-to-t from-[#082828]/85 to-transparent" />
               <span className="absolute bottom-4 left-4 right-4 text-lg font-bold text-white">Study in {place.name}</span>
             </Link>
@@ -233,12 +233,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#0c3c3c] py-12 text-white">
+      <section className="stat-band bg-[#0c3c3c] py-12 text-white">
         <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px overflow-hidden px-4 sm:px-6 md:grid-cols-4">
           {stats.map(([count, label, finalText, suffix]) => (
             <div key={label} className="hero-stat px-2 py-4 text-center">
               <dd
                 className="text-4xl font-semibold tracking-tight text-[#f0d7a4]"
+                aria-label={finalText}
                 data-count={count || undefined}
                 data-suffix={suffix || undefined}
                 data-final={finalText}
@@ -255,7 +256,7 @@ export default function HomePage() {
         <div>
           <p className="rise text-xs font-semibold uppercase tracking-[0.16em] text-primary">Looking for a clear service?</p>
           <h2 className="rise mt-2 text-3xl tracking-tight sm:text-4xl">Counselling you can follow from the first call.</h2>
-          <span className="mt-3 block h-1 w-12 rounded-full bg-[#d4b06a]" />
+          <span className="draw-rule mt-3 block h-1 w-12 rounded-full bg-[#d4b06a]" />
           <p className="rise mt-4 text-sm leading-7 text-muted-foreground">
             The Panipat desk keeps course choice, university shortlists, IELTS, loan papers, and departure on one plan. Call {site.phone} or write to {site.workEmail}.
           </p>
@@ -273,7 +274,7 @@ export default function HomePage() {
             Start an enquiry
           </LinkButton>
         </div>
-        <div className="relative min-h-80 overflow-hidden rounded-[2rem]">
+        <div className="rise relative min-h-80 overflow-hidden rounded-[2rem]">
           <Image
             src="/images/scenes/library-study.jpg"
             alt="Students studying together in a library"

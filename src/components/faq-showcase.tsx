@@ -41,7 +41,7 @@ export function FaqShowcase({
     <section className="bg-[#f7f4ee] py-12">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-xl">
+          <div className="rise max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1f6b5c]">{eyebrow}</p>
             <h2 className="mt-2 text-3xl tracking-tight text-[#142422]">{title}</h2>
             <p className="mt-2 text-sm leading-6 text-[#4d5f5a]">{copy}</p>

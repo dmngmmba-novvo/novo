@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { armSafety, playPageEnter, playScrollMotion } from "@/components/motion/engine";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -13,8 +14,14 @@ export function PageMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+    if (window.location.hash) return;
+    const html = document.documentElement;
+    const previous = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
     window.scrollTo(0, 0);
+    html.style.scrollBehavior = previous;
+    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   useGSAP(
@@ -23,48 +30,18 @@ export function PageMotion({ children }: { children: ReactNode }) {
       const scope = root.current;
       if (!scope) return;
 
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const enters = scope.querySelectorAll(".page-enter");
-        if (enters.length) {
-          gsap.fromTo(
-            enters,
-            { y: 10, opacity: 0.94 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.24,
-              stagger: 0.03,
-              ease: "power2.out",
-              clearProps: "transform,opacity",
-            },
-          );
-        }
-
-        ScrollTrigger.batch(scope.querySelectorAll(".rise"), {
-          start: "top 92%",
-          once: true,
-          onEnter: (batch) => {
-            gsap.fromTo(
-              batch,
-              { y: 12, opacity: 0.92 },
-              {
-                y: 0,
-                opacity: 1,
-                duration: 0.28,
-                stagger: 0.03,
-                ease: "power2.out",
-                overwrite: true,
-                clearProps: "transform,opacity",
-              },
-            );
-          },
-        });
+      const motion = gsap.matchMedia();
+      motion.add("(prefers-reduced-motion: no-preference)", () => {
+        playPageEnter(scope);
+        const stopScroll = playScrollMotion(scope);
+        const stopSafety = armSafety(scope);
+        return () => {
+          stopScroll();
+          stopSafety();
+        };
       });
 
-      return () => {
-        mm.revert();
-      };
+      return () => motion.revert();
     },
     { scope: root, dependencies: [pathname], revertOnUpdate: true },
   );

@@ -19,7 +19,7 @@ export default function ServicesPage() {
       </p>
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {consultancyOffers.map((offer) => (
-          <Link key={offer.title} href={offer.href} className="rise rounded-2xl border border-border bg-white p-5">
+          <Link key={offer.title} href={offer.href} className="rise lift rounded-2xl border border-border bg-white p-5">
             <h2 className="text-lg font-bold">{offer.title}</h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{offer.copy}</p>
           </Link>
@@ -32,7 +32,7 @@ export default function ServicesPage() {
       </div>
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {servicesOffered.map((service) => (
-          <Link key={service.title} href={service.href} className="rise overflow-hidden rounded-2xl border border-border bg-white">
+          <Link key={service.title} href={service.href} className="rise lift overflow-hidden rounded-2xl border border-border bg-white">
             <div className="relative h-44">
               <Image src={service.image} alt={service.alt} fill className="object-cover" sizes="(min-width: 1024px) 33vw, 100vw" />
             </div>
@@ -51,7 +51,7 @@ export default function ServicesPage() {
       </p>
       <div className="mt-4 grid gap-4 md:grid-cols-3">
         {addOnServices.map((service) => (
-          <Link key={service.title} href={service.href} className="overflow-hidden rounded-2xl bg-[#f4ead4]">
+          <Link key={service.title} href={service.href} className="rise lift overflow-hidden rounded-2xl bg-[#f4ead4]">
             <div className="relative h-40">
               <Image src={service.image} alt={service.alt} fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
             </div>
@@ -70,7 +70,7 @@ export default function ServicesPage() {
           ["Mentorship", "Help students, parents, and professionals work through academic and career decisions."],
           ["Global opportunity", "Connect families with international universities, Indian institutions, medical education, and digital skills."],
         ].map(([title, copy]) => (
-          <article key={title} className="rounded-2xl border border-border bg-white p-5">
+          <article key={title} className="rise rounded-2xl border border-border bg-white p-5">
             <h3 className="text-lg font-bold">{title}</h3>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p>
           </article>
@@ -83,7 +83,7 @@ export default function ServicesPage() {
           ["Plan", "Compare eligibility, costs, entry requirements, timelines, and longer-term considerations."],
           ["Move forward", "Support the next steps for the services agreed and the pathway chosen."],
         ].map(([title, copy], index) => (
-          <li key={title} className="rounded-2xl bg-[#e4efeb] p-5">
+          <li key={title} className="rise rounded-2xl bg-[#e4efeb] p-5">
             <p className="text-sm font-bold text-[#1f6b5c]">0{index + 1}</p>
             <h3 className="mt-1 text-lg font-bold">{title}</h3>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p>
@@ -99,7 +99,7 @@ export default function ServicesPage() {
       </p>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {["United Kingdom", "Canada", "Australia", "United States", "New Zealand", "Germany"].map((name) => (
-          <li key={name} className="rounded-2xl border border-border bg-white px-4 py-3 text-sm font-semibold">
+          <li key={name} className="rise rounded-2xl border border-border bg-white px-4 py-3 text-sm font-semibold">
             {name} student visa papers
           </li>
         ))}
@@ -115,7 +115,7 @@ export default function ServicesPage() {
       <h2 className="mt-10 text-2xl font-bold">Our workflow</h2>
       <ol className="mt-4 grid gap-3 md:grid-cols-3">
         {workflow.map((item) => (
-          <li key={item.step} className="rounded-2xl border border-border bg-white p-5">
+          <li key={item.step} className="rise rounded-2xl border border-border bg-white p-5">
             <p className="text-sm font-bold text-[#1f6b5c]">{item.step}</p>
             <h3 className="mt-1 text-xl font-bold">{item.title}</h3>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.copy}</p>

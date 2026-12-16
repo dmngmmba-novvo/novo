@@ -21,7 +21,7 @@ export function EnquiryPanel({
 }) {
   return (
     <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-      <div className="grid overflow-hidden rounded-[1.75rem] border border-border bg-white shadow-[0_24px_60px_-36px_rgba(12,60,60,0.45)] lg:grid-cols-2">
+      <div className="rise grid overflow-hidden rounded-[1.75rem] border border-border bg-white shadow-[0_24px_60px_-36px_rgba(12,60,60,0.45)] lg:grid-cols-2">
         <div className="relative min-h-[17rem] lg:min-h-full">
           <Image
             src={image}

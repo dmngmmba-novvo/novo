@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { Chatbot } from "@/components/chatbot";
 import { WhatsAppIcon } from "@/components/contact-icons";
+import { ChromeMotion } from "@/components/motion/chrome-motion";
 import { PageMotion } from "@/components/motion/page-motion";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
@@ -38,12 +39,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${jakarta.variable} ${jakartaHeading.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <noscript>
+          <style>
+            {`.hero-kicker,.hero-title,.hero-copy,.hero-actions,.hero-photo,.hero-float,.page-enter,.draw-rule{opacity:1!important;transform:none!important}`}
+          </style>
+        </noscript>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2"
         >
           Skip to content
         </a>
+        <ChromeMotion />
         <ScrollProgress />
         <SiteHeader />
         <main id="main" className="flex-1">
