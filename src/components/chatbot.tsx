@@ -9,9 +9,9 @@ import { site } from "@/lib/content";
 type ChatMessage = { role: "assistant" | "user"; text: string };
 
 function welcome(profile: EnquiryProfile) {
-  const name = profile.name ? `${profile.name}, ` : "";
-  const interest = profile.interest ? ` You asked about ${profile.interest}.` : "";
-  return `${name}hello. I can suggest a next step from the countries, courses, and services on this site.${interest} What would you like to compare?`;
+  const name = profile.name ? `Hi ${profile.name}. ` : "Hi. ";
+  const interest = profile.interest ? ` I see you asked about ${profile.interest}.` : "";
+  return `${name}Ask me in your own words. I will answer simply, from what NovvoEduversity actually offers.${interest}`;
 }
 
 function whatsappHref(text?: string) {

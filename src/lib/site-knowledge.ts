@@ -53,50 +53,68 @@ export function siteKnowledge() {
   ].join("\n");
 }
 
+function namedUniversities(names: string[]) {
+  if (!names.length) return "We still confirm the current university names with you before an application.";
+  if (names.length === 1) return `The university named on our site is ${names[0]}.`;
+  return `The universities named on our site are ${names.slice(0, -1).join(", ")} and ${names.at(-1)}.`;
+}
+
 export function siteAdvice(question: string, visitor?: { name?: string; interest?: string; location?: string }) {
   const text = question.toLowerCase();
-  const name = visitor?.name?.trim();
-  const hello = name ? `${name}, ` : "";
-  const interest = visitor?.interest ? ` You asked the desk about ${visitor.interest}.` : "";
-  const place = visitor?.location ? ` You wrote from ${visitor.location}.` : "";
-
   const country = countries.find(
     (item) => text.includes(item.name.toLowerCase()) || text.includes(item.slug.split("-").join(" ")),
   );
+
   if (country) {
-    const universities = country.universities.length
-      ? ` The site currently names ${country.universities.join(", ")}.`
-      : " The country page asks a counsellor to confirm the current university names.";
-    const cost = country.facts
-      ? ` The page notes tuition ${country.facts.tuition} and living costs ${country.facts.living}. Treat those as published ranges, not a quote.`
-      : "";
-    return `${hello}start with the ${country.name} page at /study-abroad/${country.slug}.${interest}${place} ${country.why}${universities}${cost} Bring recent mark sheets and a rough budget to the first call on ${site.phone}. Admission and a visa are not promised.`;
+    const universities = namedUniversities(country.universities);
+    if (/fee|fees|cost|tuition|kharcha|expensive|budget/.test(text) && country.facts) {
+      return `For ${country.name}, the range on our site is tuition ${country.facts.tuition} Living costs are ${country.facts.living} That is a published range, not a quote for your family. ${universities}`;
+    }
+    if (/university|universities|college|campus|which/.test(text)) {
+      return `${universities} ${country.industry} We match these to your marks before any form is filled.`;
+    }
+    if (/visa|work|job|after/.test(text) && country.facts) {
+      return `While studying in ${country.name}, the note on our site says: ${country.facts.work} After the degree: ${country.facts.postStudy} A visa is decided by the embassy, not by us.`;
+    }
+    if (/when|intake|session|month/.test(text) && country.facts?.intakes) {
+      return `The intakes listed for ${country.name} are ${country.facts.intakes}. Your marks and the course decide which one you can aim for.`;
+    }
+    const courseLine = country.facts ? ` Courses families often ask about: ${country.facts.courses}.` : "";
+    return `Yes, we guide students for ${country.name}. ${country.why} ${country.industry}${courseLine} ${universities} If you tell me your class and the subject you want, I can make this more specific.`;
   }
 
-  if (/ielts|toefl|pte|score|english test/.test(text)) {
-    return `${hello}IELTS preparation on this site is online and aimed at the score the chosen universities ask for, not a generic target.${interest} Open /ielts, then tell the desk your current score and the universities you are comparing. Call ${site.phone} if you want the present plan.`;
+  if (/what is ielts|ielts kya|meaning of ielts/.test(text)) {
+    return "IELTS is an English test. Many universities ask for it before they give an offer. The score they want depends on the course, so there is no single passing mark. We coach for it online, aimed at the score your chosen universities ask for.";
+  }
+  if (/ielts|toefl|pte|english test/.test(text)) {
+    return "We prepare students for IELTS online. The practice is built around the score your universities ask for, not one general target. Tell me the country and course, and I can say what to focus on.";
   }
   if (/loan|finance|fund/.test(text)) {
-    return `${hello}an education loan is an add-on, used when a family needs help gathering papers and comparing options.${interest} It sits beside the course and country choice, not instead of it. The desk can start that on ${site.phone} or ${site.workEmail}.`;
+    return "Yes, we can help with an education loan. It is extra support: we help the family collect papers and compare options. The course and country still come first, and the bank makes the loan decision.";
   }
-  if (/ticket|flight|hostel|hotel|accommodation|stay/.test(text)) {
-    return `${hello}ticket booking and a hostel or hotel stay abroad are add-on services for after the admission and visa plan is in place.${interest} Ask the desk to add them to the same plan. Phone ${site.phone}.`;
+  if (/ticket|flight/.test(text)) {
+    return "We can help book the ticket once the admission and visa plan is ready. It is extra support, not something we do before the university and visa papers are clear.";
+  }
+  if (/hostel|hotel|accommodation|stay|room/.test(text)) {
+    return "We can help arrange a hostel or hotel for the first weeks after you reach. That comes after the admission is in place, so you know which city you are going to.";
   }
   if (/mbbs|medical|doctor|medicine/.test(text)) {
-    return `${hello}medical guidance starts with recognition, the full cost, and clinical training before any form is filled.${interest} Open /mbbs-abroad. Parents can join the first call. The desk does not promise a seat. Call ${site.phone}.`;
+    return "For medicine, we start with whether the university is recognised, what the full cost looks like, and how the hospital training works. We do this for India and for study abroad. We do not promise a seat. Parents can sit in the first conversation.";
   }
-  if (/career|architect|counsell|class 10|class 12|stream/.test(text)) {
-    return `${hello}Career Architect counselling reads strengths, learning style, and direction before a course or country is chosen.${interest} It is the right start after Class 10 or Class 12, and for a graduate or a career change. Open /career-counselling and bring mark sheets if you have them. Office hours are ${site.hours}.`;
+  if (/career|architect|counsell|class 10|class 12|stream|after 12|after 10/.test(text)) {
+    return "After class 10 or 12, we first look at your subjects, how you learn, and the kind of work you want. The country comes after that. Bring your mark sheet if you have it. Parents are welcome on the first call.";
   }
   if (/india|online|distance/.test(text)) {
-    return `${hello}India admissions cover recognised campuses closer to home, and online or distance programmes are discussed when staying in India is the better plan.${interest} Compare those on /indian-campus before treating a country abroad as the answer. Call ${site.phone}.`;
+    return "You do not have to go abroad. We also help with recognised colleges in India, and with online or distance courses when staying closer to home is the better plan.";
   }
   if (/visa|passport/.test(text)) {
-    return `${hello}visa papers are prepared with the family from the destination's published requirements. The embassy makes the decision.${interest} Open /services for the usual student-visa papers, and bring the offer and funds proof to the desk. Phone ${site.phone}.`;
+    return "We prepare the student-visa file with your family, using the papers that country asks for. The embassy decides yes or no. We cannot promise a visa.";
   }
-  if (/contact|phone|call|whatsapp|email|office|address|hour/.test(text)) {
-    return `${hello}the Panipat office is at ${site.address}, ${site.hours}. Call or WhatsApp ${site.phone}, or email ${site.workEmail}.${place}`;
+  if (/contact|phone|call|whatsapp|email|office|address|where|hour|timing/.test(text)) {
+    const place = visitor?.location ? ` You are in ${visitor.location}.` : "";
+    return `Our office is at ${site.address}. We are open ${site.hours}. Call or WhatsApp ${site.phone}, or email ${site.workEmail}.${place}`;
   }
 
-  return `${hello}I can help with the countries, universities, IELTS, Career Architect counselling, India and medical admissions, and the add-on loan, ticket, and stay support published on this site.${interest}${place} Tell me the country or course you are comparing, or call ${site.phone} for a personal reply. I will not guess a fee, a rank, or a visa result that the site does not state.`;
+  const interest = visitor?.interest ? ` You told us you are asking about ${visitor.interest}.` : "";
+  return `Tell me the country, the course, or the worry you have, and I will answer that directly.${interest} I can talk about universities we list, IELTS, medicine, study in India, and help with a loan, ticket, or first stay. I will not guess a fee or a visa result.`;
 }
