@@ -19,6 +19,8 @@ In Vercel, choose **Add New → Project**, import that GitHub repository, and de
 
 Enquiry forms are emailed to novvoeduversity@gmail.com. The first time, that inbox receives an activation message from FormSubmit. Open it and click Activate Form once. After that, every submission is delivered there. Optionally, set `GMAIL_APP_PASSWORD` in Vercel (Google account → Security → 2-Step Verification → App passwords → Mail) to send directly from that Gmail account instead.
 
+The chat assistant answers from the pages on this site after a visitor submits the enquiry form. Set `GEMINI_API_KEY` in Vercel to the Gemini API key from Google AI Studio. The key is read only on the server.
+
 After that first import, every push to the repository’s main branch updates the live site.
 
 ## Scripts

@@ -15,10 +15,14 @@ export function EnquiryDialog({
   open,
   onOpenChange,
   defaultInterest,
+  description,
+  onSubmitted,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   defaultInterest?: string;
+  description?: string;
+  onSubmitted?: () => void;
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -26,10 +30,15 @@ export function EnquiryDialog({
         <DialogHeader className="pr-8 text-left">
           <DialogTitle className="font-heading text-2xl text-ink">Enquire now</DialogTitle>
           <DialogDescription>
-            Share how we can reach you. This note is emailed to {site.workEmail}.
+            {description ?? `Share how we can reach you. This note is emailed to ${site.workEmail}.`}
           </DialogDescription>
         </DialogHeader>
-        <EnquiryForm embedded watchRedirect={false} defaultInterest={defaultInterest} />
+        <EnquiryForm
+          embedded
+          watchRedirect={false}
+          defaultInterest={defaultInterest}
+          onSubmitted={onSubmitted}
+        />
       </DialogContent>
     </Dialog>
   );

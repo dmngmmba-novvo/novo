@@ -1,35 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { EnquiryDialog } from "@/components/enquiry-dialog";
 import { ChatIcon, WhatsAppIcon } from "@/components/contact-icons";
+import { readEnquiryProfile, type EnquiryProfile } from "@/lib/enquiry-access";
 import { site } from "@/lib/content";
 
-const replies: Array<{ match: RegExp; answer: string }> = [
-  {
-    match: /ielts/i,
-    answer: "IELTS preparation is offered online. Open the IELTS page or send an enquiry and the desk will share the current plan.",
-  },
-  {
-    match: /loan|ticket|hostel|hotel/i,
-    answer: "Add-on support covers education loans, ticket booking, and hostel or hotel booking abroad.",
-  },
-  {
-    match: /country|uk|germany|dubai|ireland|canada|australia/i,
-    answer: "Open Countries to see destination banners, university counts, and the universities listed for each place.",
-  },
-  {
-    match: /career|architect|counsel/i,
-    answer: "Career Architect counselling looks at strengths and direction before a course or country is chosen.",
-  },
-  {
-    match: /medical|mbbs|india/i,
-    answer: "Medical admissions cover India and abroad. India admissions and online courses are also available.",
-  },
-  {
-    match: /phone|call|contact|whatsapp|email/i,
-    answer: `Call or WhatsApp ${site.phone}, or email ${site.workEmail}.`,
-  },
-];
+type ChatMessage = { role: "assistant" | "user"; text: string };
+
+function welcome(profile: EnquiryProfile) {
+  const name = profile.name ? `${profile.name}, ` : "";
+  const interest = profile.interest ? ` You asked about ${profile.interest}.` : "";
+  return `${name}hello. I can suggest a next step from the countries, courses, and services on this site.${interest} What would you like to compare?`;
+}
 
 function whatsappHref(text?: string) {
   const message = text?.trim()
@@ -39,30 +22,92 @@ function whatsappHref(text?: string) {
 }
 
 export function Chatbot() {
+  const [profile, setProfile] = useState<EnquiryProfile | null>(null);
+  const [formOpen, setFormOpen] = useState(false);
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<string[]>([
-    "Hello. Ask about countries, IELTS, services, or how to contact the desk.",
-  ]);
-  const lastQuestion = messages.filter((_, index) => index % 2 === 1).at(-1);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const thread = useRef<HTMLDivElement>(null);
+  const lastQuestion = [...messages].reverse().find((message) => message.role === "user")?.text;
 
-  function send() {
+  useEffect(() => {
+    const saved = readEnquiryProfile();
+    setProfile(saved);
+    if (saved) setMessages([{ role: "assistant", text: welcome(saved) }]);
+    function refresh() {
+      const next = readEnquiryProfile();
+      setProfile(next);
+      if (next) {
+        setMessages((current) => (current.length ? current : [{ role: "assistant", text: welcome(next) }]));
+      }
+    }
+    window.addEventListener("novvo-enquiry", refresh);
+    return () => window.removeEventListener("novvo-enquiry", refresh);
+  }, []);
+
+  useEffect(() => {
+    thread.current?.scrollTo({ top: thread.current.scrollHeight });
+  }, [messages, pending]);
+
+  function unlockChat() {
+    const saved = readEnquiryProfile();
+    setProfile(saved);
+    setFormOpen(false);
+    setOpen(true);
+    if (saved) setMessages([{ role: "assistant", text: welcome(saved) }]);
+  }
+
+  function toggleChat() {
+    if (!profile) {
+      setFormOpen(true);
+      setOpen(false);
+      return;
+    }
+    setOpen((value) => !value);
+  }
+
+  async function send() {
     const text = input.trim();
-    if (!text) return;
-    const found = replies.find((item) => item.match.test(text));
-    setMessages((current) => [
-      ...current,
-      text,
-      found?.answer ??
-        `I can help with countries, services, IELTS, and contact details. For a personal reply, continue on WhatsApp at ${site.phone}.`,
-    ]);
+    if (!text || pending || !profile) return;
+    const history = [...messages, { role: "user" as const, text }];
+    setMessages(history);
     setInput("");
+    setPending(true);
+    setError("");
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: history.slice(-8),
+          visitor: profile,
+        }),
+      });
+      const data = (await response.json()) as { reply?: string; error?: string };
+      if (!response.ok || !data.reply) {
+        setError(data.error || `The assistant could not answer. Call ${site.phone}.`);
+        return;
+      }
+      setMessages((current) => [...current, { role: "assistant", text: data.reply! }]);
+    } catch {
+      setError(`Network error. Call or WhatsApp ${site.phone}.`);
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
     <div className="fixed bottom-24 right-4 z-40 flex flex-col items-end gap-2 md:bottom-6">
-      {open ? (
-        <div className="w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-border bg-white p-3 shadow-xl">
+      <EnquiryDialog
+        open={formOpen}
+        onOpenChange={setFormOpen}
+        description="Fill this in first. After you submit, the assistant can answer from the pages on this site."
+        onSubmitted={unlockChat}
+      />
+      {open && profile ? (
+        <div className="w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-border bg-white p-3 shadow-xl">
           <div className="flex items-center justify-between gap-3">
             <p className="flex items-center gap-2 text-sm font-semibold text-[#0c3c3c]">
               <ChatIcon className="size-4" />
@@ -72,21 +117,27 @@ export function Chatbot() {
               Close
             </button>
           </div>
-          <div className="mt-2 max-h-52 space-y-2 overflow-y-auto text-sm" aria-live="polite">
+          <div ref={thread} className="mt-2 max-h-72 space-y-2 overflow-y-auto text-sm" aria-live="polite">
             {messages.map((message, index) => (
               <p
-                key={`${message}-${index}`}
-                className={`rounded-xl px-3 py-2 ${index % 2 === 0 ? "bg-secondary" : "bg-muted"}`}
+                key={`${message.role}-${index}`}
+                className={`rounded-xl px-3 py-2 leading-5 ${message.role === "assistant" ? "bg-secondary text-[#0c3c3c]" : "bg-[#0c3c3c] text-white"}`}
               >
-                {message}
+                {message.text}
               </p>
             ))}
+            {pending ? <p className="rounded-xl bg-secondary px-3 py-2 text-[#0c3c3c]">Looking through the site…</p> : null}
           </div>
+          {error ? (
+            <p className="mt-2 text-sm text-destructive" role="alert">
+              {error}
+            </p>
+          ) : null}
           <form
             className="mt-2 flex gap-2"
             onSubmit={(event) => {
               event.preventDefault();
-              send();
+              void send();
             }}
           >
             <label className="sr-only" htmlFor="chat-input">
@@ -97,9 +148,11 @@ export function Chatbot() {
               value={input}
               onChange={(event) => setInput(event.target.value)}
               className="h-10 min-w-0 flex-1 rounded-full border border-input px-3 text-sm"
-              placeholder="Ask a question"
+              placeholder="Ask about a country or course"
+              maxLength={500}
+              disabled={pending}
             />
-            <button type="submit" className="h-10 rounded-full bg-primary px-3 text-sm text-white">
+            <button type="submit" className="h-10 rounded-full bg-primary px-3 text-sm text-white disabled:opacity-60" disabled={pending}>
               Send
             </button>
           </form>
@@ -129,10 +182,10 @@ export function Chatbot() {
         <button
           type="button"
           className="inline-flex size-12 items-center justify-center rounded-full bg-[#0c3c3c] text-white shadow-lg"
-          onClick={() => setOpen((value) => !value)}
-          aria-expanded={open}
-          aria-label="Chat"
-          title="Chat"
+          onClick={toggleChat}
+          aria-expanded={open || formOpen}
+          aria-label={profile ? "Chat" : "Enquire to start the chat"}
+          title={profile ? "Chat" : "Enquire to start the chat"}
         >
           <ChatIcon className="size-6" />
         </button>

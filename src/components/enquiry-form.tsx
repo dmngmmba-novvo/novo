@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { interests, site } from "@/lib/content";
+import { readEnquiryProfile, saveEnquiryProfile } from "@/lib/enquiry-access";
 import { inboxFormFields } from "@/lib/enquiry-mail";
 
 const aliases: Record<string, string> = {
@@ -40,10 +41,12 @@ export function EnquiryForm({
   defaultInterest,
   embedded = false,
   watchRedirect = true,
+  onSubmitted,
 }: {
   defaultInterest?: string;
   embedded?: boolean;
   watchRedirect?: boolean;
+  onSubmitted?: () => void;
 }) {
   const fieldId = useId();
   const nameId = `${fieldId}-name`;
@@ -70,15 +73,28 @@ export function EnquiryForm({
   useEffect(() => {
     if (!watchRedirect) return;
     const sent = new URLSearchParams(window.location.search).get("enquiry") === "sent";
-    if (sent) setStatus("sent");
+    if (!sent) return;
+    if (!readEnquiryProfile()) saveEnquiryProfile({ name: "", interest: "", location: "" });
+    setStatus("sent");
   }, [watchRedirect]);
 
-  function sendToInbox(current: Fields) {
+  function sendToInbox(current: Fields, stay = false) {
     const form = document.createElement("form");
     form.method = "POST";
     form.action = `https://formsubmit.co/${site.workEmail}`;
     form.acceptCharset = "UTF-8";
-    const nextUrl = `${window.location.origin}${window.location.pathname}?enquiry=sent`;
+    if (stay) {
+      let frame = document.getElementById("enquiry-mail-frame");
+      if (!frame) {
+        frame = document.createElement("iframe");
+        frame.id = "enquiry-mail-frame";
+        frame.setAttribute("name", "enquiry-mail-frame");
+        frame.hidden = true;
+        document.body.append(frame);
+      }
+      form.target = "enquiry-mail-frame";
+    }
+    const nextUrl = stay ? "" : `${window.location.origin}${window.location.pathname}?enquiry=sent`;
     const values = inboxFormFields(
       {
         name: current.name.trim(),
@@ -90,6 +106,7 @@ export function EnquiryForm({
       },
       nextUrl,
     );
+    if (stay) delete values._next;
     for (const [name, value] of Object.entries(values)) {
       const input = document.createElement("input");
       input.type = "hidden";
@@ -134,11 +151,17 @@ export function EnquiryForm({
         setServerError(data.error || "The request could not be sent. Please call us.");
         return;
       }
-      if (data.delivery === "form") {
-        sendToInbox(fields);
+      saveEnquiryProfile({
+        name: fields.name.trim(),
+        interest: fields.interest,
+        location: fields.location.trim(),
+      });
+      if (data.delivery === "form") sendToInbox(fields, Boolean(onSubmitted));
+      if (onSubmitted) {
+        onSubmitted();
         return;
       }
-      setStatus("sent");
+      if (data.delivery !== "form") setStatus("sent");
     } catch {
       setStatus("error");
       setServerError("Network error. Please call +91 98964 75223.");
