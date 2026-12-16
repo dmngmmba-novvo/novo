@@ -29,7 +29,6 @@ export const metadata: Metadata = {
   },
   description:
     "NovvoEduversity guides students through neuroscience-based career counselling, study abroad, MBBS abroad, Indian campus admissions, and test preparation.",
-  icons: { icon: "/images/logo.png" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
