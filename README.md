@@ -11,6 +11,14 @@ npm run dev -- --hostname 127.0.0.1 --port 43147
 
 Open [http://127.0.0.1:43147](http://127.0.0.1:43147).
 
+## Put it on Vercel
+
+Upload or push this folder to a new GitHub repository. Do not include `node_modules` or `.next`. Keep `package.json`, `package-lock.json`, `next.config.ts`, `src`, and `public`.
+
+In Vercel, choose **Add New → Project**, import that GitHub repository, and deploy. Vercel detects Next.js. No environment variables are required. The project asks for Node.js 22, which Vercel provides.
+
+After that first import, every push to the repository’s main branch updates the live site.
+
 ## Scripts
 
 - `npm run dev` starts the development server
