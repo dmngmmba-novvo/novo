@@ -15,7 +15,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { countries } from "@/lib/countries";
-import { menuServices, nav, site } from "@/lib/content";
+import { addOnServices, nav, servicesOffered, site } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -112,7 +112,7 @@ export function SiteHeader() {
                   <div className="rounded-2xl border border-border bg-white p-3 shadow-xl">
                     <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">Our services</p>
                     <div className="grid max-h-[70vh] grid-cols-2 gap-2 overflow-y-auto lg:grid-cols-3">
-                      {menuServices.map((service) => (
+                      {servicesOffered.map((service) => (
                         <Link
                           key={service.title}
                           href={service.href}
@@ -131,7 +131,22 @@ export function SiteHeader() {
                         </Link>
                       ))}
                     </div>
-                    <Link href="/services" className="mt-2 block rounded-lg px-2 py-2 text-sm font-semibold text-primary">
+                    <p className="px-2 pb-2 pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-primary">Add-on services</p>
+                    <div className="grid grid-cols-3 gap-2">
+                      {addOnServices.map((service) => (
+                        <Link
+                          key={service.title}
+                          href={service.href}
+                          className="overflow-hidden rounded-xl border border-border bg-[#f4ead4] transition-colors hover:border-primary/40 hover:bg-white"
+                        >
+                          <span className="relative block h-16">
+                            <Image src={service.image} alt="" fill className="object-cover" sizes="140px" />
+                          </span>
+                          <span className="block px-2 py-2 text-sm font-semibold leading-5 text-ink">{service.title}</span>
+                        </Link>
+                      ))}
+                    </div>
+                    <Link href="/services#add-on-services" className="mt-2 block rounded-lg px-2 py-2 text-sm font-semibold text-primary">
                       Open the services page
                     </Link>
                   </div>
@@ -191,7 +206,25 @@ export function SiteHeader() {
                 <Link href="/services" prefetch className="rounded-lg px-3 py-3 text-base" onClick={closeMenu}>
                   Services
                 </Link>
-                {menuServices.map((service) => (
+                {servicesOffered.map((service) => (
+                  <Link
+                    key={service.title}
+                    href={service.href}
+                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground"
+                    onClick={closeMenu}
+                  >
+                    <Image
+                      src={service.image}
+                      alt=""
+                      width={48}
+                      height={36}
+                      className="h-9 w-12 shrink-0 rounded-md object-cover"
+                    />
+                    {service.title}
+                  </Link>
+                ))}
+                <p className="px-3 pt-3 text-xs font-semibold uppercase tracking-[0.14em] text-primary">Add-on services</p>
+                {addOnServices.map((service) => (
                   <Link
                     key={service.title}
                     href={service.href}

@@ -8,9 +8,8 @@ import {
   GraduationCap,
   Landmark,
   Languages,
-  Luggage,
   Plane,
-  Wallet,
+  Stethoscope,
 } from "lucide-react";
 import { EnquiryPanel } from "@/components/enquiry-panel";
 import { HomeMotion } from "@/components/motion/home-motion";
@@ -18,10 +17,10 @@ import { TestimonialSlider } from "@/components/testimonial-slider";
 import { LinkButton } from "@/components/link-button";
 import { FaqShowcase, homeFaqs } from "@/components/faq-showcase";
 import { tabCountries } from "@/lib/countries";
-import { aboutPillars, consultancyOffers, qualityMarks, quickStarts, site } from "@/lib/content";
+import { aboutPillars, addOnServices, consultancyOffers, qualityMarks, quickStarts, site } from "@/lib/content";
 
 const quickIcons = [BookOpen, Building2, Plane];
-const offerIcons = [GraduationCap, Compass, Languages, Wallet, Landmark, Luggage];
+const offerIcons = [GraduationCap, Compass, Languages, Landmark, Building2, Stethoscope];
 
 const focusCountries = [
   {
@@ -182,6 +181,30 @@ export default function HomePage() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      <section id="add-on-services" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="rise text-xs font-semibold uppercase tracking-[0.16em] text-primary">Add-on services</p>
+          <h2 className="rise mt-2 text-3xl tracking-tight sm:text-4xl">Extra help once the study plan is underway.</h2>
+          <span className="mx-auto mt-3 block h-1 w-12 rounded-full bg-[#d4b06a]" />
+          <p className="rise mt-3 text-sm leading-6 text-muted-foreground">
+            Education loans, ticket booking, and a hostel or hotel for the first stay are add-ons. They sit beside counselling, not in place of it.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {addOnServices.map((service) => (
+            <Link key={service.title} href={service.href} className="rise lift overflow-hidden rounded-2xl bg-[#f4ead4]">
+              <span className="relative block h-44">
+                <Image src={service.image} alt={service.alt} fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
+              </span>
+              <span className="block p-5">
+                <span className="block text-lg font-bold text-[#0c3c3c]">{service.title}</span>
+                <span className="mt-2 block text-sm leading-6 text-[#6d5224]">{service.copy}</span>
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 

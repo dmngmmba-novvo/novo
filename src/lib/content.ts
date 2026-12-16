@@ -94,8 +94,6 @@ export const addOnServices = [
   },
 ];
 
-export const menuServices = [...servicesOffered, ...addOnServices];
-
 export const workflow = [
   { step: "01", title: "Enquiry", copy: "Share the student's stage, preferred countries, and the service you need." },
   { step: "02", title: "Career Architect", copy: "Where counselling is the right start, strengths and direction are mapped before the shortlist." },
@@ -140,19 +138,19 @@ export const consultancyOffers = [
     copy: "Online IELTS practice aimed at the score the chosen universities ask for, not a generic target.",
   },
   {
-    title: "Finance assistance",
-    href: "/contact?interest=Education%20Loan",
-    copy: "Help gathering education-loan papers and comparing options when a family needs funding support.",
-  },
-  {
     title: "University selection",
     href: "/study-abroad",
     copy: "Shortlists built around academics, budget, subject, and the universities currently published for each country.",
   },
   {
-    title: "Pre-departure session",
-    href: "/services#pre-departure",
-    copy: "A briefing on tickets, a first stay, airport transit, and what to carry once the admission plan is ready.",
+    title: "India admissions",
+    href: "/indian-campus",
+    copy: "Admissions support for recognised Indian campuses and programmes when staying closer to home is the better plan.",
+  },
+  {
+    title: "Medical admissions",
+    href: "/mbbs-abroad",
+    copy: "Guidance for medical study in India and abroad, with recognition, fees, and clinical training discussed first.",
   },
 ];
 

@@ -15,7 +15,7 @@ export default function ServicesPage() {
       <p className="page-enter text-xs font-semibold uppercase tracking-[0.16em] text-primary">What we offer</p>
       <h1 className="page-enter mt-2 text-4xl tracking-tight sm:text-5xl">Study consulting, from the course to departure.</h1>
       <p className="page-enter mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
-        Admission guidance, university shortlists, IELTS, education loans, visa papers, and a pre-departure briefing stay on one desk in Panipat.
+        Admission guidance, university shortlists, IELTS, and visa papers stay on one desk in Panipat. Education loans, tickets, and a first stay are add-on services.
       </p>
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {consultancyOffers.map((offer) => (
@@ -43,7 +43,12 @@ export default function ServicesPage() {
           </Link>
         ))}
       </div>
-      <h2 className="mt-10 text-2xl font-bold">Add-on services</h2>
+      <h2 id="add-on-services" className="mt-12 scroll-mt-28 text-2xl font-bold">
+        Add-on services
+      </h2>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+        These three sit beside the main counselling. Families can ask for them once the course and campus plan is underway.
+      </p>
       <div className="mt-4 grid gap-4 md:grid-cols-3">
         {addOnServices.map((service) => (
           <Link key={service.title} href={service.href} className="overflow-hidden rounded-2xl bg-[#f4ead4]">
