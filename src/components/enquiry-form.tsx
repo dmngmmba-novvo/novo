@@ -83,7 +83,7 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
       setStatus("sent");
     } catch {
       setStatus("error");
-      setServerError("Network error. Please call +91 99964 75223.");
+      setServerError("Network error. Please call +91 98964 75223.");
     }
   }
 
@@ -93,7 +93,7 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
         <p className="font-heading text-2xl">Request received</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Thank you, {fields.name.trim()}. The admissions desk will follow up on {fields.phone.trim()}.
-          For a faster reply, call or WhatsApp +91 99964 75223.
+          For a faster reply, call or WhatsApp +91 98964 75223.
         </p>
         <Button
           className="mt-5 h-11 rounded-full px-4"

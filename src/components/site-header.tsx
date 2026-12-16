@@ -56,7 +56,7 @@ export function SiteHeader() {
               NovvoEduversity
             </span>
             <span className="block whitespace-nowrap text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-              Study abroad consultants
+              Global Career Architect
             </span>
           </span>
         </Link>

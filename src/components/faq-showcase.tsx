@@ -197,6 +197,6 @@ export const homeFaqs: FaqEntry[] = [
   {
     topic: "Booking",
     q: "How do I book?",
-    a: "Use the enquiry form, call +91 99964 75223, or message the same number on WhatsApp. The Panipat office is open Monday to Saturday, 10:00 am to 6:00 pm.",
+    a: "Use the enquiry form, call +91 98964 75223, or message the same number on WhatsApp. The Panipat office is open Monday to Saturday, 10:00 am to 6:00 pm.",
   },
 ];

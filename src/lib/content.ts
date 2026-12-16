@@ -1,8 +1,8 @@
 export const site = {
   name: "NovvoEduversity",
-  phone: "+91 99964 75223",
-  phoneHref: "tel:+919996475223",
-  whatsapp: "https://wa.me/919996475223",
+  phone: "+91 98964 75223",
+  phoneHref: "tel:+919896475223",
+  whatsapp: "https://wa.me/919896475223",
   neuroPhone: "+91 99961 55223",
   neuroPhoneHref: "tel:+919996155223",
   neuroEmail: "hello@neuroglyphmba.in",
@@ -441,7 +441,7 @@ export const faqs = [
   },
   {
     q: "How do I book?",
-    a: "Use the enquiry form, call +91 99964 75223, or message the same number on WhatsApp. The Panipat office is open Monday to Saturday, 10:00 am to 6:00 pm.",
+    a: "Use the enquiry form, call +91 98964 75223, or message the same number on WhatsApp. The Panipat office is open Monday to Saturday, 10:00 am to 6:00 pm.",
   },
 ];
 

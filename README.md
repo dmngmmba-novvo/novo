@@ -28,12 +28,12 @@ After that first import, every push to the repository’s main branch updates th
 
 ## Contact
 
-- Phone and WhatsApp: +91 99964 75223
+- Phone and WhatsApp: +91 98964 75223
 - Email: novvoeduversity@gmail.com
 
 ## Notes
 
-Enquiry submissions are validated by `/api/enquiry` and acknowledged in the browser. They are not stored, because this project has no database or mail service yet. Visitors are asked to call or WhatsApp +91 99964 75223 for a reply.
+Enquiry submissions are validated by `/api/enquiry` and acknowledged in the browser. They are not stored, because this project has no database or mail service yet. Visitors are asked to call or WhatsApp +91 98964 75223 for a reply.
 
 University names shown on country pages come from the names supplied for this site. Where fewer than five names were available, the page shows the names on hand and a counsellor confirms the rest.
 
