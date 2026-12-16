@@ -1,34 +1,10 @@
 import nodemailer from "nodemailer";
 import { site } from "@/lib/content";
-
-export type EnquiryMessage = {
-  name: string;
-  phone: string;
-  email: string;
-  location: string;
-  interest: string;
-  message: string;
-};
-
-function oneLine(value: string) {
-  return value.replace(/[\r\n]+/g, " ").trim();
-}
-
-export function enquiryBody(enquiry: EnquiryMessage) {
-  return [
-    `Name: ${enquiry.name}`,
-    `Phone: ${enquiry.phone}`,
-    `Email: ${enquiry.email || "Not provided"}`,
-    `Location: ${enquiry.location}`,
-    `Asking about: ${enquiry.interest}`,
-    "",
-    enquiry.message || "No extra note.",
-  ].join("\n");
-}
+import { enquiryBody, oneLine, type EnquiryMessage } from "@/lib/enquiry-mail";
 
 export async function deliverEnquiry(enquiry: EnquiryMessage) {
   const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
-  if (!pass) return "manual" as const;
+  if (!pass) return "form" as const;
 
   const transporter = nodemailer.createTransport({
     host: "smtp.gmail.com",

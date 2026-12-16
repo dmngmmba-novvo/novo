@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { interests, site } from "@/lib/content";
+import { inboxFormFields } from "@/lib/enquiry-mail";
 
 const aliases: Record<string, string> = {
   "Career counselling": "Career Architect",
@@ -44,8 +45,41 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
       : interests[0],
   });
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "manual" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [serverError, setServerError] = useState("");
+
+  useEffect(() => {
+    const sent = new URLSearchParams(window.location.search).get("enquiry") === "sent";
+    if (sent) setStatus("sent");
+  }, []);
+
+  function sendToInbox(current: Fields) {
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = `https://formsubmit.co/${site.workEmail}`;
+    form.acceptCharset = "UTF-8";
+    const nextUrl = `${window.location.origin}${window.location.pathname}?enquiry=sent`;
+    const values = inboxFormFields(
+      {
+        name: current.name.trim(),
+        phone: current.phone.trim(),
+        email: current.email.trim(),
+        location: current.location.trim(),
+        interest: current.interest,
+        message: current.message.trim(),
+      },
+      nextUrl,
+    );
+    for (const [name, value] of Object.entries(values)) {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = name;
+      input.value = value;
+      form.append(input);
+    }
+    document.body.append(form);
+    form.submit();
+  }
 
   function update<K extends keyof Fields>(key: K, value: Fields[K]) {
     setFields((current) => ({ ...current, [key]: value }));
@@ -74,25 +108,14 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(fields),
       });
-      const data = (await response.json()) as { error?: string; delivery?: "email" | "manual" };
+      const data = (await response.json()) as { error?: string; delivery?: "email" | "form" };
       if (!response.ok) {
         setStatus("error");
         setServerError(data.error || "The request could not be sent. Please call us.");
         return;
       }
-      if (data.delivery === "manual") {
-        const subject = `NovvoEduversity enquiry: ${fields.interest}`;
-        const body = [
-          `Name: ${fields.name.trim()}`,
-          `Phone: ${fields.phone.trim()}`,
-          `Email: ${fields.email.trim() || "Not provided"}`,
-          `Location: ${fields.location.trim()}`,
-          `Asking about: ${fields.interest}`,
-          "",
-          fields.message.trim() || "No extra note.",
-        ].join("\n");
-        window.location.href = `mailto:${site.workEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        setStatus("manual");
+      if (data.delivery === "form") {
+        sendToInbox(fields);
         return;
       }
       setStatus("sent");
@@ -102,14 +125,16 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
     }
   }
 
-  if (status === "sent" || status === "manual") {
+  if (status === "sent") {
+    const name = fields.name.trim();
+    const phone = fields.phone.trim();
     return (
       <div className="rounded-2xl border border-border bg-card p-6" role="status">
-        <p className="font-heading text-2xl">{status === "sent" ? "Request emailed" : "Email ready to send"}</p>
+        <p className="font-heading text-2xl">Request emailed</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          {status === "sent"
-            ? `Thank you, ${fields.name.trim()}. This request was emailed to ${site.workEmail}. The desk will follow up on ${fields.phone.trim()}.`
-            : `Your email app should open a message to ${site.workEmail}. Send it so the desk receives this request. You can also call or WhatsApp ${site.phone}.`}
+          {name ? `Thank you, ${name}. ` : ""}
+          This request was emailed to {site.workEmail}.
+          {phone ? ` The desk will follow up on ${phone}.` : " The admissions desk will follow up with you."}
         </p>
         <Button
           className="mt-5 h-11 rounded-full px-4"
