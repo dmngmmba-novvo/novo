@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { Chatbot } from "@/components/chatbot";
+import { MobileEnquireButton } from "@/components/enquiry-dialog";
 import { WhatsAppIcon } from "@/components/contact-icons";
 import { ChromeMotion } from "@/components/motion/chrome-motion";
 import { PageMotion } from "@/components/motion/page-motion";
@@ -66,12 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <WhatsAppIcon className="size-4" />
               WhatsApp
             </a>
-            <a
-              href="/contact"
-              className="flex h-11 flex-1 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground"
-            >
-              Enquire
-            </a>
+            <MobileEnquireButton />
           </div>
         </div>
         <div className="h-16 md:hidden" aria-hidden />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -36,7 +36,26 @@ const empty: Fields = {
   company: "",
 };
 
-export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
+export function EnquiryForm({
+  defaultInterest,
+  embedded = false,
+  watchRedirect = true,
+}: {
+  defaultInterest?: string;
+  embedded?: boolean;
+  watchRedirect?: boolean;
+}) {
+  const fieldId = useId();
+  const nameId = `${fieldId}-name`;
+  const phoneId = `${fieldId}-phone`;
+  const emailId = `${fieldId}-email`;
+  const interestId = `${fieldId}-interest`;
+  const locationId = `${fieldId}-location`;
+  const messageId = `${fieldId}-message`;
+  const companyId = `${fieldId}-company`;
+  const shell = embedded
+    ? ""
+    : "rounded-2xl border border-border bg-card p-5 shadow-[0_20px_50px_-32px_rgba(14,74,70,0.55)] sm:p-6";
   const [fields, setFields] = useState<Fields>({
     ...empty,
     interest:
@@ -49,9 +68,10 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
   const [serverError, setServerError] = useState("");
 
   useEffect(() => {
+    if (!watchRedirect) return;
     const sent = new URLSearchParams(window.location.search).get("enquiry") === "sent";
     if (sent) setStatus("sent");
-  }, []);
+  }, [watchRedirect]);
 
   function sendToInbox(current: Fields) {
     const form = document.createElement("form");
@@ -129,7 +149,7 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
     const name = fields.name.trim();
     const phone = fields.phone.trim();
     return (
-      <div className="rounded-2xl border border-border bg-card p-6" role="status">
+      <div className={shell || undefined} role="status">
         <p className="font-heading text-2xl">Request emailed</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           {name ? `Thank you, ${name}. ` : ""}
@@ -151,41 +171,41 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-2xl border border-border bg-card p-5 shadow-[0_20px_50px_-32px_rgba(14,74,70,0.55)] sm:p-6" noValidate>
+    <form onSubmit={onSubmit} className={shell || undefined} noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-2">
-          <Label htmlFor="name">Full name</Label>
+          <Label htmlFor={nameId}>Full name</Label>
           <Input
-            id="name"
+            id={nameId}
             name="name"
             autoComplete="name"
             value={fields.name}
             onChange={(event) => update("name", event.target.value)}
             aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? "name-error" : undefined}
+            aria-describedby={errors.name ? `${nameId}-error` : undefined}
             className="h-11 bg-white"
           />
           {errors.name ? (
-            <p id="name-error" className="text-sm text-destructive">
+            <p id={`${nameId}-error`} className="text-sm text-destructive">
               {errors.name}
             </p>
           ) : null}
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="phone">Phone</Label>
+          <Label htmlFor={phoneId}>Phone</Label>
           <Input
-            id="phone"
+            id={phoneId}
             name="phone"
             type="tel"
             autoComplete="tel"
             value={fields.phone}
             onChange={(event) => update("phone", event.target.value)}
             aria-invalid={Boolean(errors.phone)}
-            aria-describedby={errors.phone ? "phone-error" : undefined}
+            aria-describedby={errors.phone ? `${phoneId}-error` : undefined}
             className="h-11 bg-white"
           />
           {errors.phone ? (
-            <p id="phone-error" className="text-sm text-destructive">
+            <p id={`${phoneId}-error`} className="text-sm text-destructive">
               {errors.phone}
             </p>
           ) : null}
@@ -193,28 +213,28 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div className="grid gap-2">
-          <Label htmlFor="email">Email (optional)</Label>
+          <Label htmlFor={emailId}>Email (optional)</Label>
           <Input
-            id="email"
+            id={emailId}
             name="email"
             type="email"
             autoComplete="email"
             value={fields.email}
             onChange={(event) => update("email", event.target.value)}
             aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "email-error" : undefined}
+            aria-describedby={errors.email ? `${emailId}-error` : undefined}
             className="h-11 bg-white"
           />
           {errors.email ? (
-            <p id="email-error" className="text-sm text-destructive">
+            <p id={`${emailId}-error`} className="text-sm text-destructive">
               {errors.email}
             </p>
           ) : null}
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="interest">I am asking about</Label>
+          <Label htmlFor={interestId}>I am asking about</Label>
           <select
-            id="interest"
+            id={interestId}
             name="interest"
             value={fields.interest}
             onChange={(event) => update("interest", event.target.value)}
@@ -227,28 +247,28 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
         </div>
       </div>
       <div className="mt-4 grid gap-2">
-        <Label htmlFor="location">Location</Label>
+        <Label htmlFor={locationId}>Location</Label>
         <Input
-          id="location"
+          id={locationId}
           name="location"
           autoComplete="address-level2"
           placeholder="City and state"
           value={fields.location}
           onChange={(event) => update("location", event.target.value)}
           aria-invalid={Boolean(errors.location)}
-          aria-describedby={errors.location ? "location-error" : undefined}
+          aria-describedby={errors.location ? `${locationId}-error` : undefined}
           className="h-11 bg-white"
         />
         {errors.location ? (
-          <p id="location-error" className="text-sm text-destructive">
+          <p id={`${locationId}-error`} className="text-sm text-destructive">
             {errors.location}
           </p>
         ) : null}
       </div>
       <div className="mt-4 grid gap-2">
-        <Label htmlFor="message">What should we know?</Label>
+        <Label htmlFor={messageId}>What should we know?</Label>
         <Textarea
-          id="message"
+          id={messageId}
           name="message"
           value={fields.message}
           onChange={(event) => update("message", event.target.value)}
@@ -258,9 +278,9 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
         />
       </div>
       <div className="hidden" aria-hidden>
-        <Label htmlFor="company">Company</Label>
+        <Label htmlFor={companyId}>Company</Label>
         <Input
-          id="company"
+          id={companyId}
           name="company"
           tabIndex={-1}
           autoComplete="off"

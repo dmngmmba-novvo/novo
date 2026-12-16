@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Phone } from "lucide-react";
-import { LinkButton } from "@/components/link-button";
+import { EnquiryDialog } from "@/components/enquiry-dialog";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -21,9 +21,15 @@ import { cn } from "@/lib/utils";
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
 
   function closeMenu() {
     setMenuOpen(false);
+  }
+
+  function openEnquiry() {
+    setMenuOpen(false);
+    setEnquiryOpen(true);
   }
 
   return (
@@ -164,9 +170,13 @@ export function SiteHeader() {
             <Phone className="size-4 shrink-0" aria-hidden />
             {site.phone}
           </a>
-          <LinkButton href="/contact" className="hidden h-11 whitespace-nowrap rounded-full bg-[#1f6b5c] px-4 text-white hover:bg-[#1f6b5c]/90 sm:inline-flex">
+          <Button
+            type="button"
+            className="hidden h-11 whitespace-nowrap rounded-full bg-[#1f6b5c] px-4 text-white hover:bg-[#1f6b5c]/90 sm:inline-flex"
+            onClick={openEnquiry}
+          >
             Enquire now
-          </LinkButton>
+          </Button>
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger
               render={
@@ -254,14 +264,13 @@ export function SiteHeader() {
                       {item.label}
                     </Link>
                   ))}
-                <Link
-                  href="/contact"
-                  prefetch
+                <button
+                  type="button"
                   className="mt-2 rounded-full bg-primary px-4 py-3 text-center text-primary-foreground"
-                  onClick={closeMenu}
+                  onClick={openEnquiry}
                 >
                   Enquire now
-                </Link>
+                </button>
                 <a href={site.phoneHref} className="px-3 py-3 text-sm">
                   Call {site.phone}
                 </a>
@@ -270,6 +279,7 @@ export function SiteHeader() {
           </Sheet>
         </div>
       </div>
+      <EnquiryDialog open={enquiryOpen} onOpenChange={setEnquiryOpen} />
     </header>
   );
 }
