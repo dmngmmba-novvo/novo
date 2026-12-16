@@ -179,15 +179,21 @@ export function Chatbot() {
         >
           <WhatsAppIcon className="size-6" />
         </a>
+        <p className="relative rounded-full bg-[#d4b06a] px-3 py-1.5 text-sm font-semibold text-[#0c3c3c] shadow-lg">
+          Ask Ai
+          <span
+            aria-hidden
+            className="absolute top-1/2 -right-1.5 size-3 -translate-y-1/2 rotate-45 bg-[#d4b06a]"
+          />
+        </p>
         <button
           type="button"
           className="inline-flex size-12 items-center justify-center rounded-full bg-[#0c3c3c] text-white shadow-lg"
           onClick={toggleChat}
           aria-expanded={open || formOpen}
-          aria-label={profile ? "Chat" : "Enquire to start the chat"}
-          title={profile ? "Chat" : "Enquire to start the chat"}
+          aria-label="Ask Ai"
         >
-          <ChatIcon className="size-6" />
+          <ChatIcon className="size-7" />
         </button>
       </div>
     </div>

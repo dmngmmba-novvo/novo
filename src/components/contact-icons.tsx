@@ -34,11 +34,23 @@ export function LinkedInIcon({ className = "size-5" }: { className?: string }) {
 
 export function ChatIcon({ className = "size-5" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5v5A3.5 3.5 0 0 1 15.5 15H11l-4 3.2V15H8.5A3.5 3.5 0 0 1 5 11.5v-5Z" strokeLinejoin="round" />
-      <circle cx="9" cy="9" r="0.8" fill="currentColor" stroke="none" />
-      <circle cx="12" cy="9" r="0.8" fill="currentColor" stroke="none" />
-      <circle cx="15" cy="9" r="0.8" fill="currentColor" stroke="none" />
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none">
+      <path
+        d="M2.8 9.2 12 5l9.2 4.2L12 13.4 2.8 9.2Z"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M7.2 11.1v3.1c0 1.6 2.1 3.2 4.8 3.2s4.8-1.6 4.8-3.2v-3.1"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+      <path d="M21.2 9.2v4.2" stroke="#d4b06a" strokeWidth="1.7" strokeLinecap="round" />
+      <circle cx="21.2" cy="15" r="1.2" fill="#d4b06a" />
+      <circle cx="8.2" cy="17.6" r="2.5" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M8.2 15.4v4.4M6.2 17.6h4" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
     </svg>
   );
 }
