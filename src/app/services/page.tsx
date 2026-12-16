@@ -1,19 +1,30 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { addOnServices, servicesOffered, workflow } from "@/lib/content";
+import { addOnServices, consultancyOffers, servicesOffered, workflow } from "@/lib/content";
 import { LinkButton } from "@/components/link-button";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Career Architect, IELTS preparation, study abroad, India admissions, medical admissions, online courses, and add-on services.",
+  description: "Admission guidance, university selection, IELTS, education loans, student visa papers, and pre-departure support.",
 };
 
 export default function ServicesPage() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <p className="page-enter text-xs font-semibold uppercase tracking-[0.16em] text-primary">Our services</p>
-      <h1 className="page-enter mt-2 text-4xl tracking-tight sm:text-5xl">Support from counselling to arrival.</h1>
+      <p className="page-enter text-xs font-semibold uppercase tracking-[0.16em] text-primary">What we offer</p>
+      <h1 className="page-enter mt-2 text-4xl tracking-tight sm:text-5xl">Study consulting, from the course to departure.</h1>
+      <p className="page-enter mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
+        Admission guidance, university shortlists, IELTS, education loans, visa papers, and a pre-departure briefing stay on one desk in Panipat.
+      </p>
+      <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {consultancyOffers.map((offer) => (
+          <Link key={offer.title} href={offer.href} className="rise rounded-2xl border border-border bg-white p-5">
+            <h2 className="text-lg font-bold">{offer.title}</h2>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{offer.copy}</p>
+          </Link>
+        ))}
+      </div>
       <div className="mt-4">
         <LinkButton href="/programs" variant="outline" className="h-11 rounded-full px-4">
           Explore study directions
@@ -74,6 +85,27 @@ export default function ServicesPage() {
           </li>
         ))}
       </ol>
+
+      <h2 id="visa-services" className="mt-12 scroll-mt-28 text-2xl font-bold">
+        Visa guidance
+      </h2>
+      <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
+        A student visa is permission from a country, not a letter from a consultant. Each destination asks for its own set of papers. Families usually need a passport, an offer or acceptance from the university, proof of funds, photographs, and an English score such as IELTS where the country or campus requires one. Health insurance or a medical report can also apply. NovvoEduversity helps assemble those papers alongside the application and explains what the embassy or high commission still decides. A visa is never promised.
+      </p>
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {["United Kingdom", "Canada", "Australia", "United States", "New Zealand", "Germany"].map((name) => (
+          <li key={name} className="rounded-2xl border border-border bg-white px-4 py-3 text-sm font-semibold">
+            {name} student visa papers
+          </li>
+        ))}
+      </ul>
+
+      <h2 id="pre-departure" className="mt-12 scroll-mt-28 text-2xl font-bold">
+        Pre-departure session
+      </h2>
+      <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
+        Once the admission plan is ready, the same desk can brief the student on tickets, a hostel or hotel for the first weeks, what to carry, and the usual airport, immigration, and landing steps. Ticket booking and a first stay are arranged only when the family asks for them.
+      </p>
 
       <h2 className="mt-10 text-2xl font-bold">Our workflow</h2>
       <ol className="mt-4 grid gap-3 md:grid-cols-3">

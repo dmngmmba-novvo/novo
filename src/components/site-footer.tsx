@@ -15,7 +15,7 @@ export function SiteFooter() {
             <p className="text-2xl font-bold">NovvoEduversity</p>
           </div>
           <p className="mt-4 text-sm leading-6 text-white/80">
-            Career architecture, study abroad, India admissions, and preparation support for students and families.
+            Study abroad consulting from Panipat: courses, universities, IELTS, visa papers, and departure support for students and families.
           </p>
           <p className="mt-4 text-sm leading-6 text-white/80">{site.address}</p>
           <a

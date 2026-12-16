@@ -28,12 +28,16 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur-md">
-      <div className="hidden bg-[#0c3c3c] text-white md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-xs sm:px-6">
-          <p>Study abroad, career guidance, and admissions support</p>
+      <div className="bg-[#0c3c3c] text-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-1.5 text-xs sm:px-6">
+          <p className="text-white/80">Study abroad consultants · Panipat</p>
           <div className="flex items-center gap-4">
-            <a href={site.phoneHref}>{site.phone}</a>
-            <a href={`mailto:${site.workEmail}`}>{site.workEmail}</a>
+            <a href={site.phoneHref} className="font-semibold">
+              {site.phone}
+            </a>
+            <a href={`mailto:${site.workEmail}`} className="hidden sm:inline">
+              {site.workEmail}
+            </a>
           </div>
         </div>
       </div>
@@ -52,7 +56,7 @@ export function SiteHeader() {
               NovvoEduversity
             </span>
             <span className="block whitespace-nowrap text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-              Global Career Architect
+              Study abroad consultants
             </span>
           </span>
         </Link>

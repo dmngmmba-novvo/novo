@@ -105,6 +105,79 @@ export const workflow = [
   { step: "06", title: "Travel and stay", copy: "Ticket booking, hostel or hotel stay, and a pre-departure briefing close the plan." },
 ];
 
+export const quickStarts = [
+  {
+    title: "Review courses",
+    href: "/programs",
+    copy: "Check which course fits the student’s interest, stage, and the score already in hand.",
+  },
+  {
+    title: "Partner universities",
+    href: "/study-abroad",
+    copy: "Look through the destinations and universities currently listed for a side-by-side shortlist.",
+  },
+  {
+    title: "Visa guidance",
+    href: "/services#visa-services",
+    copy: "See the student-visa papers a destination usually asks for before the file is prepared.",
+  },
+];
+
+export const consultancyOffers = [
+  {
+    title: "Admission guidance",
+    href: "/study-abroad",
+    copy: "Choose a course and campus from the universities listed, then follow the application with the documents that university asks for.",
+  },
+  {
+    title: "Study consultant guidance",
+    href: "/career-counselling",
+    copy: "A counsellor reads strengths, subjects, and direction before a country is treated as the answer.",
+  },
+  {
+    title: "IELTS preparation",
+    href: "/ielts",
+    copy: "Online IELTS practice aimed at the score the chosen universities ask for, not a generic target.",
+  },
+  {
+    title: "Finance assistance",
+    href: "/contact?interest=Education%20Loan",
+    copy: "Help gathering education-loan papers and comparing options when a family needs funding support.",
+  },
+  {
+    title: "University selection",
+    href: "/study-abroad",
+    copy: "Shortlists built around academics, budget, subject, and the universities currently published for each country.",
+  },
+  {
+    title: "Pre-departure session",
+    href: "/services#pre-departure",
+    copy: "A briefing on tickets, a first stay, airport transit, and what to carry once the admission plan is ready.",
+  },
+];
+
+export const aboutPillars = [
+  {
+    title: "Realize the plan",
+    copy: "Counselling starts with the student. A course and country come after strengths, budget, and stage are written down.",
+  },
+  {
+    title: "Quality services",
+    copy: "Study abroad, India admissions, medical pathways, IELTS, loans, and departure support stay on one desk.",
+  },
+  {
+    title: "Guidance",
+    copy: "Scholarship notes, applications, and visa papers follow published requirements. Outcomes are never promised.",
+  },
+];
+
+export const qualityMarks = [
+  "A named conversation before any application starts",
+  "University options taken from the lists on this site",
+  "Visa papers prepared with the family, with the decision left to the embassy",
+  "Loan, ticket, and first-stay help when the offer is in place",
+];
+
 export const usps = [
   {
     title: "Career counselling shaped around the student",
