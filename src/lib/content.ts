@@ -291,17 +291,6 @@ export const destinations = [
   },
 ];
 
-export const photoCredits = [
-  "London skyline by Diliff, CC BY-SA 3.0",
-  "New York skyline by Dllu, CC BY-SA 4.0",
-  "Toronto skyline by Taxiarchos228, Free Art License",
-  "Sydney harbour by Benh Lieu Song, CC BY-SA 4.0",
-  "Brandenburg Gate by Norbert Nagel, CC BY-SA 3.0",
-  "Dublin Liffey by P. Hughes, CC BY 4.0",
-  "Colosseum by Diliff, CC BY-SA 2.5",
-  "Marina Bay by Benh Lieu Song, CC BY-SA 4.0",
-];
-
 export const services = [
   {
     href: "/career-counselling",

@@ -2,8 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SocialLinks } from "@/components/social-links";
 import { menuCountries } from "@/lib/countries";
-import { nav, photoCredits, site } from "@/lib/content";
-import { destinationCredits } from "@/lib/destination-credits";
+import { nav, site } from "@/lib/content";
 
 export function SiteFooter() {
   return (
@@ -18,13 +17,6 @@ export function SiteFooter() {
             Study abroad consulting from Panipat: courses, universities, IELTS, visa papers, and departure support for students and families.
           </p>
           <p className="mt-4 text-sm leading-6 text-white/80">{site.address}</p>
-          <a
-            href="/NovvoEduversity-website-content.docx"
-            download="NovvoEduversity-website-content.docx"
-            className="mt-4 inline-flex text-sm font-semibold text-[#d4b06a] hover:underline"
-          >
-            Download website content
-          </a>
         </div>
         <div>
           <p className="text-xs uppercase tracking-[0.16em] text-[#d4b06a]">Explore</p>
@@ -78,9 +70,6 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-7xl px-4 py-4 text-xs text-white/70 sm:px-6">
           © 2026 NovvoEduversity. Career counselling, study abroad, and admissions guidance.
-        </p>
-        <p className="mx-auto max-w-7xl px-4 pb-4 text-xs leading-5 text-white/55 sm:px-6">
-          Destination photographs: {photoCredits.join("; ")}. Additional destination photographs from Wikimedia Commons: {destinationCredits.join("; ")}. Student scenes are illustrative photographs made for this site.
         </p>
       </div>
     </footer>
