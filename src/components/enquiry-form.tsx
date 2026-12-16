@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { interests } from "@/lib/content";
+import { interests, site } from "@/lib/content";
 
 const aliases: Record<string, string> = {
   "Career counselling": "Career Architect",
@@ -44,7 +44,7 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
       : interests[0],
   });
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "manual" | "error">("idle");
   const [serverError, setServerError] = useState("");
 
   function update<K extends keyof Fields>(key: K, value: Fields[K]) {
@@ -74,10 +74,25 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(fields),
       });
-      const data = (await response.json()) as { error?: string };
+      const data = (await response.json()) as { error?: string; delivery?: "email" | "manual" };
       if (!response.ok) {
         setStatus("error");
         setServerError(data.error || "The request could not be sent. Please call us.");
+        return;
+      }
+      if (data.delivery === "manual") {
+        const subject = `NovvoEduversity enquiry: ${fields.interest}`;
+        const body = [
+          `Name: ${fields.name.trim()}`,
+          `Phone: ${fields.phone.trim()}`,
+          `Email: ${fields.email.trim() || "Not provided"}`,
+          `Location: ${fields.location.trim()}`,
+          `Asking about: ${fields.interest}`,
+          "",
+          fields.message.trim() || "No extra note.",
+        ].join("\n");
+        window.location.href = `mailto:${site.workEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        setStatus("manual");
         return;
       }
       setStatus("sent");
@@ -87,13 +102,14 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
     }
   }
 
-  if (status === "sent") {
+  if (status === "sent" || status === "manual") {
     return (
       <div className="rounded-2xl border border-border bg-card p-6" role="status">
-        <p className="font-heading text-2xl">Request received</p>
+        <p className="font-heading text-2xl">{status === "sent" ? "Request emailed" : "Email ready to send"}</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Thank you, {fields.name.trim()}. The admissions desk will follow up on {fields.phone.trim()}.
-          For a faster reply, call or WhatsApp +91 98964 75223.
+          {status === "sent"
+            ? `Thank you, ${fields.name.trim()}. This request was emailed to ${site.workEmail}. The desk will follow up on ${fields.phone.trim()}.`
+            : `Your email app should open a message to ${site.workEmail}. Send it so the desk receives this request. You can also call or WhatsApp ${site.phone}.`}
         </p>
         <Button
           className="mt-5 h-11 rounded-full px-4"
@@ -236,7 +252,7 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
         {status === "sending" ? "Sending request…" : "Request a callback"}
       </Button>
       <p className="mt-3 text-xs leading-5 text-muted-foreground">
-        We use these details only to reply about counselling or admissions. Nothing is shared with a mailing list.
+        These details are emailed to {site.workEmail} so the desk can reply. They are not added to a mailing list.
       </p>
     </form>
   );

@@ -1,3 +1,5 @@
+import { deliverEnquiry } from "@/lib/deliver-enquiry";
+
 const interests = new Set([
   "Career Architect",
   "IELTS Preparation",
@@ -81,5 +83,14 @@ export async function POST(request: Request) {
     return Response.json({ error: "Keep the note under 1,000 characters." }, { status: 400 });
   }
 
-  return Response.json({ ok: true });
+  try {
+    const delivery = await deliverEnquiry({ name, phone, email, location, interest, message });
+    return Response.json({ ok: true, delivery });
+  } catch (error) {
+    console.error("enquiry email failed", error instanceof Error ? error.name : "unknown");
+    return Response.json(
+      { error: "We could not email this request. Please call or WhatsApp +91 98964 75223." },
+      { status: 502 },
+    );
+  }
 }
